@@ -164,7 +164,7 @@ export const cv: CvSection[] = [
       },
       {
         label: "Tools",
-        text: "Excel · PowerPoint · Word · Mentimeter · Bitwarden · Keybase · AutoCAD · Photoshop",
+        text: "Excel · PowerPoint · Word · Google Workspace · Miro · Mentimeter · Claude Code · Git & GitHub · Replit · JASP · Photoshop · AutoCAD · Bitwarden · Keybase",
       },
       {
         label: "Professional",
@@ -175,7 +175,7 @@ export const cv: CvSection[] = [
   {
     kind: "list",
     title: "Languages",
-    items: [{ text: "Czech (native) · English (C1) · Slovak (C1) · German (B2) · Welsh (basic)" }],
+    items: [{ text: "Czech (native) · English (C1) · Slovak (C1) · German (B2+) · Welsh (basic)" }],
   },
   {
     kind: "timeline",
