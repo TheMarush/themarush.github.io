@@ -1,6 +1,8 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import type { AiSystemId, Exhibit } from "../data/aiView.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
 
 @customElement("mm-ai-exhibit")
 export class MMAiExhibit extends LitElement {
@@ -49,7 +51,8 @@ export class MMAiExhibit extends LitElement {
   // CSS animation constants
   private static readonly TEXT_REVEAL_INTERVAL = 2; // ms per character (for CSS delay calculation)
 
-  private getImagePath(): string {
+  /* Path of the original file; large originals are served as WebP sizes through imageSrc/imageSrcset */
+  private getOriginalImagePath(): string {
     // Map input types to file naming convention
     const inputTypeMap: Record<string, string> = {
       DIARY: "diary",
@@ -63,6 +66,14 @@ export class MMAiExhibit extends LitElement {
     // Grok uses .jpg, others use .png
     const extension = this.systemId === "grok" ? "jpg" : "png";
     return `/ai-gallery/${this.systemId}-${inputType}.${extension}`;
+  }
+
+  private getImagePath(): string {
+    return imageSrc(this.getOriginalImagePath());
+  }
+
+  private getImageSrcset(): string | undefined {
+    return imageSrcset(this.getOriginalImagePath());
   }
 
   private getSystemDisplayName(): string {
@@ -1020,6 +1031,8 @@ export class MMAiExhibit extends LitElement {
           <div class="artwork-image-wrapper">
             <img
               src="${this.getImagePath()}"
+              srcset=${ifDefined(this.getImageSrcset())}
+              sizes="(max-width: 900px) 100vw, 490px"
               alt="${exhibit.artworkTitle}"
               class="artwork-image"
             />

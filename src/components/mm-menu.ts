@@ -1,6 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { navigate } from "../utils/navigate.js";
+import { navigate, withSlash } from "../utils/navigate.js";
 
 export interface MenuItem {
   id: string;
@@ -8,6 +8,8 @@ export interface MenuItem {
   submenu?: MenuItem[];
   /* Reachable via the brand logo and the mobile drawer, but not shown in the desktop bar */
   hideInNav?: boolean;
+  /* A real route (e.g. /privacy, linked from the footer) that appears in no menu at all */
+  hidden?: boolean;
 }
 
 @customElement("mm-menu")
@@ -104,6 +106,10 @@ export class MMMenu extends LitElement {
   }
 
   updated(changedProperties: Map<string, unknown>) {
+    /* Only the active page is rendered, so tell the app which one that is */
+    if (changedProperties.has("activeItem")) {
+      this.dispatchEvent(new CustomEvent("route-change", { detail: { activeItem: this.activeItem }, bubbles: true }));
+    }
     if (changedProperties.has("items")) {
       this._overflowIndex = -1;
       this._itemWidths = [];
@@ -163,7 +169,7 @@ export class MMMenu extends LitElement {
     this._overflowOpen = false;
 
     const isHome = !parentId && itemId === this.items[0]?.id && this.items[0]?.hideInNav;
-    const path = isHome ? "/" : parentId ? `/${parentId}/${itemId}` : `/${itemId}`;
+    const path = withSlash(isHome ? "/" : parentId ? `/${parentId}/${itemId}` : `/${itemId}`);
     if (window.location.pathname !== path) {
       navigate(path);
     }
@@ -237,7 +243,7 @@ export class MMMenu extends LitElement {
   }
 
   render() {
-    const navItems = this.items.filter((item) => !item.hideInNav);
+    const navItems = this.items.filter((item) => !item.hideInNav && !item.hidden);
     const visibleItems =
       this._overflowIndex === -1 ? navItems : navItems.slice(0, this._overflowIndex);
     const hiddenItems =
@@ -303,7 +309,7 @@ export class MMMenu extends LitElement {
         </header>
 
         <div class="mobile-drawer ${this.position} ${this.isMenuOpen ? "open" : ""}">
-          ${this.items.map(
+          ${this.items.filter((item) => !item.hidden).map(
             (item) => html`
             <div class="drawer-item">
               <div class="drawer-row">

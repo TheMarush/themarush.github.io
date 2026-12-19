@@ -1,41 +1,127 @@
 import { css, html, LitElement } from "lit";
-import { customElement, query } from "lit/decorators.js";
-import posthog from "posthog-js";
+import { customElement, query, state } from "lit/decorators.js";
 import type { Racoon } from "./components/mm-racoon.js";
 import "./components/mm-button.ts";
 import "./components/mm-modal.ts";
 import "./components/mm-menu.ts";
-import "./components/mm-semester.ts";
-import "./components/mm-testimonials.ts";
-import "./components/mm-gallery.ts";
-import "./components/mm-about.ts";
-import "./components/mm-projects.ts";
-import "./components/mm-study.ts";
-import "./components/mm-ai-view-index.ts";
-import "./components/mm-feminism.ts";
-import "./components/mm-ijf26.ts";
-import "./components/mm-cybersecurity.ts";
-import "./components/mm-good-enough.ts";
-import "./components/mm-eu-careers.ts";
-import "./components/mm-head-in-the-clouds.ts";
-import "./components/mm-podcast.ts";
-import "./components/mm-contact.ts";
-import "./components/mm-donate.ts";
 import "./components/mm-racoon.ts";
-import "./components/mm-home.ts";
+import "./components/mm-consent.ts";
+import { OPEN_COOKIE_SETTINGS } from "./components/mm-consent.js";
 import { galleryImages } from "./data/gallery.js";
 import { semester1, semester2, semester3, semester4 } from "./data/semesters.js";
 import { testimonials } from "./data/testimonials.js";
+import { initAnalytics } from "./utils/analytics.js";
 import { ModalController } from "./utils/modal.js";
+import { navigate } from "./utils/navigate.js";
 
-posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
-  api_host: "https://eu.i.posthog.com",
-});
+initAnalytics();
+
+/* Only the page being shown is rendered; its code (and so its images) loads the first time it's opened */
+const PAGE_LOADERS: Record<string, () => Promise<unknown>> = {
+  home: () => import("./components/mm-home.ts"),
+  gallery: () => import("./components/mm-gallery.ts"),
+  about: () => import("./components/mm-about.ts"),
+  projects: () => import("./components/mm-projects.ts"),
+  "ai-view": () => import("./components/mm-ai-view-index.ts"),
+  feminism: () => import("./components/mm-feminism.ts"),
+  ijf26: () => import("./components/mm-ijf26.ts"),
+  cybersecurity: () => import("./components/mm-cybersecurity.ts"),
+  "good-enough": () => import("./components/mm-good-enough.ts"),
+  "eu-careers": () => import("./components/mm-eu-careers.ts"),
+  "head-in-the-clouds": () => import("./components/mm-head-in-the-clouds.ts"),
+  podcast: () => import("./components/mm-podcast.ts"),
+  testimonials: () => import("./components/mm-testimonials.ts"),
+  contact: () => import("./components/mm-contact.ts"),
+  study: () => import("./components/mm-study.ts"),
+  donate: () => import("./components/mm-donate.ts"),
+  privacy: () => import("./components/mm-privacy.ts"),
+  semester1: () => import("./components/mm-semester.ts"),
+  semester2: () => import("./components/mm-semester.ts"),
+  semester3: () => import("./components/mm-semester.ts"),
+  semester4: () => import("./components/mm-semester.ts"),
+};
 
 @customElement("mm-app")
 export class App extends LitElement {
   private modal = new ModalController(this);
   @query("mm-racoon") private racoon!: Racoon;
+
+  /* Slot name of the page being shown, reported by <mm-menu> from the URL */
+  @state() private activePage = "";
+
+  private onRouteChange = (e: CustomEvent<{ activeItem: string }>) => {
+    this.activePage = e.detail.activeItem;
+    void PAGE_LOADERS[this.activePage]?.();
+  };
+
+  private onPrivacyClick = (e: MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate("/privacy/");
+  };
+
+  private renderPage() {
+    const page = this.activePage;
+    return page ? html`<div slot=${page}>${this.pageContent(page)}</div>` : "";
+  }
+
+  private pageContent(page: string) {
+    switch (page) {
+      case "home":
+        return html`<mm-home></mm-home>`;
+      case "gallery":
+        return html`<mm-gallery .images=${galleryImages}></mm-gallery>`;
+      case "about":
+        return html`<mm-about></mm-about>`;
+      case "projects":
+        return html`<mm-projects></mm-projects>`;
+      case "ai-view":
+        return html`<mm-ai-view-index></mm-ai-view-index>`;
+      case "feminism":
+        return html`<mm-feminism></mm-feminism>`;
+      case "ijf26":
+        return html`<mm-ijf26></mm-ijf26>`;
+      case "cybersecurity":
+        return html`<mm-cybersecurity></mm-cybersecurity>`;
+      case "good-enough":
+        return html`<mm-good-enough></mm-good-enough>`;
+      case "eu-careers":
+        return html`<mm-eu-careers></mm-eu-careers>`;
+      case "head-in-the-clouds":
+        return html`<mm-head-in-the-clouds></mm-head-in-the-clouds>`;
+      case "podcast":
+        return html`<mm-podcast></mm-podcast>`;
+      case "testimonials":
+        return html`<mm-testimonials .testimonials=${testimonials}></mm-testimonials>`;
+      case "contact":
+        return html`<mm-contact @jackie-click=${(e: CustomEvent) => {
+          this.modal.show("Why you not listen?", e.detail.imageUrl);
+        }}></mm-contact>`;
+      case "study":
+        return html`<mm-study .semesters=${[semester1, semester2, semester3, semester4]}></mm-study>`;
+      case "donate":
+        return html`<mm-donate></mm-donate>`;
+      case "privacy":
+        return html`<mm-privacy></mm-privacy>`;
+      case "semester1":
+        return html`<mm-semester .semester=${semester1}></mm-semester>`;
+      case "semester2":
+        return html`<mm-semester .semester=${semester2}></mm-semester>`;
+      case "semester3":
+        return html`<mm-semester .semester=${semester3}></mm-semester>`;
+      case "semester4":
+        return html`<mm-semester .semester=${semester4}></mm-semester>`;
+      case "semester5":
+        return html`
+          <div class="section-container">
+            <h2 class="section-title">Semester 5</h2>
+            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+          </div>
+        `;
+      default:
+        return "";
+    }
+  }
 
   render() {
     return html`
@@ -65,7 +151,9 @@ export class App extends LitElement {
             { id: "study", label: "Study" },
             { id: "contact", label: "Contact" },
             { id: "donate", label: "Support" },
+            { id: "privacy", label: "Privacy", hidden: true },
           ]}
+          @route-change=${this.onRouteChange}
           position="left">
           <div slot="header-end" class="header-social">
             <a href="https://github.com/TheMarush" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
@@ -84,79 +172,18 @@ export class App extends LitElement {
               </svg>
             </a>
           </div>
-          <div slot="home">
-            <mm-home></mm-home>
-          </div>
-          <div slot="gallery">
-            <mm-gallery .images=${galleryImages}></mm-gallery>
-          </div>
-          <div slot="about">
-            <mm-about></mm-about>
-          </div>
-          <div slot="projects">
-            <mm-projects></mm-projects>
-          </div>
-          <div slot="ai-view">
-            <mm-ai-view-index></mm-ai-view-index>
-          </div>
-          <div slot="feminism">
-            <mm-feminism></mm-feminism>
-          </div>
-          <div slot="ijf26">
-            <mm-ijf26></mm-ijf26>
-          </div>
-          <div slot="cybersecurity">
-            <mm-cybersecurity></mm-cybersecurity>
-          </div>
-          <div slot="good-enough">
-            <mm-good-enough></mm-good-enough>
-          </div>
-          <div slot="eu-careers">
-            <mm-eu-careers></mm-eu-careers>
-          </div>
-          <div slot="head-in-the-clouds">
-            <mm-head-in-the-clouds></mm-head-in-the-clouds>
-          </div>
-          <div slot="podcast">
-            <mm-podcast></mm-podcast>
-          </div>
-          <div slot="testimonials">
-            <mm-testimonials .testimonials=${testimonials}></mm-testimonials>
-          </div>
-          <div slot="contact">
-            <mm-contact @jackie-click=${(e: CustomEvent) => {
-              this.modal.show("Why you not listen?", e.detail.imageUrl);
-            }}></mm-contact>
-          </div>
-          <div slot="study">
-            <mm-study .semesters=${[semester1, semester2, semester3, semester4]}></mm-study>
-          </div>
-          <div slot="donate">
-            <mm-donate></mm-donate>
-          </div>
-          <div slot="semester1">
-            <mm-semester .semester=${semester1}></mm-semester>
-          </div>
-          <div slot="semester2">
-            <mm-semester .semester=${semester2}></mm-semester>
-          </div>
-          <div slot="semester3">
-            <mm-semester .semester=${semester3}></mm-semester>
-          </div>
-          <div slot="semester4">
-            <mm-semester .semester=${semester4}></mm-semester>
-          </div>
-          <div slot="semester5">
-            <div class="section-container">
-              <h2 class="section-title">Semester 5</h2>
-              <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            </div>
-          </div>
+          ${this.renderPage()}
         </mm-menu>
+        <footer class="site-footer">
+          <a href="/privacy/" @click=${this.onPrivacyClick}>Privacy</a>
+          <span aria-hidden="true">·</span>
+          <button type="button" @click=${() => window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS))}>Cookie settings</button>
+        </footer>
       </div>
       <mm-racoon @racoon-click=${(e: CustomEvent<{ imageUrl: string }>) => {
         this.modal.show("", e.detail.imageUrl);
       }}></mm-racoon>
+      <mm-consent></mm-consent>
     `;
   }
 
@@ -233,6 +260,35 @@ export class App extends LitElement {
         right: calc((var(--gutter) - var(--art-width)) / 2);
         transform: scaleX(-1);
       }
+    }
+
+    /* Small and muted, like the nav icons */
+    .site-footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 2.5rem 1rem 1.5rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .site-footer a,
+    .site-footer button {
+      padding: 0;
+      border: none;
+      background: none;
+      font: inherit;
+      font-weight: 400;
+      color: #6b7280;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .site-footer a:hover,
+    .site-footer button:hover {
+      color: #f1f5f9;
     }
 
     .main {

@@ -1,7 +1,7 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { Subject } from "../types/study.js";
-import { navigate } from "../utils/navigate.js";
+import { navigate, withSlash } from "../utils/navigate.js";
 
 @customElement("mm-subject")
 export class MMSubject extends LitElement {
@@ -76,7 +76,7 @@ export class MMSubject extends LitElement {
                 ${this.subject.projectLink
                   ? html`
                       <a
-                        href="${this.subject.projectLink.url}"
+                        href="${withSlash(this.subject.projectLink.url)}"
                         class="subject-link project"
                         @click=${(e: Event) => {
                           e.preventDefault();

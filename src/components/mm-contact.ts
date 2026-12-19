@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
+import { navigate } from "../utils/navigate.js";
 
 @customElement("mm-contact")
 export class MMContact extends LitElement {
@@ -12,6 +13,12 @@ export class MMContact extends LitElement {
         composed: true,
       }),
     );
+  }
+
+  private _onPrivacyClick(e: MouseEvent) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate("/privacy/");
   }
 
   render() {
@@ -42,6 +49,10 @@ export class MMContact extends LitElement {
 
           <button type="submit" class="contact-submit-button">Send Message</button>
         </form>
+        <p class="form-privacy">
+          Your message is sent through FormSubmit to my inbox.
+          <a href="/privacy/" @click=${this._onPrivacyClick}>Privacy</a>
+        </p>
 
         <div class="contact-links">
           <p class="contact-links-label">Find me elsewhere</p>
@@ -104,6 +115,17 @@ export class MMContact extends LitElement {
       line-height: 1.8;
       color: inherit;
       font-size: 1rem;
+    }
+
+    .form-privacy {
+      margin: 0.75rem 0 0;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .form-privacy a {
+      color: #52c8f4;
+      text-decoration: underline;
     }
 
     .contact-form {

@@ -62,7 +62,7 @@ export const cv: CvSection[] = [
         ],
         title: "Cybersecurity Awareness Facilitator & Speaker, Czech Cybersecurity Seminars (Google.org-supported)",
         detail:
-          "Trained by NÚKIB and industry experts. CyberImpact Roadshow: 10 cities, 5 days, 200+ people; led the device security workshop in Ústí nad Labem. Pitched and ran a 5-hour security session for 25 Amnesty International CZ staff. Anti-vishing session for seniors.",
+          "Trained by NÚKIB and industry experts. CyberImpact Roadshow: 10 cities, 5 days, 150 people; led the device security workshop in Ústí nad Labem. Pitched and ran a 5-hour security session for 25 Amnesty International CZ staff. Anti-vishing session for seniors.",
         links: [
           { text: "Czech Cybersecurity Seminars", url: "https://css.muni.cz" },
           { text: "NÚKIB", url: "https://nukib.gov.cz" },

@@ -3,6 +3,7 @@ import { customElement } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   cybersecurityPlacements,
+  cybersecurityRoadshowArticleUrl,
   cybersecurityRoadshowCities,
   cybersecurityRoadshowDetails,
 } from "../data/cybersecurity.js";
@@ -188,6 +189,37 @@ export class MMCybersecurity extends LitElement {
       color: var(--text);
       margin: 0;
       font-size: 0.95rem;
+    }
+
+    /* PRESS CARD: the callout as a single link */
+    a.press-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      transition: background 200ms ease;
+    }
+
+    a.press-card:hover,
+    a.press-card:focus-visible {
+      background: rgba(82, 200, 244, 0.14);
+    }
+
+    a.press-card:focus-visible {
+      outline: 2px solid var(--button-bg, #52c8f4);
+      outline-offset: 2px;
+    }
+
+    .press-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .press-card .placement-name {
+      margin-bottom: 0.3rem;
     }
 
     /* PLACEMENTS */
@@ -503,7 +535,7 @@ export class MMCybersecurity extends LitElement {
         <!-- CYBERIMPACT ROADSHOW -->
         <div class="section">
           <div class="section-marker">CyberImpact Roadshow</div>
-          <h2>Forty-five people on a bus, ten cities, five days</h2>
+          <h2>Forty people on a bus, ten cities, five days</h2>
           <div class="chip-row">
             ${cybersecurityRoadshowCities.map((city, i) => html`
               <span class="chip ${city.highlight ? "chip-highlight" : ""}">${city.name}</span>
@@ -515,10 +547,20 @@ export class MMCybersecurity extends LitElement {
           </div>
           <p>
             After completing my placements, I was accepted into the <strong>CyberImpact Roadshow</strong>, an
-            accredited field expedition run by the CSS programme. Twenty students, ten academic staff, fifteen
-            community representatives. One bus, roughly 1,400 km across the Czech Republic, delivering cybersecurity
-            workshops in regional cities that rarely see this kind of education. The course is capped at 20 students.
+            accredited field expedition run by the CSS programme. Twenty-two students from four faculties, plus
+            mentors and people from the non-profit sector. One bus, more than 1,200 km across the Czech Republic,
+            and a workshop in every city we stopped in.
           </p>
+          <a
+            class="callout press-card"
+            href=${cybersecurityRoadshowArticleUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="press-label">In the press · Magazín M · 9 June 2026</div>
+            <div class="placement-name"><span lang="cs">MU vyslala do regionů kyberbus</span> <span aria-hidden="true">↗</span></div>
+            <p>Masaryk University's magazine on the roadshow: the route, the ten workshops and the questions people asked most. In Czech.</p>
+          </a>
           <p>
             <strong>Every participant was required to attend all ten workshops,</strong> not just their own, in the
             spirit of peer and professional review. You watch how others facilitate, give and receive feedback, and
@@ -567,11 +609,11 @@ export class MMCybersecurity extends LitElement {
                 and much harder under pressure. Practising the recognition before it happens is the whole purpose.
               </p>
               <p>
-                Participants left with the 4P rule (Přemýšlej, Prověř, Poraď se, Plať, meaning Think, Verify, Ask
+                People didn't just listen. They set up two-factor authentication and passwords right there, step by
+                step, with us. Participants left with the 4P rule (Přemýšlej, Prověř, Poraď se, Plať, meaning Think, Verify, Ask
                 someone, then Pay), at least one setting changed on their own phone, and a printed checklist of ten
                 things to have in place. The full methodical guide was produced as an open educational resource for
                 future educators working in the same space.
-                <em>[EDITOR: link/embed the guide here once uploaded]</em>
               </p>
             </div>
           </div>

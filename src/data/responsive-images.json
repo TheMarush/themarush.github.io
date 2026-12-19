@@ -1,0 +1,24 @@
+{
+  "/ijf26/intro.jpeg": {
+    "base": "/ijf26/intro",
+    "widths": [
+      640,
+      1333
+    ]
+  },
+  "/pj-feminism/kisk-forum.webp": {
+    "base": "/pj-feminism/kisk-forum",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/ai-gallery/grok-image.jpg": {
+    "base": "/ai-gallery/grok-image",
+    "widths": [
+      640,
+      960
+    ]
+  }
+}

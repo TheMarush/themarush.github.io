@@ -25,10 +25,7 @@ export class MMGallery extends LitElement {
   @property({ type: Array })
   images: GalleryImage[] = [];
 
-  /*
-   * Every page is mounted at once, so eager images here would also download on the home page.
-   * They only turn eager while /gallery is the page being shown.
-   */
+  /* The first rooms' images load eagerly only while /gallery is the page being shown */
   @state() private active = isGalleryPath();
 
   /* Photos tapped into colour on touch screens, where there is no hover */

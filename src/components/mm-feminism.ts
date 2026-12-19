@@ -1,8 +1,10 @@
 import { css, html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import type { FeminismEntry } from "../data/feminism.js";
 import { feminismEntries, feminismIntro } from "../data/feminism.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
 import "./mm-back-button.ts";
 
 @customElement("mm-feminism")
@@ -285,15 +287,15 @@ export class MMFeminism extends LitElement {
       <article class="entry ${isEven ? "reverse" : ""}" aria-labelledby="fe-${entry.id}">
         <div
           class="entry-image-wrap"
-          @click=${() => this.openLightbox(entry.image, entry.imageAlt)}
+          @click=${() => this.openLightbox(imageSrc(entry.image), entry.imageAlt)}
           role="button"
           tabindex="0"
           aria-label="Enlarge image: ${entry.imageAlt}"
           @keydown=${(e: KeyboardEvent) => {
-            if (e.key === "Enter" || e.key === " ") this.openLightbox(entry.image, entry.imageAlt);
+            if (e.key === "Enter" || e.key === " ") this.openLightbox(imageSrc(entry.image), entry.imageAlt);
           }}
         >
-          <img src="${entry.image}" alt="${entry.imageAlt}" loading="lazy" />
+          <img src=${imageSrc(entry.image)} srcset=${ifDefined(imageSrcset(entry.image))} sizes="(max-width: 980px) 100vw, 980px" alt="${entry.imageAlt}" loading="lazy" />
         </div>
         <div class="entry-meta">${entry.meta}</div>
         <h2 id="fe-${entry.id}" class="entry-title">${entry.title}</h2>

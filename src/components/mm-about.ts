@@ -1,10 +1,11 @@
 import { css, html, LitElement, type SVGTemplateResult, svg } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
 import { type CvDate, type CvLink, type CvSection, cv } from "../data/cv.js";
+import { cybersecurityRoadshowArticleUrl } from "../data/cybersecurity.js";
 import { navigate } from "../utils/navigate.js";
 
 const STRENGTHS_PATH = "/projects/head-in-the-clouds";
-const SHOP_URL = "https://the-marush.tpopsite.com/";
+const SHOP_URL = "https://the-marush.tpopsite.com/";
 const ESSAY_URL = "https://www.mahdalova-skop.cz/clanek/kontext-2025-12-21-ekonomie-pozornosti";
 
 const GOOD_ENOUGH_PATH = "/projects/good-enough";
@@ -253,7 +254,7 @@ export class MMAbout extends LitElement {
             ${this._icon("clear")}
             <div>
               <h2 id="clear-title">I make hard things clear</h2>
-              <p>With the Google.org-supported Czech Cybersecurity Seminars, I was trained by NÚKIB and industry experts, and then I went out and taught what I'd learned: 5 days, 10 Czech cities, 200+ people. I pitched a 5-hour security session to Amnesty International Czech Republic and ran it for 25 of their staff. I taught seniors how to recognise scam calls before they pick up. Now, as EPSO's EU Careers Student Ambassador for Masaryk University, I translate EU careers for fellow students.</p>
+              <p>With the Google.org-supported Czech Cybersecurity Seminars, I was trained by NÚKIB and industry experts, and then I went out and taught what I'd learned: <a href=${cybersecurityRoadshowArticleUrl} target="_blank" rel="noopener">5 days, 10 Czech cities, 150 people</a>. I pitched a 5-hour security session to Amnesty International Czech Republic and ran it for 25 of their staff. I taught seniors how to recognise scam calls before they pick up. Now, as EPSO's EU Careers Student Ambassador for Masaryk University, I translate EU careers for fellow students.</p>
             </div>
           </section>
 

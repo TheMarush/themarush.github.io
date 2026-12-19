@@ -8,7 +8,7 @@ const SEO_TITLE = "Head in the clouds, plan in hand | Marush";
 const SEO_DESCRIPTION = "Three personality tests, one honest reflection: how I think, create and work with people.";
 
 const SHOP_URL = "https://the-marush.tpopsite.com/";
-const CONTACT_PATH = "/contact";
+const CONTACT_PATH = "/contact/";
 
 const heroIllustration = html`
   <svg
@@ -179,9 +179,8 @@ export class MMHeadInTheClouds extends LitElement {
     navigate(href);
   };
 
-  /* Every page is mounted at once, so set the SEO title and description only while this route is active */
-  private _syncHead = () => {
-    const active = window.location.pathname.replace(/\/$/, "") === PATH;
+  /* Set the SEO title and description only while this route is active, and put the previous ones back after */
+  private _syncHead = (active = window.location.pathname.replace(/\/$/, "") === PATH) => {
     if (active === this._headActive) return;
     this._headActive = active;
 
@@ -208,15 +207,19 @@ export class MMHeadInTheClouds extends LitElement {
     }
   };
 
+  private _onPopState = () => this._syncHead();
+
   connectedCallback() {
     super.connectedCallback();
-    window.addEventListener("popstate", this._syncHead);
+    window.addEventListener("popstate", this._onPopState);
     this._syncHead();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    window.removeEventListener("popstate", this._syncHead);
+    window.removeEventListener("popstate", this._onPopState);
+    /* The page is removed when you navigate away; put the previous head back if popstate hasn't already */
+    this._syncHead(false);
     this._observer?.disconnect();
   }
 

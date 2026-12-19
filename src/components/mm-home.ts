@@ -3,7 +3,7 @@ import { customElement, query, state } from "lit/decorators.js";
 import { type Artwork, artSrcset, artWebp, artworks } from "../data/art.js";
 import type { MMArtLightbox } from "./mm-art-lightbox.js";
 import "./mm-art-lightbox.ts";
-import { navigate } from "../utils/navigate.js";
+import { navigate, withSlash } from "../utils/navigate.js";
 
 const INSTAGRAM = "https://www.instagram.com/the.marush.eu/";
 const LINKEDIN = "https://www.linkedin.com/in/marie-anna-mahdalov%C3%A1/";
@@ -83,7 +83,7 @@ export class MMHome extends LitElement {
   private link(href: string, content: unknown, className = "") {
     return isExternal(href)
       ? html`<a class=${className} href=${href} target="_blank" rel="noopener">${content}</a>`
-      : html`<a class=${className} href=${href} @click=${(e: MouseEvent) => this.go(e, href)}>${content}</a>`;
+      : html`<a class=${className} href=${withSlash(href)} @click=${(e: MouseEvent) => this.go(e, href)}>${content}</a>`;
   }
 
   private openArt(art: Artwork) {

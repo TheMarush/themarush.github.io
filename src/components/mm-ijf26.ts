@@ -1,5 +1,6 @@
 import { css, html, LitElement, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   CATEGORY_COLORS,
@@ -12,6 +13,7 @@ import {
   type IJF26Intro,
   type IJF26Session,
 } from "../data/ijf26.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
 import "./mm-back-button.ts";
 
 type ViewMode = "chronological" | "thematic";
@@ -98,7 +100,7 @@ export class MMIjf26 extends LitElement {
 
         ${session?.image
           ? html`<div class="article-image-wrap">
-              <img class="article-image" src="${session.image}" alt="${session.subtitle}" loading="lazy" />
+              <img class="article-image" src=${imageSrc(session.image)} srcset=${ifDefined(imageSrcset(session.image))} sizes="(max-width: 980px) 100vw, 980px" alt="${session.subtitle}" loading="lazy" />
             </div>`
           : null}
 
@@ -146,7 +148,7 @@ export class MMIjf26 extends LitElement {
           <div class="intro-expanded-body">
             ${ijf26Intro.image ? html`
               <figure class="intro-img-float">
-                <img src="${ijf26Intro.image}" alt="Andrea Marchi photographing the Rewriting Her Story panel at IJF26" loading="lazy" />
+                <img src=${imageSrc(ijf26Intro.image)} srcset=${ifDefined(imageSrcset(ijf26Intro.image))} sizes="(max-width: 560px) 100vw, 270px" alt="Andrea Marchi photographing the Rewriting Her Story panel at IJF26" loading="lazy" />
                 <figcaption>
                   Photo: Andrea Marchi ·
                   <a href="${REWRITING_HER_STORY_URL}" target="_blank" rel="noopener noreferrer">

@@ -331,7 +331,7 @@ export class MMAiViewIndex extends LitElement {
             const system = this.systemFor(id);
             return html`
               <a
-                href="/projects/ai-view/${id}"
+                href="/projects/ai-view/${id}/"
                 class="tile"
                 style=${`color: ${system.accent}; text-decoration: none;`}
                 @click=${(e: Event) => { e.preventDefault(); navigate(`/projects/ai-view/${id}`); }}
@@ -376,7 +376,7 @@ export class MMAiViewIndex extends LitElement {
         <div class="back-row">
           <mm-back-button
             label="Back to Reimagined by LLM"
-            href="/projects/ai-view"
+            href="/projects/ai-view/"
           ></mm-back-button>
         </div>
         <mm-ai-system-page .systemId=${id}></mm-ai-system-page>

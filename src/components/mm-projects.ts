@@ -1,6 +1,8 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
-import { navigate } from "../utils/navigate.js";
+import { ifDefined } from "lit/directives/if-defined.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
+import { navigate, takePendingAnchor, withSlash } from "../utils/navigate.js";
 
 type Story = {
   id: string;
@@ -98,13 +100,13 @@ const STORIES: Story[] = [
 
 @customElement("mm-projects")
 export class MMProjects extends LitElement {
-  private _onAnchor = (e: Event) => {
-    const { anchor } = (e as CustomEvent<{ anchor: string }>).detail;
+  /* Arriving from a link that targets one story (e.g. from the gallery): scroll it into view */
+  private _scrollToAnchor(anchor: string) {
     const el =
       this.shadowRoot?.querySelector(`[aria-labelledby="${anchor}"]`) ??
       this.shadowRoot?.querySelector(`#${anchor}`);
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
+  }
 
   /* Keep ctrl/cmd/shift/middle-click working as normal links (new tab etc.) */
   private _onLinkClick = (e: MouseEvent, href: string) => {
@@ -113,14 +115,9 @@ export class MMProjects extends LitElement {
     navigate(href);
   };
 
-  connectedCallback() {
-    super.connectedCallback();
-    window.addEventListener("navigate-anchor", this._onAnchor);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    window.removeEventListener("navigate-anchor", this._onAnchor);
+  firstUpdated() {
+    const anchor = takePendingAnchor();
+    if (anchor) requestAnimationFrame(() => this._scrollToAnchor(anchor));
   }
 
   static styles = css`
@@ -359,12 +356,12 @@ export class MMProjects extends LitElement {
     return html`
       <article class="story ${variant}" aria-labelledby=${s.id}>
         <div class="img-frame">
-          <img src=${s.img} alt=${s.alt} loading="lazy" />
+          <img src=${imageSrc(s.img)} srcset=${ifDefined(imageSrcset(s.img))} sizes="(max-width: 767px) 100vw, 480px" alt=${s.alt} loading="lazy" />
         </div>
         <div class="story-text">
           <div class="kicker">${s.kicker}</div>
           <h3 id=${s.id} class="headline">
-            <a href=${s.href} @click=${(e: MouseEvent) => this._onLinkClick(e, s.href)}>${s.title}</a>
+            <a href=${withSlash(s.href)} @click=${(e: MouseEvent) => this._onLinkClick(e, s.href)}>${s.title}</a>
           </h3>
           <div class="hrule"></div>
           <p class="deck">${s.deck}</p>

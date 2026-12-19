@@ -69,5 +69,9 @@ export const cybersecurityRoadshowCities: RoadshowCity[] = [
 
 export const cybersecurityRoadshowDetails: DetailCell[] = [
   { label: "Dates", value: "18–22 May 2026" },
-  { label: "People reached", value: "200+ across 10 regional cities in 5 days" },
+  { label: "People reached", value: "150 people and 36 community groups in 5 days" },
 ];
+
+/* Magazín M (Masaryk University) article on the roadshow; also linked from the About page */
+export const cybersecurityRoadshowArticleUrl =
+  "https://www.em.muni.cz/udalosti/18703-mu-vyslala-do-regionu-kyberbus";
