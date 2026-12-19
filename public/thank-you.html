@@ -5,53 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thank You!</title>
   <style>
-    .thank-you-container {
+    /* This page stands outside the app, so it repeats the few values it needs from src/index.css */
+    @font-face {
+      font-family: "Fraunces";
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("/fonts/fraunces-latin-full-normal.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Atkinson Hyperlegible Next";
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+    }
+
+    body {
+      margin: 0;
+      background: #1b1b1b;
+      color: #eae5db;
+      font: 400 1.05rem / 1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+
+    .page {
+      box-sizing: border-box;
+      max-width: 980px;
       min-height: 100vh;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1rem, 3vw, 1.5rem);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* A fixed line break on phones, so the headline's box (and the line under it) is as wide as its text */
+    @media (min-width: 481px) {
+      .phone {
+        display: none;
+      }
+    }
+
+    .headline {
+      width: fit-content;
+    }
+
+    path {
+      vector-effect: non-scaling-stroke;
+    }
+
+    h1 {
+      margin: 0;
+      font: 500 clamp(2rem, 1.5rem + 2.2vw, 3.25rem) / 1.1 "Fraunces", Georgia, serif;
+      font-variation-settings: "SOFT" 50, "WONK" 1;
+      color: #f4efe6;
+      text-wrap: balance;
+    }
+
+    svg {
+      width: 0; /* so the line never widens the box, only fills it */
+      min-width: 100%;
+      height: 0.9rem;
+      margin: 1rem 0 1.5rem;
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      overflow: visible;
+    }
+
+    p {
+      max-width: 44rem;
+      margin: 0 0 2.5rem;
+      font-size: clamp(1.2rem, 1.16rem + 0.18vw, 1.3rem);
+      line-height: 1.5;
+      color: #fffbf3;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-      background-color: #000;
-      color: #fff;
-      text-align: center;
-      padding: 2em;
-    }
-
-    .thank-you-container h1 {
-      font-size: 2.5em;
-      margin-bottom: 0.5em;
-    }
-
-    .thank-you-container p {
-      font-size: 1.2em;
-      max-width: 600px;
-      margin-bottom: 2em;
-    }
-
-    .thank-you-container .nav-button {
-      background: linear-gradient(45deg, #ffcc00, #ff9900);
-      color: #000;
-      border: none;
-      padding: 10px 20px;
-      font-weight: bold;
-      border-radius: 5px;
-      cursor: pointer;
+      min-height: 2.75rem;
+      box-sizing: border-box;
+      padding: 0.4rem 1.15rem;
+      border: 1px solid rgba(82, 200, 244, 0.55);
+      border-radius: 8px;
+      background: rgba(82, 200, 244, 0.09);
+      color: #f4efe6;
+      line-height: 1.2;
       text-decoration: none;
-      display: inline-block;
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .thank-you-container .nav-button:hover {
-      background-color: #666;
-      color: #fff;
+    .btn:hover {
+      background: #52c8f4;
+      color: #1b1b1b;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid #52c8f4;
+      outline-offset: 3px;
     }
   </style>
 </head>
 <body>
-  <div class="thank-you-container">
-    <h1>Thank you for your message!</h1>
+  <div class="page">
+    <div class="headline">
+    <h1>Thank you for <br class="phone">your message!</h1>
+    <svg viewBox="3 0 314 16" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="rainbow">
+          <stop offset="0" stop-color="#e5383b" />
+          <stop offset="0.25" stop-color="#f48c2b" />
+          <stop offset="0.5" stop-color="#f5d63d" />
+          <stop offset="0.75" stop-color="#4cb848" />
+          <stop offset="1" stop-color="#3a7bd5" />
+        </linearGradient>
+      </defs>
+      <path stroke="url(#rainbow)" d="M3 10 C 40 3, 70 14, 110 8 S 180 2, 220 9 S 290 13, 317 6" />
+    </svg>
+    </div>
     <p>Your words have officially entered my personal data repository and will be processed soon. Thank you for contributing to this meaningful dataset of human connection!</p>
-    <a href="/" class="nav-button">Back to Homepage</a>
+    <a href="/" class="btn">Back to Homepage</a>
   </div>
 </body>
 </html>

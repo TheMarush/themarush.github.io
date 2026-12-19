@@ -1,8 +1,11 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
-import type { AiSystemId, Exhibit } from "../data/aiView.js";
+import type { AiSystemId, Exhibit, ExhibitInputType } from "../data/aiView.js";
+import { shared } from "../styles/shared.js";
 import { imageSrc, imageSrcset } from "../utils/images.js";
+
+const INPUT_LABELS: Record<ExhibitInputType, string> = { DIARY: "Diary", IMAGE: "Image", CV: "CV" };
 
 @customElement("mm-ai-exhibit")
 export class MMAiExhibit extends LitElement {
@@ -14,9 +17,6 @@ export class MMAiExhibit extends LitElement {
 
   @property({ type: Number })
   index: number = 1;
-
-  @property({ type: String })
-  accent: string = "#52c8f4";
 
   @property({ type: Number })
   animationDelay: number = 0; // Delay in ms before starting animation
@@ -463,560 +463,468 @@ export class MMAiExhibit extends LitElement {
     return `Generating${dots}`;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-    }
-
-    .exhibit {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-      padding: 0;
-      margin-bottom: 6rem;
-      overflow: visible;
-    }
-
-    .exhibit-meta {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-bottom: 1.5rem;
-      grid-column: 1 / -1;
-    }
-
-    .image-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      position: relative;
-      overflow: visible;
-    }
-
-    .artwork-container {
-      position: relative;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      cursor: pointer;
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-
-    .artwork-image-wrapper {
-      border-radius: 0.5rem;
-      overflow: hidden;
-      position: relative;
-    }
-
-
-    .artwork-container:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    }
-
-    .image-info-icon {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 200ms ease;
-      z-index: 10;
-      padding: 0;
-    }
-
-    .image-info-icon:hover {
-      background: rgba(15, 23, 42, 0.95);
-      border-color: rgba(148, 163, 184, 0.5);
-      opacity: 0.9;
-      transform: scale(1.1);
-    }
-
-    .image-info-icon svg {
-      width: 1.1rem;
-      height: 1.1rem;
-      fill: currentColor;
-    }
-
-    .artwork-image {
-      width: 100%;
-      height: auto;
-      display: block;
-      position: relative;
-      z-index: 0;
-    }
-
-    /* GPU-accelerated pixelation effect using CSS */
-    .artwork-image.pixelating {
-      filter: blur(20px) saturate(0.8);
-      transform: scale(1.05);
-      opacity: 0.7;
-    }
-
-    .artwork-image.revealing {
-      filter: blur(0px) saturate(1);
-      transform: scale(1);
-      opacity: 1;
-      transition:
-        filter 3s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 3s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 2s ease-out;
-    }
-
-    .content-column {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .artwork-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      position: relative;
-    }
-
-    .artwork-title {
-      margin: 0;
-      font-size: 1.8rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: #f9fafb;
-      line-height: 1.3;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .artwork-title > span {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .title-info-icon {
-      width: 1.25rem;
-      height: 1.25rem;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 200ms ease;
-      flex-shrink: 0;
-      margin-top: 0.15rem;
-      padding: 0;
-      align-self: flex-start;
-      flex-shrink: 0;
-    }
-
-    .title-info-icon:hover {
-      opacity: 0.8;
-      transform: scale(1.1);
-    }
-
-    .title-info-icon svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-    }
-
-    .attribution {
-      font-size: 0.85rem;
-      color: #9ca3af;
-      font-style: italic;
-      margin-top: 0.25rem;
-      flex-shrink: 0;
-    }
-
-    .interpretation-section {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      transition: filter 200ms ease;
-    }
-
-    .interpretation-section.blurred {
-      filter: blur(4px);
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .statement-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .statement-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #9ca3af;
-    }
-
-    .statement-text {
-      font-size: 1rem;
-      color: #e5e7eb;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    .generating-text {
-      font-size: 1rem;
-      color: #9ca3af;
-      font-style: italic;
-      min-height: 1.5em;
-    }
-
-    .artwork-title.generating-text {
-      font-size: 1.8rem;
-      color: #9ca3af;
-      font-style: italic;
-      min-height: 1.2em;
-    }
-
-    .text-reveal-container {
-      position: relative;
-    }
-
-    .text-placeholder {
-      visibility: hidden;
-      white-space: normal;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      margin: 0;
-      pointer-events: none;
-    }
-
-    .text-content {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      white-space: normal;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      margin: 0;
-    }
-
-    .text-content.hidden {
-      visibility: hidden;
-    }
-
-    .artwork-info .text-reveal-container {
-      position: relative;
-      min-height: 2.5em;
-      margin-bottom: 0.25rem;
-    }
-
-    .artwork-info .text-placeholder {
-      display: block;
-      font-size: 1.8rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.3;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      padding-right: 1.75rem;
-      white-space: normal;
-    }
-
-    .artwork-info .text-content {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      font-size: 1.8rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.3;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      white-space: normal;
-    }
-
-    .artwork-info .text-content .title-info-icon {
-      position: relative;
-      vertical-align: baseline;
-    }
-
-    .statement-text.text-placeholder {
-      display: block;
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-
-    .statement-text.text-content {
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-
-    /* Character-by-character reveal animation */
-    .char-reveal {
-      opacity: 0;
-      display: inline;
-    }
-
-    .char-reveal.revealing {
-      animation: charFadeIn 0.01s forwards;
-      animation-delay: var(--char-delay, 0ms);
-    }
-
-    /* Keep character spans visible after animation completes */
-    .char-reveal:not(.revealing) {
-      opacity: 1;
-    }
-
-    @keyframes charFadeIn {
-      from {
-        opacity: 0;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
       }
-      to {
-        opacity: 1;
-      }
-    }
 
-    .artist-statement {
-      border-left: 3px solid var(--accent-color, #52c8f4);
-      padding-left: 1.25rem;
-    }
-
-    .my-response {
-      border-left: 3px solid #f9fafb;
-      padding-left: 1.25rem;
-    }
-
-    .my-response .statement-text {
-      color: #f3f4f6;
-    }
-
-    /* Popover styles */
-    .popover {
-      position: absolute;
-      z-index: 10000;
-      background: radial-gradient(
-          circle at top left,
-          rgba(15, 23, 42, 0.98),
-          rgba(15, 23, 42, 0.95)
-        ),
-        rgba(5, 8, 22, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 0.75rem;
-      padding: 1.25rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(12px);
-      max-width: 400px;
-      min-width: 300px;
-      animation: popoverIn 200ms ease-out;
-      pointer-events: auto;
-    }
-
-    .popover-title {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-bottom: 0.75rem;
-    }
-
-    .popover-text {
-      font-size: 0.88rem;
-      color: #9ca3af;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .popover-section {
-      margin-bottom: 1.25rem;
-    }
-
-    .popover-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .artwork-info .text-reveal-container {
-      position: relative;
-    }
-
-    .title-popover {
-      position: absolute;
-      top: calc(100% + 0.5rem);
-      left: 0;
-      min-width: 300px;
-    }
-
-    .image-popover {
-      position: absolute;
-      top: 0;
-      max-width: none;
-      min-width: auto;
-    }
-
-    .image-popover.right-side {
-      left: 100% !important;
-      margin-left: 1rem !important;
-      right: auto !important;
-      top: 0 !important;
-      bottom: auto !important;
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 300px !important;
-      transform: none !important;
-    }
-
-    .image-popover.left-side {
-      right: 100% !important;
-      margin-right: 1rem !important;
-      left: auto !important;
-      top: 0 !important;
-      bottom: auto !important;
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 300px !important;
-      transform: none !important;
-    }
-
-    @media (max-width: 900px) {
-      .image-popover.right-side,
-      .image-popover.left-side {
-        left: auto !important;
-        right: 0 !important;
-        top: calc(100% + 0.5rem) !important;
-        width: 100% !important;
-      }
-    }
-
-    @keyframes popoverIn {
-      from {
-        opacity: 0;
-        transform: translateY(-8px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .popover-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 9999;
-      background: transparent;
-      pointer-events: auto;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.95);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      cursor: pointer;
-    }
-
-    .lightbox-image {
-      max-width: 90vw;
-      max-height: 90vh;
-      object-fit: contain;
-      cursor: default;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 2rem;
-      cursor: pointer;
-      padding: 0.5rem;
-      line-height: 1;
-      opacity: 0.8;
-      transition: opacity 150ms;
-    }
-
-    .lightbox-close:hover {
-      opacity: 1;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
       .exhibit {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        margin-bottom: 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+        padding: 0;
+        margin-bottom: 0;
+        overflow: visible;
       }
 
-      .exhibit-meta,
-      .image-column,
+      .exhibit-meta {
+        grid-column: 1 / -1;
+      }
+
+      .image-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: relative;
+        overflow: visible;
+      }
+
+      .artwork-container {
+        position: relative;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .artwork-image-wrapper {
+        border-radius: var(--radius);
+        overflow: hidden;
+        position: relative;
+      }
+
+
+      .artwork-container:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+
+      .image-info-icon {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-button);
+        background: rgba(20, 20, 20, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border-strong);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 200ms ease;
+        z-index: 10;
+        padding: 0;
+      }
+
+      .image-info-icon:hover {
+        background: rgba(20, 20, 20, 0.95);
+        border-color: var(--border-strong);
+        opacity: 0.9;
+        transform: scale(1.1);
+      }
+
+      .image-info-icon svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: currentColor;
+      }
+
+      .artwork-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        position: relative;
+        z-index: 0;
+      }
+
+      /* GPU-accelerated pixelation effect using CSS */
+      .artwork-image.pixelating {
+        filter: blur(20px) saturate(0.8);
+        transform: scale(1.05);
+        opacity: 0.7;
+      }
+
+      .artwork-image.revealing {
+        filter: blur(0px) saturate(1);
+        transform: scale(1);
+        opacity: 1;
+        transition:
+          filter 3s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 3s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 2s ease-out;
+      }
+
       .content-column {
-        grid-column: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
       }
 
+      .artwork-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        position: relative;
+      }
+
+      /* Shared by the headline and the invisible placeholder that reserves its space, so they must match exactly */
       .artwork-title {
-        font-size: 1.5rem;
-        line-height: 1.35;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 0;
+        font-family: var(--font-headline);
+        font-size: var(--text-h2);
+        font-weight: var(--headline-weight);
+        font-variation-settings: var(--headline-axes);
+        line-height: var(--leading-heading);
+        color: var(--paper);
+        text-wrap: wrap;
+        overflow-wrap: break-word;
       }
 
-      .artwork-info .text-placeholder {
-        font-size: 1.5rem;
-        line-height: 1.35;
+      .artwork-title > span {
+        flex: 1;
+        min-width: 0;
       }
 
-      .artwork-info .text-content {
-        font-size: 1.5rem;
-        line-height: 1.35;
+      .title-info-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 200ms ease;
+        flex-shrink: 0;
+        margin-top: 0.15rem;
+        padding: 0;
+        align-self: flex-start;
+        flex-shrink: 0;
+      }
+
+      .title-info-icon:hover {
+        opacity: 0.8;
+        transform: scale(1.1);
+      }
+
+      .title-info-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+
+      .interpretation-section {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        transition: filter 200ms ease;
+      }
+
+      .interpretation-section.blurred {
+        filter: blur(4px);
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .statement-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .statement-text {
+        margin: 0;
+      }
+
+      .generating-text {
+        color: var(--muted);
+      }
+
+      .text-reveal-container {
+        position: relative;
+      }
+
+      .text-placeholder {
+        visibility: hidden;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        margin: 0;
+        pointer-events: none;
+      }
+
+      .text-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        margin: 0;
+      }
+
+      .text-content.hidden {
+        visibility: hidden;
       }
 
       .artwork-info .text-reveal-container {
-        min-height: 2.2em;
+        position: relative;
+        min-height: 2.5em;
+        margin-bottom: 0.25rem;
       }
 
+      .artwork-info .text-placeholder {
+        padding-right: 1.75rem;
+      }
+
+      .artwork-info .text-content .title-info-icon {
+        position: relative;
+        vertical-align: baseline;
+      }
+
+      /* Character-by-character reveal animation */
+      .char-reveal {
+        opacity: 0;
+        display: inline;
+      }
+
+      .char-reveal.revealing {
+        animation: charFadeIn 0.01s forwards;
+        animation-delay: var(--char-delay, 0ms);
+      }
+
+      /* Keep character spans visible after animation completes */
+      .char-reveal:not(.revealing) {
+        opacity: 1;
+      }
+
+      @keyframes charFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* The system's own colour (src/data/aiView.ts) */
+      .artist-statement .label {
+        color: var(--accent);
+      }
+
+      .artist-statement {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.25rem;
+      }
+
+      .my-response {
+        border-left: 2px solid var(--paper);
+        padding-left: 1.25rem;
+      }
+
+      /* Popover styles */
       .popover {
-        max-width: calc(100vw - 2rem);
-        left: 0 !important;
-        right: 0 !important;
-        margin-left: 1rem;
-        margin-right: 1rem;
+        position: absolute;
+        z-index: 10000;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(12px);
+        max-width: 400px;
+        min-width: 300px;
+        animation: popoverIn 200ms ease-out;
+        pointer-events: auto;
+      }
+
+      .popover-title {
+        margin-bottom: var(--space-1);
+      }
+
+      .popover-text {
+        margin: 0;
+      }
+
+      .popover-section {
+        margin-bottom: 1.25rem;
+      }
+
+      .popover-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .artwork-info .text-reveal-container {
+        position: relative;
+      }
+
+      .title-popover {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        min-width: 300px;
       }
 
       .image-popover {
-        left: auto !important;
-        right: 0 !important;
-        top: calc(100% + 0.5rem) !important;
+        position: absolute;
+        top: 0;
+        max-width: none;
+        min-width: auto;
       }
-    }
-  `;
+
+      .image-popover.right-side {
+        left: 100% !important;
+        margin-left: 1rem !important;
+        right: auto !important;
+        top: 0 !important;
+        bottom: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 300px !important;
+        transform: none !important;
+      }
+
+      .image-popover.left-side {
+        right: 100% !important;
+        margin-right: 1rem !important;
+        left: auto !important;
+        top: 0 !important;
+        bottom: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 300px !important;
+        transform: none !important;
+      }
+
+      @media (max-width: 900px) {
+        .image-popover.right-side,
+        .image-popover.left-side {
+          left: auto !important;
+          right: 0 !important;
+          top: calc(100% + 0.5rem) !important;
+          width: 100% !important;
+        }
+      }
+
+      @keyframes popoverIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .popover-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+        background: transparent;
+        pointer-events: auto;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        cursor: pointer;
+      }
+
+      .lightbox-image {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+        cursor: default;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: var(--text-h2);
+        cursor: pointer;
+        padding: 0.5rem;
+        line-height: 1;
+        opacity: 0.8;
+        transition: opacity 150ms;
+      }
+
+      .lightbox-close:hover {
+        opacity: 1;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .exhibit {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          margin-bottom: 0;
+        }
+
+        .exhibit-meta,
+        .image-column,
+        .content-column {
+          grid-column: 1;
+        }
+
+
+        .artwork-info .text-reveal-container {
+          min-height: 2.2em;
+        }
+
+        .popover {
+          max-width: calc(100vw - 2rem);
+          left: 0 !important;
+          right: 0 !important;
+          margin-left: 1rem;
+          margin-right: 1rem;
+        }
+
+        .image-popover {
+          left: auto !important;
+          right: 0 !important;
+          top: calc(100% + 0.5rem) !important;
+        }
+      }
+    `,
+  ];
 
   render() {
     const exhibit = this.exhibit;
@@ -1054,11 +962,11 @@ export class MMAiExhibit extends LitElement {
               <div class="popover-overlay" @click=${this.closeImagePopover}></div>
               <div class="popover image-popover ${isOdd ? "right-side" : "left-side"}">
                 <div class="popover-section">
-                  <div class="popover-title">Visual Concept</div>
+                  <div class="popover-title label">Visual Concept</div>
                   <p class="popover-text">${exhibit.visualConcept}</p>
                 </div>
                 <div class="popover-section">
-                  <div class="popover-title">Image Generation Prompt</div>
+                  <div class="popover-title label">Image Generation Prompt</div>
                   <p class="popover-text">${exhibit.imagePrompt}</p>
                 </div>
               </div>
@@ -1101,14 +1009,14 @@ export class MMAiExhibit extends LitElement {
                 ? html`
                   <div class="popover-overlay" @click=${this.closeTitlePopover}></div>
                   <div class="popover title-popover">
-                    <div class="popover-title">Title Explanation</div>
+                    <div class="popover-title label">Title Explanation</div>
                     <p class="popover-text">${exhibit.titleExplanation}</p>
                   </div>
                 `
                 : null
             }
           </div>
-          <div class="attribution">
+          <div class="label quiet">
               Interpreted by ${this.getSystemDisplayName()}, 2026
             </div>
         </div>
@@ -1116,7 +1024,7 @@ export class MMAiExhibit extends LitElement {
         <!-- Artist Statement & My Response -->
         <div class="interpretation-section ${this.titlePopoverOpen || this.imagePopoverOpen ? "blurred" : ""}">
           <div class="statement-block artist-statement">
-            <div class="statement-label">Artist Statement</div>
+            <div class="label">Artist Statement</div>
             <div class="text-reveal-container">
               <!-- Placeholder to reserve space -->
               <p class="statement-text text-placeholder">${exhibit.artistStatement}</p>
@@ -1132,7 +1040,7 @@ export class MMAiExhibit extends LitElement {
           </div>
 
           <div class="statement-block my-response">
-            <div class="statement-label">My Response</div>
+            <div class="label">My Response</div>
             <div class="text-reveal-container">
               ${
                 exhibit.myResponse
@@ -1148,7 +1056,7 @@ export class MMAiExhibit extends LitElement {
                           : html`<p class="statement-text text-content hidden">${exhibit.myResponse}</p>`
                     }
                   `
-                  : html`<p class="statement-text" style="color: #6b7280; font-style: italic;">
+                  : html`<p class="statement-text">
                     [Response to be added]
                   </p>`
               }
@@ -1161,12 +1069,11 @@ export class MMAiExhibit extends LitElement {
     return html`
       <article
         class="exhibit"
-        style=${`--accent-color: ${this.accent};`}
         aria-label=${exhibit.artworkTitle}
       >
         <!-- Exhibit Meta -->
-        <div class="exhibit-meta">
-          Exhibit ${indexLabel} · ${exhibit.inputType}
+        <div class="exhibit-meta label label-row quiet">
+          <span>Exhibit ${indexLabel}</span><span>${INPUT_LABELS[exhibit.inputType]}</span>
         </div>
 
         <!-- Alternating Layout: Image Left/Right -->

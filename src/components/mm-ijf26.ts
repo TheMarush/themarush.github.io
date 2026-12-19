@@ -13,8 +13,11 @@ import {
   type IJF26Intro,
   type IJF26Session,
 } from "../data/ijf26.js";
+import { shared } from "../styles/shared.js";
 import { imageSrc, imageSrcset } from "../utils/images.js";
 import "./mm-back-button.ts";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
 
 type ViewMode = "chronological" | "thematic";
 
@@ -63,54 +66,36 @@ export class MMIjf26 extends LitElement {
 
     return html`
       <div class="article-page">
-        <button class="back-btn" @click=${this._close} aria-label="Back to index">
-          <span class="back-arrow" aria-hidden="true">←</span>
-          Back to coverage
-        </button>
+        <mm-back-button label="Back to coverage" @back=${this._close}></mm-back-button>
 
-        <div class="article-header">
-          ${isIntro
-            ? html`<div class="article-badge intro-badge">Introduction</div>`
-            : html`
-                <div class="article-meta-row">
-                  <span
-                    class="article-tag"
-                    style="--tag-color: ${CATEGORY_COLORS[session!.category]}"
-                  >${CATEGORY_LABELS[session!.category]}</span>
-                  <span class="article-day-time">
-                    ${DAY_LABELS[session!.day]} · ${session!.time}
-                  </span>
-                </div>
-              `}
-
-          <h1 class="article-headline">${entry.quoteHeadline}</h1>
-          <p class="article-subtitle">${entry.subtitle}</p>
-
+        <mm-page-header .crumbs=${[PROJECTS_CRUMB, { label: "IJF26" }]} headline=${entry.quoteHeadline}>
+          <p slot="lead" class="perex">${entry.subtitle}</p>
           ${session
             ? html`
-                <div class="article-byline">
-                  <span class="article-speakers">${session.speakers}</span>
-                  <span class="article-venue">${session.venue}</span>
+                <div class="chips">
+                  <span class="chip category" style="--c: ${CATEGORY_COLORS[session.category]}">${CATEGORY_LABELS[session.category]}</span>
+                  <span class="label quiet">${DAY_LABELS[session.day]}</span>
+                  <span class="label quiet">${session.time}</span>
                 </div>
+                <p class="byline label">${session.speakers}</p>
+                <p class="label quiet">${session.venue}</p>
               `
-            : null}
-        </div>
-
-        <div class="article-divider"></div>
+            : html`<span class="chip">Introduction</span>`}
+        </mm-page-header>
 
         ${session?.image
-          ? html`<div class="article-image-wrap">
+          ? html`<div class="frame article-image-wrap">
               <img class="article-image" src=${imageSrc(session.image)} srcset=${ifDefined(imageSrcset(session.image))} sizes="(max-width: 980px) 100vw, 980px" alt="${session.subtitle}" loading="lazy" />
             </div>`
           : null}
 
-        <div class="article-body">
+        <div class="article-body prose">
           ${unsafeHTML(entry.body)}
         </div>
 
         ${session?.url
           ? html`<div class="article-footer">
-              <a class="ijf-link" href="${session.url}" target="_blank" rel="noopener noreferrer">
+              <a href="${session.url}" target="_blank" rel="noopener noreferrer">
                 Official programme page <span aria-hidden="true">↗</span>
               </a>
             </div>`
@@ -125,7 +110,7 @@ export class MMIjf26 extends LitElement {
     const expanded = this.introExpanded;
     return html`
       <article
-        class="intro-card ${expanded ? "intro-card--expanded" : ""}"
+        class="intro-card panel ${expanded ? "intro-card--expanded" : ""}"
         aria-label="Introduction: ${ijf26Intro.subtitle}"
       >
         <div
@@ -135,12 +120,12 @@ export class MMIjf26 extends LitElement {
           @click=${() => { this.introExpanded = !this.introExpanded; }}
           @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") this.introExpanded = !this.introExpanded; }}
         >
-          <div class="intro-label">Introduction</div>
-          <h2 class="intro-headline">${ijf26Intro.quoteHeadline}</h2>
-          <p class="intro-subtitle-text">${ijf26Intro.subtitle}</p>
-          <p class="intro-hook">${ijf26Intro.hook}</p>
-          <span class="read-link" aria-hidden="true">
-            ${expanded ? html`Collapse <span>↑</span>` : html`Read <span>→</span>`}
+          <div class="label">Introduction</div>
+          <h2>${ijf26Intro.quoteHeadline}</h2>
+          <p class="subtitle">${ijf26Intro.subtitle}</p>
+          <p>${ijf26Intro.hook}</p>
+          <span class="link" aria-hidden="true">
+            ${expanded ? html`Collapse ↑` : html`Read →`}
           </span>
         </div>
 
@@ -150,15 +135,15 @@ export class MMIjf26 extends LitElement {
               <figure class="intro-img-float">
                 <img src=${imageSrc(ijf26Intro.image)} srcset=${ifDefined(imageSrcset(ijf26Intro.image))} sizes="(max-width: 560px) 100vw, 270px" alt="Andrea Marchi photographing the Rewriting Her Story panel at IJF26" loading="lazy" />
                 <figcaption>
-                  Photo: Andrea Marchi ·
+                  <span>Photo: Andrea Marchi</span>
                   <a href="${REWRITING_HER_STORY_URL}" target="_blank" rel="noopener noreferrer">
                     Rewriting her story: how news coverage can fight, not fuel, violence against women
                   </a>
-                  · IJF26
+                  <span>IJF26</span>
                 </figcaption>
               </figure>
             ` : null}
-            <div class="intro-body-text">
+            <div class="prose">
               ${unsafeHTML(ijf26Intro.body)}
             </div>
             <div style="clear:both"></div>
@@ -169,27 +154,25 @@ export class MMIjf26 extends LitElement {
   }
 
   private _renderCard(session: IJF26Session): TemplateResult {
-    const color = CATEGORY_COLORS[session.category];
     return html`
       <article
         class="card"
-        style="--cat-color: ${color}"
+        style="--c: ${CATEGORY_COLORS[session.category]}"
         @click=${() => this._open(session.id)}
         role="button"
         tabindex="0"
         @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") this._open(session.id); }}
         aria-label="Read: ${session.quoteHeadline}"
       >
-        <div class="card-top-bar"></div>
         <div class="card-content">
           <div class="card-meta-row">
-            <span class="card-tag">${CATEGORY_LABELS[session.category]}</span>
-            <span class="card-time">${session.time}</span>
+            <span class="chip category">${CATEGORY_LABELS[session.category]}</span>
+            <span class="label quiet">${session.time}</span>
           </div>
-          <h3 class="card-headline">${session.quoteHeadline}</h3>
-          <p class="card-subtitle">${session.subtitle}</p>
+          <h3>${session.quoteHeadline}</h3>
+          <p class="subtitle">${session.subtitle}</p>
           <p class="card-hook">${session.hook}</p>
-          <span class="read-link" aria-hidden="true">Read <span>→</span></span>
+          <span class="link" aria-hidden="true">Read →</span>
         </div>
       </article>
     `;
@@ -205,10 +188,10 @@ export class MMIjf26 extends LitElement {
         const daySessions = sessions.filter((s) => s.day === day);
         if (!daySessions.length) return html``;
         return html`
-          <section class="day-group" aria-labelledby="day-${day}">
-            <h2 class="day-header" id="day-${day}">
-              <span class="day-name">${DAY_LABELS[day]}</span>
-              <span class="day-count">${daySessions.length} session${daySessions.length !== 1 ? "s" : ""}</span>
+          <section class="group" aria-labelledby="day-${day}">
+            <h2 class="group-header" id="day-${day}">
+              ${DAY_LABELS[day]}
+              <span class="label quiet">${daySessions.length} session${daySessions.length !== 1 ? "s" : ""}</span>
             </h2>
             <div class="cards-grid">
               ${daySessions.map((s) => this._renderCard(s))}
@@ -227,13 +210,11 @@ export class MMIjf26 extends LitElement {
       ${filtered.map((cat) => {
         const catSessions = ijf26Sessions.filter((s) => s.category === cat);
         if (!catSessions.length) return html``;
-        const color = CATEGORY_COLORS[cat];
         return html`
-          <section class="cat-group" aria-labelledby="cat-${cat}">
-            <h2 class="cat-header" id="cat-${cat}" style="--cat-color: ${color}">
-              <span class="cat-accent"></span>
+          <section class="group" aria-labelledby="cat-${cat}">
+            <h2 class="group-header by-category" id="cat-${cat}" style="--c: ${CATEGORY_COLORS[cat]}">
               ${CATEGORY_LABELS[cat]}
-              <span class="cat-count">${catSessions.length}</span>
+              <span class="label quiet">${catSessions.length}</span>
             </h2>
             <div class="cards-grid">
               ${catSessions.map((s) => this._renderCard(s))}
@@ -247,18 +228,21 @@ export class MMIjf26 extends LitElement {
   private _renderFilterBar(): TemplateResult {
     const usedCategories = [...new Set(ijf26Sessions.map((s) => s.category))];
     return html`
-      <div class="filter-bar" role="toolbar" aria-label="Filter by category">
+      <div class="chips" role="toolbar" aria-label="Filter by category">
         <button
-          class="filter-pill ${this.activeFilter === null ? "active" : ""}"
+          type="button"
+          class="chip"
+          aria-pressed=${this.activeFilter === null}
           @click=${() => { this.activeFilter = null; }}
         >All</button>
         ${usedCategories.map((cat) => {
-          const color = CATEGORY_COLORS[cat];
           const isActive = this.activeFilter === cat;
           return html`
             <button
-              class="filter-pill ${isActive ? "active" : ""}"
-              style="--pill-color: ${color}"
+              type="button"
+              class="chip filter"
+              style="--c: ${CATEGORY_COLORS[cat]}"
+              aria-pressed=${isActive}
               @click=${() => { this.activeFilter = isActive ? null : cat; }}
             >${CATEGORY_LABELS[cat]}</button>
           `;
@@ -270,28 +254,30 @@ export class MMIjf26 extends LitElement {
   private _renderIndex(): TemplateResult {
     return html`
       <div class="index-page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-        <header class="page-header">
-          <div class="header-kicker">International Journalism Festival · Perugia · April 16–18, 2026</div>
-          <h1 class="page-title">IJF26 Coverage</h1>
-          <p class="page-intro">
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "IJF26" }]}
+          meta="2026"
+          headline="IJF26 Coverage">
+          <p slot="lead" class="perex">
             Nineteen panels across three days. Notes taken in the rooms, in real time.
             Feminist journalism, cybersecurity, conflict reporting, the future of the craft.
           </p>
-        </header>
+        </mm-page-header>
 
         ${this._renderIntroCard()}
 
         <div class="controls-bar">
-          <div class="view-toggle" role="group" aria-label="View mode">
+          <div class="chips" role="group" aria-label="View mode">
             <button
-              class="toggle-btn ${this.viewMode === "chronological" ? "active" : ""}"
+              type="button"
+              class="chip"
+              aria-pressed=${this.viewMode === "chronological"}
               @click=${() => { this.viewMode = "chronological"; }}
             >Chronological</button>
             <button
-              class="toggle-btn ${this.viewMode === "thematic" ? "active" : ""}"
+              type="button"
+              class="chip"
+              aria-pressed=${this.viewMode === "thematic"}
               @click=${() => { this.viewMode = "thematic"; }}
             >Thematic</button>
           </div>
@@ -322,661 +308,183 @@ export class MMIjf26 extends LitElement {
 
   // ─── STYLES ───────────────────────────────────────────────────────────────
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-      color: #f9fafb;
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 4rem;
-    }
-
-    /* ── Back row ────────────────────────────────────────────────────── */
-
-    .back-row {
-      padding-bottom: 1rem;
-    }
-
-    /* ── Page header ──────────────────────────────────────────────────── */
-
-    .page-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .header-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      margin-bottom: 0.6rem;
-    }
-
-    .page-title {
-      margin: 0 0 0.75rem;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      color: #f9fafb;
-    }
-
-    .page-intro {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.7;
-      color: #9ca3af;
-      max-width: 640px;
-    }
-
-    /* ── Intro card ───────────────────────────────────────────────────── */
-
-    .intro-card {
-      display: block;
-      margin-bottom: 2.5rem;
-      border: 1px solid rgba(248, 250, 252, 0.12);
-      border-left: 4px solid #f9fafb;
-      background: rgba(248, 250, 252, 0.03);
-      cursor: pointer;
-      transition: border-color 150ms ease, background 150ms ease;
-      border-radius: 0 0.5rem 0.5rem 0;
-    }
-
-    .intro-card:hover,
-    .intro-card:focus-visible {
-      background: rgba(248, 250, 252, 0.06);
-      border-color: rgba(248, 250, 252, 0.25);
-      border-left-color: #f9fafb;
-      outline: none;
-    }
-
-    .intro-card-inner {
-      padding: 2rem 2.25rem;
-    }
-
-    .intro-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      margin-bottom: 0.75rem;
-    }
-
-    .intro-headline {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-family: var(--font-heading);
-      font-weight: 700;
-      line-height: 1.25;
-      color: #f9fafb;
-    }
-
-    .intro-subtitle-text {
-      margin: 0 0 1rem;
-      font-size: 0.95rem;
-      color: #9ca3af;
-      font-style: italic;
-    }
-
-    .intro-hook {
-      margin: 0 0 1.25rem;
-      font-size: 0.97rem;
-      color: #d1d5db;
-      line-height: 1.75;
-      max-width: 680px;
-    }
-
-    .intro-card--expanded .intro-card-inner {
-      border-bottom: 1px solid rgba(248, 250, 252, 0.08);
-      padding-bottom: 1.5rem;
-      margin-bottom: 0;
-    }
-
-    .intro-expanded-body {
-      padding: 2rem 2.25rem 2.25rem;
-      font-size: 1.02rem;
-      line-height: 1.85;
-      color: #d1d5db;
-    }
-
-    .intro-img-float {
-      float: right;
-      margin: 0 0 1.5rem 2rem;
-      width: 270px;
-      flex-shrink: 0;
-    }
-
-    .intro-img-float img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 0.25rem;
-    }
-
-    .intro-img-float figcaption {
-      margin-top: 0.5rem;
-      font-size: 0.7rem;
-      color: #6b7280;
-      line-height: 1.5;
-    }
-
-    .intro-img-float figcaption a {
-      color: #6b7280;
-      text-decoration: underline;
-      text-decoration-color: rgba(107, 114, 128, 0.4);
-      transition: color 150ms;
-    }
-
-    .intro-img-float figcaption a:hover {
-      color: #9ca3af;
-    }
-
-    .intro-body-text p {
-      margin: 0 0 1.5em;
-    }
-
-    .intro-body-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 560px) {
-      .intro-img-float {
-        float: none;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
         width: 100%;
-        margin: 0 0 1.5rem;
       }
-    }
 
-    /* ── Controls bar ─────────────────────────────────────────────────── */
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: flex-start;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.08);
-    }
-
-    .view-toggle {
-      display: flex;
-      gap: 0;
-      flex-shrink: 0;
-    }
-
-    .toggle-btn {
-      background: none;
-      border: 1px solid rgba(248, 250, 252, 0.2);
-      color: #9ca3af;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.45rem 1.1rem;
-      cursor: pointer;
-      transition: background 120ms, color 120ms, border-color 120ms;
-    }
-
-    .toggle-btn:first-child {
-      border-radius: 0.25rem 0 0 0.25rem;
-    }
-
-    .toggle-btn:last-child {
-      border-radius: 0 0.25rem 0.25rem 0;
-      border-left: none;
-    }
-
-    .toggle-btn.active {
-      background: #f9fafb;
-      color: #0f172a;
-      border-color: #f9fafb;
-    }
-
-    .toggle-btn:not(.active):hover {
-      color: #f9fafb;
-      border-color: rgba(248, 250, 252, 0.5);
-    }
-
-    /* ── Filter bar ───────────────────────────────────────────────────── */
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      flex: 1;
-    }
-
-    .filter-pill {
-      background: none;
-      border: 1px solid rgba(248, 250, 252, 0.15);
-      color: #9ca3af;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 120ms, color 120ms, border-color 120ms;
-      white-space: nowrap;
-    }
-
-    .filter-pill:hover {
-      color: #f9fafb;
-      border-color: rgba(248, 250, 252, 0.4);
-    }
-
-    .filter-pill.active {
-      background: var(--pill-color, #f9fafb);
-      border-color: var(--pill-color, #f9fafb);
-      color: #0f172a;
-      font-weight: 600;
-    }
-
-    .filter-pill:first-child.active {
-      background: #f9fafb;
-      border-color: #f9fafb;
-      color: #0f172a;
-    }
-
-    /* ── Day groups ───────────────────────────────────────────────────── */
-
-    .day-group {
-      margin-bottom: 3.5rem;
-    }
-
-    .day-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      margin: 0 0 1.5rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.1);
-    }
-
-    .day-name {
-      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #f9fafb;
-    }
-
-    .day-count {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #6b7280;
-    }
-
-    /* ── Category groups ──────────────────────────────────────────────── */
-
-    .cat-group {
-      margin-bottom: 3rem;
-    }
-
-    .cat-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0 0 1.5rem;
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #f9fafb;
-    }
-
-    .cat-accent {
-      display: inline-block;
-      width: 3px;
-      height: 1.2em;
-      background: var(--cat-color, #f9fafb);
-      border-radius: 1px;
-      flex-shrink: 0;
-    }
-
-    .cat-count {
-      font-size: 0.72rem;
-      font-weight: 400;
-      color: #6b7280;
-      letter-spacing: 0.08em;
-    }
-
-    /* ── Cards grid ───────────────────────────────────────────────────── */
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: rgba(248, 250, 252, 0.06);
-      border: 1px solid rgba(248, 250, 252, 0.06);
-    }
-
-    @media (max-width: 900px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .subtitle {
+        font-style: italic;
       }
-    }
 
-    @media (max-width: 560px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
+      /* ── Intro card ───────────────────────────────────────────────────── */
+
+      .intro-card {
+        margin-top: var(--space-4);
+        padding: 0;
       }
-    }
 
-    /* ── Card ─────────────────────────────────────────────────────────── */
-
-    .card {
-      background: #111827;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: background 150ms ease;
-      position: relative;
-    }
-
-    .card:hover,
-    .card:focus-visible {
-      background: rgba(248, 250, 252, 0.04);
-      outline: none;
-    }
-
-    .card:focus-visible {
-      outline: 2px solid var(--cat-color, #f9fafb);
-      outline-offset: -2px;
-    }
-
-    .card-top-bar {
-      height: 2px;
-      background: var(--cat-color, #6b7280);
-      flex-shrink: 0;
-    }
-
-    .card-content {
-      padding: 1.25rem 1.35rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex: 1;
-    }
-
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .card-tag {
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cat-color, #9ca3af);
-      font-weight: 600;
-    }
-
-    .card-time {
-      font-size: 0.65rem;
-      letter-spacing: 0.06em;
-      color: #6b7280;
-      white-space: nowrap;
-    }
-
-    .card-headline {
-      margin: 0;
-      font-size: 1.05rem;
-      font-family: var(--font-heading);
-      font-weight: 700;
-      line-height: 1.3;
-      color: #f9fafb;
-    }
-
-    .card-subtitle {
-      margin: 0;
-      font-size: 0.78rem;
-      color: #6b7280;
-      line-height: 1.5;
-      font-style: italic;
-    }
-
-    .card-hook {
-      margin: 0;
-      font-size: 0.86rem;
-      color: #9ca3af;
-      line-height: 1.65;
-      flex: 1;
-    }
-
-    .read-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-top: 0.25rem;
-      transition: color 150ms;
-    }
-
-    .card:hover .read-link,
-    .intro-card:hover .read-link {
-      color: #f9fafb;
-    }
-
-    /* ── Article page ─────────────────────────────────────────────────── */
-
-    .article-page {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: none;
-      border: none;
-      color: #6b7280;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 0 0 1.25rem;
-      transition: color 150ms;
-    }
-
-    .back-btn:hover {
-      color: #f9fafb;
-    }
-
-    .back-arrow {
-      font-size: 1rem;
-    }
-
-    .article-header {
-      margin-bottom: 2rem;
-    }
-
-    .article-badge {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      margin-bottom: 1rem;
-    }
-
-    .intro-badge {
-      font-weight: 600;
-      color: #f9fafb;
-    }
-
-    .article-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .article-tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--tag-color, #f9fafb);
-      font-weight: 700;
-      border: 1px solid var(--tag-color, #f9fafb);
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    .article-day-time {
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      color: #6b7280;
-    }
-
-    .article-headline {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-family: var(--font-heading);
-      font-weight: 700;
-      line-height: 1.2;
-      color: #f9fafb;
-      letter-spacing: normal;
-    }
-
-    .article-subtitle {
-      margin: 0 0 1.25rem;
-      font-size: 1.05rem;
-      color: #9ca3af;
-      line-height: 1.5;
-      font-style: italic;
-    }
-
-    .article-byline {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .article-speakers {
-      font-size: 0.8rem;
-      color: #6b7280;
-      line-height: 1.5;
-    }
-
-    .article-venue {
-      font-size: 0.75rem;
-      color: #4b5563;
-      letter-spacing: 0.04em;
-    }
-
-    .article-divider {
-      height: 1px;
-      background: rgba(248, 250, 252, 0.1);
-      margin-bottom: 2rem;
-    }
-
-    /* ── Article image ───────────────────────────────────────────────── */
-
-    .article-image-wrap {
-      margin-bottom: 2rem;
-      border-radius: 0.375rem;
-      overflow: hidden;
-    }
-
-    .article-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 480px;
-      object-fit: cover;
-    }
-
-    /* ── Article footer ──────────────────────────────────────────────── */
-
-    .article-footer {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(248, 250, 252, 0.08);
-    }
-
-    .ijf-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6b7280;
-      text-decoration: none;
-      transition: color 150ms;
-    }
-
-    .ijf-link:hover {
-      color: #f9fafb;
-    }
-
-    /* ── Article body ─────────────────────────────────────────────────── */
-
-    .article-body {
-      font-size: 1.02rem;
-      line-height: 1.85;
-      color: #d1d5db;
-    }
-
-    .article-body p {
-      margin: 0 0 1.5em;
-    }
-
-    .article-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .article-body strong {
-      color: #f9fafb;
-      font-weight: 600;
-    }
-
-    .article-body ol {
-      margin: 0.5em 0 1.5em;
-      padding-left: 1.6em;
-    }
-
-    .article-body ol li {
-      margin-bottom: 0.65em;
-      padding-left: 0.25em;
-    }
-
-    .article-body ol li::marker {
-      color: #6b7280;
-      font-weight: 600;
-    }
-
-    /* ── Responsive tweaks ────────────────────────────────────────────── */
-
-    @media (max-width: 680px) {
       .intro-card-inner {
-        padding: 1.5rem 1.25rem;
+        padding: var(--space-3);
+        cursor: pointer;
       }
+
+      .intro-card-inner:hover .link,
+      .card:hover .link {
+        background-size: 100% 3px;
+      }
+
+      .intro-card h2 {
+        margin-top: 0.25rem;
+      }
+
+      .intro-expanded-body {
+        display: flow-root;
+        padding: var(--space-3);
+        border-top: 1px solid var(--border);
+      }
+
+      .intro-img-float {
+        float: right;
+        width: 270px;
+        margin: 0.3rem 0 var(--space-3) var(--space-3);
+      }
+
+      .intro-img-float img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius);
+      }
+
+      figcaption {
+        margin-top: var(--space-1);
+      }
+
+      figcaption span {
+        display: block;
+      }
+
+      @media (max-width: 700px) {
+        .intro-img-float {
+          float: none;
+          width: 100%;
+          margin: 0 0 var(--space-3);
+        }
+      }
+
+      /* ── Controls: view and filters ───────────────────────────────────── */
 
       .controls-bar {
-        flex-direction: column;
-        gap: 0.75rem;
+        display: grid;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
       }
 
-      .page-title {
-        font-size: 1.75rem;
+      /* A pressed category fills with its colour */
+      button.chip.filter:hover {
+        border-color: var(--c);
       }
-    }
-  `;
+
+      button.chip.filter[aria-pressed="true"] {
+        color: var(--bg);
+        border-color: transparent;
+        background: color-mix(in srgb, var(--c) 80%, white);
+      }
+
+      /* ── Day and category groups ──────────────────────────────────────── */
+
+      .group {
+        margin-top: var(--space-4);
+      }
+
+      .group-header {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-2);
+      }
+
+      .by-category::before {
+        content: "";
+        align-self: center;
+        width: 3px;
+        height: 1.2em;
+        background: var(--c);
+      }
+
+      /* ── Cards ────────────────────────────────────────────────────────── */
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+        gap: var(--space-2);
+      }
+
+      .card {
+        display: flex;
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c);
+        border-radius: var(--radius);
+        background: var(--surface);
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+      }
+
+      .card:hover {
+        border-color: var(--c);
+      }
+
+      .card-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1;
+        padding: var(--space-3);
+      }
+
+      .card-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem var(--space-1);
+        margin-bottom: var(--space-2);
+      }
+
+      .card .link {
+        margin-top: auto;
+      }
+
+      /* ── Article ──────────────────────────────────────────────────────── */
+
+      mm-back-button {
+        margin-bottom: var(--space-3);
+      }
+
+      .byline {
+        margin-top: var(--space-2);
+      }
+
+      .article-image-wrap {
+        margin-top: var(--space-4);
+      }
+
+      .article-image {
+        max-height: 480px;
+        object-fit: cover;
+      }
+
+      .article-body {
+        margin-top: var(--space-4);
+      }
+
+      .article-footer {
+        margin-top: var(--space-4);
+      }
+    `,
+  ];
 }
 
 declare global {

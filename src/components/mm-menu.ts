@@ -386,7 +386,7 @@ export class MMMenu extends LitElement {
       background: rgba(12, 12, 12, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(82, 200, 244, 0.2);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.2);
       box-sizing: border-box;
     }
 
@@ -394,15 +394,14 @@ export class MMMenu extends LitElement {
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #52C8F4;
+      font-family: var(--font-headline);
+      font-size: var(--text-h3);
+      font-weight: var(--headline-weight);
+      font-variation-settings: var(--headline-axes);
+      color: var(--paper);
       padding: 0;
       margin-right: 2rem;
       flex-shrink: 0;
-      font-family: inherit;
       white-space: nowrap;
     }
 
@@ -422,11 +421,8 @@ export class MMMenu extends LitElement {
       border: none;
       border-bottom: 2px solid transparent;
       cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: #9ca3af;
+      font-size: var(--text-body);
+      color: var(--text);
       padding: 0 0.875rem;
       height: 3.5rem;
       transition: color 0.2s, border-color 0.2s;
@@ -436,12 +432,12 @@ export class MMMenu extends LitElement {
     }
 
     .nav-link:hover {
-      color: #f1f5f9;
+      color: var(--accent);
     }
 
     .nav-link.active {
-      color: #52C8F4;
-      border-bottom-color: #52C8F4;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     /* ── Overflow "···" dropdown ── */
@@ -457,9 +453,8 @@ export class MMMenu extends LitElement {
       border: none;
       border-bottom: 2px solid transparent;
       cursor: pointer;
-      font-size: 1.1rem;
-      letter-spacing: 0.15em;
-      color: #9ca3af;
+      font-size: var(--text-body);
+      color: var(--text);
       padding: 0 0.75rem;
       height: 3.5rem;
       transition: color 0.2s, border-color 0.2s;
@@ -469,12 +464,12 @@ export class MMMenu extends LitElement {
     }
 
     .overflow-btn:hover {
-      color: #f1f5f9;
+      color: var(--accent);
     }
 
     .overflow-btn.active {
-      color: #52C8F4;
-      border-bottom-color: #52C8F4;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .overflow-dropdown {
@@ -487,7 +482,7 @@ export class MMMenu extends LitElement {
       background: rgba(10, 10, 10, 0.98);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(82, 200, 244, 0.15);
+      border: 1px solid rgba(244, 239, 230, 0.15);
       border-radius: 6px;
       padding: 0.375rem;
       z-index: 200;
@@ -504,13 +499,10 @@ export class MMMenu extends LitElement {
       border: none;
       cursor: pointer;
       text-align: left;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: #9ca3af;
+      font-size: var(--text-body);
+      color: var(--text);
       padding: 0.625rem 0.75rem;
-      border-radius: 4px;
+      border-radius: var(--radius-button);
       transition: color 0.2s, background 0.2s;
       white-space: nowrap;
       font-family: inherit;
@@ -518,13 +510,13 @@ export class MMMenu extends LitElement {
     }
 
     .overflow-item:hover {
-      color: #f1f5f9;
+      color: var(--accent);
       background: rgba(255, 255, 255, 0.05);
     }
 
     .overflow-item.active {
-      color: #52C8F4;
-      background: rgba(82, 200, 244, 0.08);
+      color: var(--accent);
+      background: rgba(244, 239, 230, 0.08);
     }
 
     /* Social icons area — visually separated from nav links */
@@ -552,7 +544,7 @@ export class MMMenu extends LitElement {
       justify-content: center;
       margin-left: 0.625rem;
       flex-shrink: 0;
-      border-radius: 4px;
+      border-radius: var(--radius-button);
     }
 
     .nav-burger:hover {
@@ -562,7 +554,7 @@ export class MMMenu extends LitElement {
     .nav-burger span {
       width: 20px;
       height: 2px;
-      background: #d1d5db;
+      background: var(--text);
       border-radius: 2px;
       transition: 0.25s ease;
       display: block;
@@ -627,13 +619,13 @@ export class MMMenu extends LitElement {
 
     .mobile-drawer.left {
       left: 0;
-      border-right: 1px solid rgba(82, 200, 244, 0.15);
+      border-right: 1px solid rgba(244, 239, 230, 0.15);
       transform: translateX(-100%);
     }
 
     .mobile-drawer.right {
       right: 0;
-      border-left: 1px solid rgba(82, 200, 244, 0.15);
+      border-left: 1px solid rgba(244, 239, 230, 0.15);
       transform: translateX(100%);
     }
 
@@ -663,40 +655,35 @@ export class MMMenu extends LitElement {
       border: none;
       cursor: pointer;
       text-align: left;
-      font-size: 0.83rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #9ca3af;
+      font-size: var(--text-body);
+      color: var(--text);
       padding: 0.75rem 0.75rem;
-      border-radius: 6px;
+      border-radius: var(--radius-button);
       transition: color 0.2s, background 0.2s;
       font-family: inherit;
     }
 
     .drawer-link:hover {
-      color: #f1f5f9;
+      color: var(--accent);
       background: rgba(255, 255, 255, 0.05);
     }
 
     .drawer-link.active {
-      color: #52C8F4;
-      background: rgba(82, 200, 244, 0.08);
+      color: var(--accent);
+      background: rgba(244, 239, 230, 0.08);
     }
 
     .drawer-link.sub {
-      font-size: 0.75rem;
-      font-weight: 500;
+      font-size: var(--text-body);
       padding-left: 1.5rem;
-      letter-spacing: 0.03em;
     }
 
     .drawer-caret {
       background: none;
       border: none;
       cursor: pointer;
-      color: #6b7280;
-      font-size: 0.65rem;
+      color: var(--text);
+      font-size: var(--text-body);
       padding: 0.5rem 0.625rem;
       transition: transform 0.2s;
       font-family: inherit;
@@ -719,36 +706,33 @@ export class MMMenu extends LitElement {
       justify-content: center;
       flex-wrap: wrap;
       padding: 0.625rem 1.5rem;
-      background: rgba(82, 200, 244, 0.04);
-      border-bottom: 1px solid rgba(82, 200, 244, 0.12);
+      background: rgba(244, 239, 230, 0.04);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.12);
       animation: slideIn 0.25s ease;
     }
 
     .submenu-link {
       background: transparent;
-      border: 1px solid rgba(82, 200, 244, 0.2);
+      border: 1px solid rgba(244, 239, 230, 0.2);
       cursor: pointer;
-      font-size: 0.73rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #9ca3af;
+      font-size: var(--text-body);
+      color: var(--text);
       padding: 0.375rem 0.875rem;
-      border-radius: 4px;
+      border-radius: var(--radius-button);
       transition: all 0.2s;
       font-family: inherit;
     }
 
     .submenu-link:hover {
-      color: #f1f5f9;
+      color: var(--accent);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(82, 200, 244, 0.4);
+      border-color: rgba(244, 239, 230, 0.4);
     }
 
     .submenu-link.active {
-      color: #52C8F4;
-      background: rgba(82, 200, 244, 0.1);
-      border-color: #52C8F4;
+      color: var(--accent);
+      background: rgba(244, 239, 230, 0.1);
+      border-color: var(--accent);
     }
 
     /* ── Content ── */

@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
 import type { Subject } from "../types/study.js";
 import { navigate, withSlash } from "../utils/navigate.js";
 
@@ -35,11 +36,11 @@ export class MMSubject extends LitElement {
     const hasLinks = this.subject.externalLink || this.subject.projectLink;
 
     return html`
-      <section class="subject-section" id="${this.subject.code.toLowerCase()}">
+      <section id="${this.subject.code.toLowerCase()}">
         <div class="subject-body">
           <div class="subject-text">
-            <h3 class="subject-title">${this.subject.code} ${this.subject.name}</h3>
-            <p class="subject-description">${this.subject.description}</p>
+            <h2>${this.subject.code} ${this.subject.name}</h2>
+            <p>${this.subject.description}</p>
           </div>
           ${this.subject.image
             ? html`<img
@@ -59,14 +60,14 @@ export class MMSubject extends LitElement {
           : ""}
         ${hasLinks
           ? html`
-              <div class="subject-links">
+              <div class="btn-row">
                 ${this.subject.externalLink
                   ? html`
                       <a
                         href="${this.subject.externalLink.url}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="subject-link external"
+                        class="btn"
                       >
                         ${this.subject.externalLink.label}
                         <span aria-hidden="true">↗</span>
@@ -77,7 +78,7 @@ export class MMSubject extends LitElement {
                   ? html`
                       <a
                         href="${withSlash(this.subject.projectLink.url)}"
-                        class="subject-link project"
+                        class="btn"
                         @click=${(e: Event) => {
                           e.preventDefault();
                           const link = this.subject.projectLink;
@@ -98,160 +99,97 @@ export class MMSubject extends LitElement {
     `;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
+      }
 
-    :host {
-      display: block;
-      width: 100%;
-    }
+      h2 {
+        font-size: var(--text-h3);
+      }
 
-    .subject-section {
-      margin-bottom: 2rem;
-      padding: 1rem;
-      border-left: 3px solid var(--button-bg, #52C8F4);
-      background-color: rgba(82, 200, 244, 0.05);
-      border-radius: 0.25rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .subject-section:hover {
-      transform: translateX(4px);
-      box-shadow: 0 2px 8px rgba(82, 200, 244, 0.2);
-    }
-
-    .subject-body {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-    }
-
-    .subject-text {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .subject-image {
-      flex-shrink: 0;
-      width: 240px;
-      height: auto;
-      border-radius: 0.375rem;
-      object-fit: contain;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .subject-image:hover {
-      opacity: 0.85;
-    }
-
-    .lightbox-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(0, 0, 0, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 1.25rem;
-      right: 1.5rem;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 1.75rem;
-      line-height: 1;
-      cursor: pointer;
-      opacity: 0.75;
-      transition: opacity 0.15s ease;
-      z-index: 1001;
-    }
-
-    .lightbox-close:hover {
-      opacity: 1;
-    }
-
-    .lightbox-image {
-      max-width: 90vw;
-      max-height: 90vh;
-      border-radius: 0.5rem;
-      object-fit: contain;
-      cursor: default;
-      animation: scaleIn 0.2s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes scaleIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .subject-title {
-      margin: 0 0 0.5rem 0;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--button-bg, #52C8F4);
-    }
-
-    .subject-description {
-      margin: 0;
-      line-height: 1.6;
-      color: inherit;
-    }
-
-    .subject-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .subject-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--button-bg, #52c8f4);
-      color: var(--button-bg, #52c8f4);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .subject-link:hover {
-      background-color: var(--button-bg, #52c8f4);
-      color: #0f172a;
-    }
-
-    .subject-link:focus-visible {
-      outline: 2px solid var(--button-bg, #52c8f4);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 480px) {
       .subject-body {
-        flex-direction: column;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+      }
+
+      .subject-text {
+        flex: 1;
+        min-width: 0;
       }
 
       .subject-image {
-        width: 100%;
-        max-width: 260px;
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        border-radius: var(--radius);
+        object-fit: contain;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
       }
-    }
 
-  `;
+      .subject-image:hover {
+        opacity: 0.85;
+      }
+
+      .btn-row {
+        margin-top: var(--space-2);
+      }
+
+      .lightbox-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: zoom-out;
+        animation: fadeIn 0.2s ease-out;
+      }
+
+      .lightbox-close {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: var(--text-h2);
+        line-height: 1;
+        cursor: pointer;
+        z-index: 1001;
+      }
+
+      .lightbox-image {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: var(--radius);
+        object-fit: contain;
+        cursor: default;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @media (max-width: 600px) {
+        .subject-body {
+          flex-direction: column;
+        }
+
+        .subject-image {
+          width: 100%;
+          max-width: 260px;
+        }
+      }
+    `,
+  ];
 }
 
 declare global {

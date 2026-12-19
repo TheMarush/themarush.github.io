@@ -15,750 +15,252 @@ import {
   goodEnoughDesignPrinciples,
   goodEnoughChartNotes,
 } from "../data/good-enough.js";
-import "./mm-back-button.ts";
+import { shared } from "../styles/shared.js";
+import { labelParts } from "../utils/text.js";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
 
 @customElement("mm-good-enough")
 export class MMGoodEnough extends LitElement {
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-      --surface: #0f1218;
-      --border: #1e2836;
-      --text: #e8edf5;
-      --text-muted: #7a8a9e;
-      --text-dim: #6b8099;
-      --highlight: #f0f4ff;
-      --accent: var(--button-bg, #52c8f4);
-      --raccoon: #a78bfa;
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-      color: var(--text);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 16.5px;
-      line-height: 1.85;
-    }
-
-    .back-row {
-      padding: 1.5rem 0 0.75rem;
-    }
-
-    /* HERO */
-    .hero {
-      padding: 1.75rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-    }
-
-    h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-tagline {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--text-muted);
-      margin-bottom: 1.8rem;
-    }
-
-    .hero-body {
-      max-width: 640px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-body strong {
-      color: var(--highlight);
-      font-weight: 600;
-    }
-
-    .dd-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .dd-chip {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border-radius: 3px;
-      border: 1px solid;
-    }
-
-    .dd-chip.discover {
-      color: var(--accent);
-      border-color: rgba(82, 200, 244, 0.3);
-      background: rgba(82, 200, 244, 0.06);
-    }
-
-    .dd-chip.define {
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.3);
-      background: rgba(251, 191, 36, 0.06);
-    }
-
-    .dd-chip.develop {
-      color: var(--raccoon);
-      border-color: rgba(167, 139, 250, 0.3);
-      background: rgba(167, 139, 250, 0.06);
-    }
-
-    /* SECTIONS */
-    .section {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section:last-of-type {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .section-marker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .phase-marker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-      margin-bottom: 1.6rem;
-      display: inline-block;
-    }
-
-    .phase-marker.discover {
-      color: var(--accent);
-      background: rgba(82, 200, 244, 0.08);
-      border: 1px solid rgba(82, 200, 244, 0.2);
-    }
-
-    .phase-marker.define {
-      color: #fbbf24;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.2);
-    }
-
-    .phase-marker.develop {
-      color: var(--raccoon);
-      background: rgba(167, 139, 250, 0.08);
-      border: 1px solid rgba(167, 139, 250, 0.2);
-    }
-
-    h2 {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 1.2rem;
-    }
-
-    h3 {
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--highlight);
-      letter-spacing: 0.01em;
-      margin: 1.8rem 0 0.75rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    p:last-child { margin-bottom: 0; }
-
-    strong { color: var(--highlight); font-weight: 600; }
-
-    em { font-style: italic; }
-
-    /* CALLOUT */
-    .callout {
-      border-left: 2px solid var(--accent);
-      padding: 1rem 1.4rem;
-      background: rgba(82, 200, 244, 0.06);
-      border-radius: 0 4px 4px 0;
-      margin: 1.5rem 0;
-    }
-
-    .callout p {
-      color: var(--text);
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    .callout.warning {
-      border-left-color: #f87171;
-      background: rgba(248, 113, 113, 0.06);
-    }
-
-    .callout.warning p {
-      color: #fca5a5;
-    }
-
-    .callout.define {
-      border-left-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.06);
-    }
-
-    .callout.define p {
-      color: #fde68a;
-    }
-
-    /* PULL QUOTE */
-    .pull-quote {
-      margin: 2rem 0;
-      padding: 1.5rem 2rem;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      background: rgba(248, 250, 252, 0.02);
-      border-radius: 0 6px 6px 0;
-    }
-
-    .pull-quote-text {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--highlight);
-      line-height: 1.7;
-      margin: 0 0 0.5rem;
-    }
-
-    .pull-quote-source {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    /* STAT GRID */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-    }
-
-    .stat-cell {
-      background: var(--surface);
-      padding: 1.2rem 1.4rem;
-    }
-
-    .stat-cell .stat-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .stat-cell .stat-value {
-      font-family: var(--font-heading);
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-
-    .stat-cell .stat-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-      line-height: 1.4;
-    }
-
-    /* CHART IMAGE */
-    .chart-img-wrap {
-      margin: 0.75rem 0 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .chart-img-wrap img {
-      display: block;
-      max-width: 62%;
-      height: auto;
-      margin: 0;
-    }
-
-    .chart-img-wrap--full img {
-      max-width: 100%;
-    }
-
-    .chart-img-caption {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      padding: 0.4rem 0.8rem;
-      border-top: 1px solid var(--border);
-      background: rgba(255,255,255,0.01);
-    }
-
-    /* METHODOLOGY ROLLOUT */
-    .methodology-rollout {
-      margin: 2rem 0 0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .methodology-rollout summary {
-      padding: 0.85rem 1.1rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      background: rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-      list-style: none;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .methodology-rollout summary:hover {
-      background: rgba(0, 0, 0, 0.45);
-      color: var(--text-muted);
-    }
-
-    .methodology-rollout summary::-webkit-details-marker { display: none; }
-
-    .methodology-rollout summary::before {
-      content: '▶';
-      font-size: 0.5rem;
-      transition: transform 0.15s;
-    }
-
-    .methodology-rollout[open] summary::before {
-      transform: rotate(90deg);
-    }
-
-    .methodology-rollout-body {
-      padding: 1.25rem 1.4rem 1.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .methodology-rollout-body h4 {
-      font-size: 0.75rem;
-      font-family: 'IBM Plex Mono', monospace;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin: 1.5rem 0 0.4rem;
-    }
-
-    .methodology-rollout-body h4:first-child {
-      margin-top: 0;
-    }
-
-    .methodology-note {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      border-left: 2px solid var(--border);
-      padding: 0.5rem 0.85rem;
-      margin: 0 0 1.25rem;
-    }
-
-    .methodology-finding {
-      margin: 0.75rem 0;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-
-    .methodology-finding-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 0.35rem;
-    }
-
-    /* CHART NOTE — fallback badge when no image is available */
-    .chart-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.25rem 0.65rem;
-      border: 1px dashed rgba(61, 79, 99, 0.7);
-      border-radius: 4px;
-      margin: 0.5rem 0 1rem;
-    }
-
-    .chart-note-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .chart-note-sep {
-      color: var(--text-dim);
-      font-size: 0.56rem;
-    }
-
-    .chart-note-q {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.56rem;
-      color: #4b5563;
-      letter-spacing: 0.03em;
-    }
-
-    /* FEATURE CARDS */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      padding: 1.4rem 1.5rem;
-      position: relative;
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--raccoon);
-    }
-
-    .feature-name {
-      font-family: var(--font-heading);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--highlight);
-      margin-bottom: 0.5rem;
-    }
-
-    .feature-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* KNOB TABLE */
-    .knob-list {
-      margin: 1.5rem 0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .knob-row {
-      display: grid;
-      grid-template-columns: 1fr 3fr;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .knob-row:last-child {
-      border-bottom: none;
-    }
-
-    .knob-name {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      padding: 0.85rem 1.2rem;
-      border-right: 1px solid var(--border);
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-    }
-
-    .knob-desc {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      padding: 0.85rem 1.2rem;
-      line-height: 1.55;
-      display: flex;
-      align-items: center;
-    }
-
-    /* SYSTEM PROMPT */
-    .system-prompt {
-      background: #0a0f1a;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--raccoon);
-      border-radius: 0 6px 6px 0;
-      padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
-      color: #c4d4e8;
-      line-height: 1.8;
-      letter-spacing: 0.01em;
-    }
-
-    .system-prompt-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--raccoon);
-      margin-bottom: 0.75rem;
-    }
-
-    /* CONVERSATION EXAMPLE */
-    .conversation {
-      margin: 1.5rem 0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .msg {
-      padding: 1rem 1.4rem;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .msg:last-child { border-bottom: none; }
-
-    .msg-role {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-
-    .msg.user .msg-role { color: var(--text-dim); }
-    .msg.companion .msg-role { color: var(--raccoon); }
-    .msg.user { background: var(--surface); }
-    .msg.companion { background: rgba(167, 139, 250, 0.04); }
-
-    .msg-text {
-      color: var(--text);
-      margin: 0;
-      font-family: 'Lora', Georgia, serif;
-      font-style: italic;
-    }
-
-    /* OPEN RESPONSE */
-    .open-responses {
-      margin: 1.5rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .open-response {
-      border-left: 2px solid rgba(248, 250, 252, 0.1);
-      padding: 0.6rem 1.2rem;
-      font-size: 0.9rem;
-      font-style: italic;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* POV STATEMENTS */
-    .pov-list {
-      margin: 1.5rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .pov-card {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.2rem 1.4rem;
-      background: var(--surface);
-    }
-
-    .pov-name {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 0.5rem;
-    }
-
-    .pov-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .pov-text strong {
-      color: var(--highlight);
-    }
-
-    /* DETAIL GRID */
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-    }
-
-    .detail-cell {
-      background: var(--surface);
-      padding: 1.2rem 1.4rem;
-    }
-
-    .detail-cell .label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .detail-cell .val {
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--highlight);
-    }
-
-    /* LESSON */
-    .lesson {
-      background: rgba(248, 113, 113, 0.05);
-      border: 1px solid rgba(248, 113, 113, 0.2);
-      border-radius: 6px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
-      position: relative;
-    }
-
-    .lesson-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #f87171;
-      margin-bottom: 0.75rem;
-    }
-
-    .lesson p {
-      color: #fca5a5;
-      margin: 0;
-      font-size: 0.93rem;
-      line-height: 1.75;
-    }
-
-    .lesson strong {
-      color: #fecaca;
-    }
-
-    /* FIVE PRINCIPLES */
-    .principles {
-      margin: 1.5rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .principle {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.95rem 1.4rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .principle:last-child { border-bottom: none; }
-
-    .principle-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .principle-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .principle-text strong { color: var(--highlight); }
-
-    @media (max-width: 700px) {
-      .page { padding: 0 1.2rem 4rem; }
-      h1 { font-size: 1.75rem; }
-      .detail-grid { grid-template-columns: 1fr; }
-      .knob-row { grid-template-columns: 1fr; }
-      .knob-name { border-right: none; border-bottom: 1px solid var(--border); padding: 0.65rem 1rem 0.35rem; }
-      .knob-desc { padding: 0.35rem 1rem 0.65rem; }
-      .stat-grid { grid-template-columns: 1fr 1fr; }
-    }
-  `;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
+      }
+
+      h3 {
+        margin-top: var(--space-4);
+      }
+
+      .chips {
+        margin-top: var(--space-3);
+      }
+
+      /* Challenge number and Double Diamond phase above each section */
+      .markers {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-1) var(--space-2);
+        margin-bottom: var(--space-2);
+      }
+
+      .callout .label {
+        margin: var(--space-1) 0;
+      }
+
+      /* The three phases: light blue, amber, violet. Amber and red also mark their key points. */
+      .discover { --c: var(--accent); }
+      .define { --c: #fbbf24; }
+      .develop { --c: #a78bfa; }
+      .warning { --c: #f87171; }
+
+      .markers .label {
+        color: var(--accent);
+      }
+
+      .warning .label {
+        color: var(--c);
+      }
+
+      /* NUMBERS */
+      .stat-value {
+        font-family: var(--font-headline);
+        font-size: var(--text-h2);
+        font-weight: var(--headline-weight);
+        font-variation-settings: var(--headline-axes);
+        line-height: var(--leading-heading);
+        color: var(--accent);
+      }
+
+      /* Four items: 4 in a row, 2 × 2 on tablets, stacked on phones, so none is ever left alone */
+      .four {
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 520px) {
+        .four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 900px) {
+        .four {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          column-gap: var(--space-3);
+        }
+
+        /* The numbers line up even when one label needs two lines */
+        .ratings .cell {
+          display: grid;
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+          row-gap: 0;
+        }
+      }
+
+      /* CHART IMAGE */
+      .chart-img-wrap {
+        margin: var(--space-3) 0;
+      }
+
+      .chart-img-wrap img {
+        display: block;
+        max-width: min(100%, 36rem);
+        height: auto;
+        border-radius: var(--radius);
+      }
+
+      .chart-img-wrap--full img {
+        max-width: 100%;
+      }
+
+      .chart-caption {
+        margin-top: var(--space-1);
+      }
+
+      .chart-note {
+        margin: var(--space-2) 0;
+      }
+
+      /* METHODOLOGY ROLLOUT */
+      .methodology-rollout {
+        margin-top: var(--space-3);
+      }
+
+      .methodology-rollout summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        width: fit-content;
+        color: var(--paper);
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+      }
+
+      .methodology-rollout summary:hover {
+        color: var(--accent);
+      }
+
+      .methodology-rollout summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .methodology-rollout summary::before {
+        content: "▶";
+        font-size: var(--text-accent);
+        color: var(--accent);
+        transition: transform 0.15s;
+      }
+
+      .methodology-rollout[open] summary::before {
+        transform: rotate(90deg);
+      }
+
+      .methodology-rollout-body {
+        padding: var(--space-2) 0;
+      }
+
+      .methodology-rollout-body h4 {
+        margin-top: var(--space-3);
+      }
+
+      .methodology-note {
+        max-width: var(--measure);
+        padding-left: var(--space-2);
+        border-left: 2px solid var(--border-strong);
+      }
+
+      .methodology-finding {
+        max-width: var(--measure);
+        margin: var(--space-3) 0;
+      }
+
+      /* KNOB TABLE and PRINCIPLES: one row each, hairlines between */
+      .knob-list,
+      .principles {
+        margin: var(--space-3) 0;
+      }
+
+      .knob-row,
+      .principle {
+        display: grid;
+        gap: 0 var(--space-3);
+        align-items: baseline;
+        padding: 0.6rem 0;
+      }
+
+      .knob-row + .knob-row {
+        border-top: 1px solid var(--border);
+      }
+
+      .knob-row h4 {
+        margin: 0;
+      }
+
+      .principle {
+        grid-template-columns: 6px 1fr;
+        gap: var(--space-2);
+      }
+
+      .principle-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        transform: translateY(-0.2em);
+      }
+
+      /* SYSTEM PROMPT and CONVERSATION */
+      .system-prompt,
+      .conversation {
+        max-width: var(--measure);
+        margin: var(--space-3) 0;
+      }
+
+      .system-prompt .label {
+        margin-bottom: var(--space-1);
+      }
+
+      .conversation p {
+        font-style: italic;
+      }
+
+      /* OPEN RESPONSES */
+      .open-responses {
+        display: grid;
+        gap: var(--space-2);
+        margin: var(--space-2) 0 var(--space-3);
+      }
+
+      .open-responses p {
+        margin: 0;
+        padding-left: var(--space-2);
+        border-left: 2px solid var(--border-strong);
+        font-style: italic;
+      }
+
+      /* POV STATEMENTS */
+      .pov-list {
+        display: grid;
+        gap: var(--space-3);
+        margin: var(--space-2) 0;
+      }
+
+      .pov-list .label {
+        margin-bottom: 0.25rem;
+      }
+
+      @media (min-width: 701px) {
+        .knob-row {
+          grid-template-columns: 1fr 2.5fr;
+        }
+      }
+    `,
+  ];
 
   private static readonly _chartImages: Partial<Record<keyof typeof goodEnoughChartNotes, string>> = {
     diagnosis: "/good-enough/Q5.png",
@@ -777,15 +279,13 @@ export class MMGoodEnough extends LitElement {
       return html`
         <div class="${wrapClass}">
           <img src="${src}" alt="${q}" loading="lazy" />
-          <div class="chart-img-caption">${q}</div>
+          <div class="chart-caption label quiet">${q}</div>
         </div>
       `;
     }
     return html`
-      <div class="chart-note">
-        <span class="chart-note-label">Viz · coming soon</span>
-        <span class="chart-note-sep">·</span>
-        <span class="chart-note-q">${q}</span>
+      <div class="chart-note label label-row quiet">
+        <span>Viz</span><span>coming soon</span><span>${q}</span>
       </div>
     `;
   }
@@ -793,36 +293,31 @@ export class MMGoodEnough extends LitElement {
   render() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-
         <!-- HERO -->
-        <div class="hero">
-          <div class="eyebrow">AI in Practice · KISK, MUNI Arts · Double Diamond</div>
-          <h1>Good Enough</h1>
-          <p class="hero-tagline">A planning tool that doesn't punish you for being human.</p>
-          <p class="hero-body">
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "Good Enough" }]}
+          meta="2026"
+          headline="A planning tool that doesn't punish you for being human.">
+          <p slot="lead" class="perex">
             This is a project about a planning companion for people with AuDHD,
             co-occurring autism and ADHD, built over one semester as part of the course
             <strong>AI in Practice</strong> at KISK, MUNI Arts, following the Double Diamond
-            design framework from the first vague idea to a deployed prototype. It started
-            because I needed it to exist.
+            design framework from the first vague idea to a deployed prototype.
           </p>
-          <div class="dd-chips">
-            <span class="dd-chip discover">Discover</span>
-            <span class="dd-chip discover">Discover</span>
-            <span class="dd-chip discover">Discover</span>
-            <span class="dd-chip define">Define</span>
-            <span class="dd-chip develop">Develop</span>
-            <span class="dd-chip develop">Develop</span>
+          <p>It started because I needed it to exist.</p>
+          <div class="chips">
+            <span class="chip category discover">Discover</span>
+            <span class="chip category discover">Discover</span>
+            <span class="chip category discover">Discover</span>
+            <span class="chip category define">Define</span>
+            <span class="chip category develop">Develop</span>
+            <span class="chip category develop">Develop</span>
           </div>
-        </div>
+        </mm-page-header>
 
         <!-- CHALLENGE 1: DEFINING THE PROJECT -->
         <div class="section">
-          <div class="section-marker">Challenge 1: Defining the project</div>
-          <span class="phase-marker discover">Double Diamond: Discover</span>
+          <div class="markers"><span class="label">Challenge 1: Defining the project</span><span class="chip category discover">Double Diamond: Discover</span></div>
           <h2>It started from being stuck</h2>
           <p>
             The project didn't begin from a clean brief. The opening message to Claude,
@@ -879,7 +374,7 @@ export class MMGoodEnough extends LitElement {
               (text) => html`
                 <div class="principle">
                   <div class="principle-dot"></div>
-                  <p class="principle-text">${unsafeHTML(text)}</p>
+                  <p>${unsafeHTML(text)}</p>
                 </div>
               `
             )}
@@ -888,8 +383,7 @@ export class MMGoodEnough extends LitElement {
 
         <!-- CHALLENGE 2: RESEARCH -->
         <div class="section">
-          <div class="section-marker">Challenge 2: Research and stakeholder mapping</div>
-          <span class="phase-marker discover">Double Diamond: Discover</span>
+          <div class="markers"><span class="label">Challenge 2: Research and stakeholder mapping</span><span class="chip category discover">Double Diamond: Discover</span></div>
           <h2>The competitive landscape</h2>
           <p>
             The landscape was mapped with AI support (Claude for synthesis, Perplexity for
@@ -933,8 +427,7 @@ export class MMGoodEnough extends LitElement {
 
         <!-- CHALLENGE 3: USER RESEARCH -->
         <div class="section">
-          <div class="section-marker">Challenge 3: User research and empathy mapping</div>
-          <span class="phase-marker discover">Double Diamond: Discover</span>
+          <div class="markers"><span class="label">Challenge 3: User research and empathy mapping</span><span class="chip category discover">Double Diamond: Discover</span></div>
           <h2>Three interviews, one methodological confrontation</h2>
           <p>
             Interview questions were drafted with Claude and then substantially revised. The AI's initial
@@ -942,9 +435,9 @@ export class MMGoodEnough extends LitElement {
             and focused on lived experience. One example of what stayed:
           </p>
 
-          <div class="pull-quote">
-            <p class="pull-quote-text">${goodEnoughPullQuotes[0].text}</p>
-            <div class="pull-quote-source">${goodEnoughPullQuotes[0].source}</div>
+          <div class="callout">
+            <p class="perex">${goodEnoughPullQuotes[0].text}</p>
+            <div class="label label-row quiet">${labelParts(goodEnoughPullQuotes[0].source)}</div>
           </div>
 
           <h3>Interview 1: Self-inquiry</h3>
@@ -956,9 +449,9 @@ export class MMGoodEnough extends LitElement {
             two weeks of near-zero. Not something discipline fixes.
           </p>
 
-          <div class="pull-quote">
-            <p class="pull-quote-text">${goodEnoughPullQuotes[1].text}</p>
-            <div class="pull-quote-source">${goodEnoughPullQuotes[1].source}</div>
+          <div class="callout">
+            <p class="perex">${goodEnoughPullQuotes[1].text}</p>
+            <div class="label label-row quiet">${labelParts(goodEnoughPullQuotes[1].source)}</div>
           </div>
 
           <h3>Interview 2: AI simulation</h3>
@@ -988,9 +481,9 @@ export class MMGoodEnough extends LitElement {
             came when something didn't go to plan and momentum broke.
           </p>
 
-          <div class="pull-quote">
-            <p class="pull-quote-text">${goodEnoughPullQuotes[2].text}</p>
-            <div class="pull-quote-source">${goodEnoughPullQuotes[2].source}</div>
+          <div class="callout">
+            <p class="perex">${goodEnoughPullQuotes[2].text}</p>
+            <div class="label label-row quiet">${labelParts(goodEnoughPullQuotes[2].source)}</div>
           </div>
 
           <p>
@@ -1005,9 +498,9 @@ export class MMGoodEnough extends LitElement {
             And the reframe that became the project's name:
           </p>
 
-          <div class="pull-quote">
-            <p class="pull-quote-text">${goodEnoughPullQuotes[3].text}</p>
-            <div class="pull-quote-source">${goodEnoughPullQuotes[3].source}</div>
+          <div class="callout">
+            <p class="perex">${goodEnoughPullQuotes[3].text}</p>
+            <div class="label label-row quiet">${labelParts(goodEnoughPullQuotes[3].source)}</div>
           </div>
 
           <div class="callout define">
@@ -1021,8 +514,7 @@ export class MMGoodEnough extends LitElement {
 
         <!-- CHALLENGE 4: SURVEY -->
         <div class="section">
-          <div class="section-marker">Challenge 4: Data synthesis and the survey</div>
-          <span class="phase-marker define">Double Diamond: Define</span>
+          <div class="markers"><span class="label">Challenge 4: Data synthesis and the survey</span><span class="chip category define">Double Diamond: Define</span></div>
           <h2>Where research and design converged</h2>
           <p>
             Five HMW (How Might We) questions were developed from the research, each addressing a
@@ -1040,9 +532,9 @@ export class MMGoodEnough extends LitElement {
           <div class="pov-list">
             ${goodEnoughPOVs.map(
               (pov) => html`
-                <div class="pov-card">
-                  <div class="pov-name">${pov.name}</div>
-                  <p class="pov-text">${unsafeHTML(pov.text)}</p>
+                <div>
+                  <div class="label">${pov.name}</div>
+                  <p>${unsafeHTML(pov.text)}</p>
                 </div>
               `
             )}
@@ -1080,8 +572,8 @@ export class MMGoodEnough extends LitElement {
               <p>Three findings were statistically significant above the scale midpoint (tested against a neutral score of 3 out of 5):</p>
 
               <div class="methodology-finding">
-                <div class="methodology-finding-label">Shame-driven avoidance</div>
-                <p style="margin:0">
+                <div class="label">Shame-driven avoidance</div>
+                <p>
                   Mean 4.00, p = .004, Cohen's d = 0.65. Seeing a growing list of unfinished tasks
                   makes respondents want to avoid the tool entirely. Medium-to-large effect. This is the
                   strongest single design constraint in the entire project: no visible failure lists, ever.
@@ -1089,8 +581,8 @@ export class MMGoodEnough extends LitElement {
               </div>
 
               <div class="methodology-finding">
-                <div class="methodology-finding-label">External pressure dependency</div>
-                <p style="margin:0">
+                <div class="label">External pressure dependency</div>
+                <p>
                   Mean 3.71, p = .012, Cohen's d = 0.56. Getting things done for others but not for
                   oneself. Medium effect. Validates the "only for me" devaluation loop identified in
                   Interview 1 and built into the 10-knob personalisation model.
@@ -1098,8 +590,8 @@ export class MMGoodEnough extends LitElement {
               </div>
 
               <div class="methodology-finding">
-                <div class="methodology-finding-label">Desire for pattern tracking</div>
-                <p style="margin:0">
+                <div class="label">Desire for pattern tracking</div>
+                <p>
                   Mean 4.25, p &lt; .001, Cohen's d = 1.17. The strongest result in the dataset, a large
                   effect. Respondents strongly want the companion to notice and reflect their own patterns
                   back to them. This directly grounds the pattern tracking feature built into the Replit
@@ -1140,18 +632,18 @@ export class MMGoodEnough extends LitElement {
                 clinical evidence, and the study does not claim to generalise beyond this convenience
                 sample.
               </p>
-              <p class="methodology-note" style="margin:1rem 0 0">
+              <p class="methodology-note">
                 Full paper available on request. This summary will be updated following instructor review.
               </p>
             </div>
           </details>
 
-          <div class="detail-grid">
+          <div class="cells four">
             ${goodEnoughSurveyDetails.map(
               (cell) => html`
-                <div class="detail-cell">
+                <div class="cell">
                   <div class="label">${cell.label}</div>
-                  <div class="val">${cell.val}</div>
+                  <div>${cell.val}</div>
                 </div>
               `
             )}
@@ -1181,13 +673,13 @@ export class MMGoodEnough extends LitElement {
             the prototype:
           </p>
 
-          <div class="stat-grid">
+          <div class="cells four ratings">
             ${goodEnoughSurveyStats.map(
               (stat) => html`
-                <div class="stat-cell">
-                  <div class="stat-label">${stat.label}</div>
+                <div class="cell">
+                  <div class="label">${stat.label}</div>
                   <div class="stat-value">${stat.value}</div>
-                  <div class="stat-desc">${stat.desc}</div>
+                  <div>${stat.desc}</div>
                 </div>
               `
             )}
@@ -1222,13 +714,13 @@ export class MMGoodEnough extends LitElement {
           ${this._chartNote("tone")}
 
           <h3>Interest in Good Enough</h3>
-          <div class="stat-grid">
+          <div class="cells">
             ${goodEnoughInterestStats.map(
               (stat) => html`
-                <div class="stat-cell">
-                  <div class="stat-label">${stat.label}</div>
+                <div class="cell">
+                  <div class="label">${stat.label}</div>
                   <div class="stat-value">${stat.value}</div>
-                  <div class="stat-desc">${stat.desc}</div>
+                  <div>${stat.desc}</div>
                 </div>
               `
             )}
@@ -1240,21 +732,20 @@ export class MMGoodEnough extends LitElement {
           <p>On what the companion must understand that most tools miss:</p>
           <div class="open-responses">
             ${goodEnoughOpenResponsesCompanion.map(
-              (r) => html`<p class="open-response">${r}</p>`
+              (r) => html`<p>${r}</p>`
             )}
           </div>
           <p>On what would make someone close it and never return:</p>
           <div class="open-responses">
             ${goodEnoughOpenResponsesClose.map(
-              (r) => html`<p class="open-response">${r}</p>`
+              (r) => html`<p>${r}</p>`
             )}
           </div>
         </div>
 
         <!-- CHALLENGE 5: IDEATION -->
         <div class="section">
-          <div class="section-marker">Challenge 5: Ideation and customer journey</div>
-          <span class="phase-marker develop">Double Diamond: Develop</span>
+          <div class="markers"><span class="label">Challenge 5: Ideation and customer journey</span><span class="chip category develop">Double Diamond: Develop</span></div>
           <h2>Fourteen ideas, eight survivors</h2>
           <p>
             Fourteen ideas were generated through AI-assisted brainwriting, then critically reviewed
@@ -1266,12 +757,12 @@ export class MMGoodEnough extends LitElement {
             The ideas that survived review and made it into the final design:
           </p>
 
-          <div class="feature-grid">
+          <div class="cells features">
             ${goodEnoughFeatures.map(
               (f) => html`
-                <div class="feature-card">
-                  <div class="feature-name">${f.name}</div>
-                  <p class="feature-desc">${unsafeHTML(f.desc)}</p>
+                <div class="cell">
+                  <h4>${f.name}</h4>
+                  <p>${unsafeHTML(f.desc)}</p>
                 </div>
               `
             )}
@@ -1292,18 +783,17 @@ export class MMGoodEnough extends LitElement {
             The companion does not show what's left. It shows only:
           </p>
 
-          <div class="conversation">
+          <div class="conversation callout">
             <div class="msg companion">
-              <div class="msg-role">Good Enough</div>
-              <p class="msg-text">"You worked on the assignment today. That counts."</p>
+              <div class="label">Good Enough</div>
+              <p>"You worked on the assignment today. That counts."</p>
             </div>
           </div>
         </div>
 
         <!-- CHALLENGE 6: PROTOTYPE -->
         <div class="section">
-          <div class="section-marker">Challenge 6: Prototype and personalisation</div>
-          <span class="phase-marker develop">Double Diamond: Develop</span>
+          <div class="markers"><span class="label">Challenge 6: Prototype and personalisation</span><span class="chip category develop">Double Diamond: Develop</span></div>
           <h2>The 10-knob spectrum model</h2>
           <p>
             At onboarding, the user rates themselves on ten dimensions (1 = does not apply, 5 = applies
@@ -1318,8 +808,8 @@ export class MMGoodEnough extends LitElement {
             ${goodEnoughKnobs.map(
               (k) => html`
                 <div class="knob-row">
-                  <div class="knob-name">${k.name}</div>
-                  <div class="knob-desc">${k.desc}</div>
+                  <h4>${k.name}</h4>
+                  <p>${k.desc}</p>
                 </div>
               `
             )}
@@ -1328,8 +818,8 @@ export class MMGoodEnough extends LitElement {
           <h3>The system prompt is a design document</h3>
           <p>Every research finding was encoded as an operational rule:</p>
 
-          <div class="system-prompt">
-            <div class="system-prompt-label">System prompt · Good Enough companion</div>
+          <div class="system-prompt callout">
+            <div class="label label-row"><span>System prompt</span><span>Good Enough companion</span></div>
             You are Good Enough, a planning companion for people with AuDHD. You always start with:
             how are you right now? And you actually use the answer. You never show the full task list
             unless explicitly asked. You surface one thread at a time. You do not remind users what
@@ -1373,7 +863,7 @@ export class MMGoodEnough extends LitElement {
 
         <!-- BUILD PROCESS -->
         <div class="section">
-          <div class="section-marker">Build process: What actually happened</div>
+          <div class="label">Build process: What actually happened</div>
           <h2>Five conversations, one connective tissue</h2>
           <p>
             The project lived across five simultaneous Claude conversations, not by design, but because
@@ -1389,8 +879,8 @@ export class MMGoodEnough extends LitElement {
             <strong>the model has no continuity. The researcher has to supply it.</strong>
           </p>
 
-          <div class="lesson">
-            <div class="lesson-label">The fabricated statistic</div>
+          <div class="callout warning">
+            <div class="label">The fabricated statistic</div>
             <p>
               During one session, Claude generated a data visualisation that included:
               <strong>"Tool abandonment (shame mechanic): 67% leave within 3 months. Goblin Tools
@@ -1398,11 +888,11 @@ export class MMGoodEnough extends LitElement {
               documentation. The number was invented, the source was invented, and it was formatted to
               look like a legitimate citation.
             </p>
-            <p style="margin-top: 0.75rem;">
+            <p>
               It was caught immediately. But a less attentive researcher would have included it. It was
               plausible. It supported the argument. It looked right.
             </p>
-            <p style="margin-top: 0.75rem;">
+            <p>
               <strong>Claude's outputs require the same critical reading as any other source. The model does
               not flag uncertainty in its citations. Verification is the researcher's job, and it cannot
               be delegated.</strong>
@@ -1417,7 +907,7 @@ export class MMGoodEnough extends LitElement {
               (text) => html`
                 <div class="principle">
                   <div class="principle-dot"></div>
-                  <p class="principle-text">${unsafeHTML(text)}</p>
+                  <p>${unsafeHTML(text)}</p>
                 </div>
               `
             )}
@@ -1435,7 +925,7 @@ export class MMGoodEnough extends LitElement {
 
         <!-- REFLECTION -->
         <div class="section">
-          <div class="section-marker">Reflection</div>
+          <div class="label">Reflection</div>
           <h2>The honest version</h2>
           <p>
             The honest version of this reflection is that the project did not feel like a clean linear

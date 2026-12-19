@@ -3,7 +3,13 @@ import { customElement, state } from "lit/decorators.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import type { PodcastEpisode } from "../data/podcast.js";
 import { podcastEpisodes, podcastIntro } from "../data/podcast.js";
-import "./mm-back-button.ts";
+import { shared } from "../styles/shared.js";
+import { splitLead } from "../utils/text.js";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
+
+/* The first two sentences are fragments that belong together */
+const [LEAD, INTRO] = splitLead(podcastIntro, 2);
 
 const PLATFORMS = [
   {
@@ -53,313 +59,148 @@ export class MMPodcast extends LitElement {
     this._expanded = next;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
-      color: #f9fafb;
-    }
-
-    .back-row {
-      margin-bottom: 1.25rem;
-    }
-
-    .meta-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #9ca3af;
-    }
-
-    h1 {
-      margin: 0.35rem 0 0.6rem;
-      font-size: 1.9rem;
-      letter-spacing: 0.04em;
-    }
-
-    .lang-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 999px;
-      padding: 0.18rem 0.65rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .intro {
-      font-size: 0.96rem;
-      color: #d1d5db;
-      line-height: 1.75;
-      max-width: 720px;
-      margin: 0 0 1.5rem;
-    }
-
-    /* ── platforms ── */
-    .platforms {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.25rem 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      margin-bottom: 2.5rem;
-    }
-
-    .platforms-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      margin: 0;
-    }
-
-    .platforms-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .platform-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.38rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: none;
-      color: #e5e7eb;
-      font-size: 0.82rem;
-      text-decoration: none;
-      transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
-    }
-
-    .platform-link:hover {
-      border-color: var(--button-bg, #52c8f4);
-      color: var(--button-bg, #52c8f4);
-      background: rgba(82, 200, 244, 0.06);
-    }
-
-    .platform-link.spotify:hover {
-      border-color: #1db954;
-      color: #1db954;
-      background: rgba(29, 185, 84, 0.06);
-    }
-
-    .platform-link.youtube:hover {
-      border-color: #ff0000;
-      color: #ff0000;
-      background: rgba(255, 0, 0, 0.06);
-    }
-
-    .platform-link svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    /* ── episodes ── */
-    .episodes {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .episode {
-      display: flex;
-      gap: 2rem;
-      align-items: flex-start;
-      padding: 2.5rem 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .episode:first-child {
-      border-top: 2px solid rgba(148, 163, 184, 0.45);
-    }
-
-    /* ── video ── */
-    .ep-media {
-      width: 280px;
-      flex-shrink: 0;
-      border-radius: 0.5rem;
-      overflow: hidden;
-      background: #0d0d0d;
-    }
-
-    /* facade: natural image size, no crop */
-    .ep-thumb {
-      display: block;
-      position: relative;
-      width: 100%;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      background: none;
-    }
-
-    .ep-thumb img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.18);
-      transition: background 150ms ease;
-    }
-
-    .ep-thumb:hover .play-overlay,
-    .ep-thumb:focus-visible .play-overlay {
-      background: rgba(0, 0, 0, 0.4);
-    }
-
-    .ep-thumb:focus-visible {
-      outline: 2px solid var(--button-bg, #52c8f4);
-      outline-offset: -2px;
-    }
-
-    .play-overlay svg {
-      width: 54px;
-      height: 38px;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
-      transition: transform 150ms ease;
-    }
-
-    .ep-thumb:hover .play-overlay svg {
-      transform: scale(1.08);
-    }
-
-    /* iframe: maintain 16:9 ratio in the same fixed-width container */
-    .ep-iframe-wrap {
-      position: relative;
-      padding-top: 56.25%;
-    }
-
-    .ep-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* ── episode content ── */
-    .ep-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      min-width: 0;
-    }
-
-    .ep-meta {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--button-bg, #52c8f4);
-      font-weight: 600;
-    }
-
-    .ep-title {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #f9fafb;
-    }
-
-    .ep-divider {
-      width: 2rem;
-      height: 2px;
-      background: rgba(148, 163, 184, 0.3);
-      border: none;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    .ep-body-wrap {
-      position: relative;
-      max-height: 5.5rem;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
-    }
-
-    .ep-body-wrap.expanded {
-      max-height: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .ep-body {
-      font-size: 0.88rem;
-      color: #d1d5db;
-      line-height: 1.8;
-    }
-
-    .ep-body p {
-      margin: 0 0 0.7rem;
-    }
-
-    .ep-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .ep-readmore {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #9ca3af;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: color 150ms ease;
-      text-align: left;
-    }
-
-    .ep-readmore:hover {
-      color: #f9fafb;
-    }
-
-    /* ── responsive ── */
-    @media (max-width: 720px) {
-      .episode {
-        flex-direction: column;
-        gap: 1.25rem;
-        padding: 2rem 0;
-      }
-
-      .ep-media {
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
         width: 100%;
       }
 
-      .ep-title {
-        font-size: 1.25rem;
+      /* ── platforms ── */
+      .platforms {
+        display: grid;
+        gap: var(--space-1);
+        margin-top: var(--space-4);
       }
-    }
 
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 1.5rem;
+      .btn svg {
+        fill: currentColor;
       }
-    }
-  `;
+
+      /* Each platform keeps its own colour */
+      .spotify:not(:hover) svg {
+        color: #1db954;
+      }
+
+      .youtube:not(:hover) svg {
+        color: #ff0000;
+      }
+
+      /* ── episodes ── */
+      .episodes {
+        margin-top: var(--space-4);
+      }
+
+      .episode {
+        display: flex;
+        gap: var(--space-4);
+        align-items: flex-start;
+        padding: var(--space-4) 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .ep-media {
+        width: 280px;
+        flex-shrink: 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* facade: natural image size, no crop */
+      .ep-thumb {
+        display: block;
+        position: relative;
+        width: 100%;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+        background: none;
+      }
+
+      .ep-thumb img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .play-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.18);
+        transition: background 150ms ease;
+      }
+
+      .ep-thumb:hover .play-overlay,
+      .ep-thumb:focus-visible .play-overlay {
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .ep-thumb:focus-visible {
+        outline-offset: -2px;
+      }
+
+      .play-overlay svg {
+        width: 54px;
+        height: 38px;
+      }
+
+      /* iframe: maintain 16:9 ratio in the same fixed-width container */
+      .ep-iframe-wrap {
+        position: relative;
+        padding-top: 56.25%;
+      }
+
+      .ep-iframe-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* ── episode content ── */
+      .ep-content {
+        min-width: 0;
+      }
+
+      .ep-content h2 {
+        margin: 0.25rem 0 var(--space-1);
+      }
+
+      .ep-body-wrap {
+        max-height: 6.5rem;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+      }
+
+      .ep-body-wrap.expanded {
+        max-height: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .ep-readmore {
+        margin-top: var(--space-1);
+      }
+
+      @media (max-width: 720px) {
+        .episode {
+          flex-direction: column;
+          gap: var(--space-2);
+        }
+
+        .ep-media {
+          width: 100%;
+        }
+      }
+    `,
+  ];
 
   private renderEpisode(ep: PodcastEpisode) {
     const isActive = this._active.has(ep.youtubeId);
@@ -404,13 +245,12 @@ export class MMPodcast extends LitElement {
         </div>
 
         <div class="ep-content">
-          <div class="ep-meta">Ep. ${ep.number} · ${ep.date}</div>
-          <h2 id="ep-title-${ep.number}" class="ep-title">${ep.title}</h2>
-          <hr class="ep-divider" />
+          <div class="label label-row quiet"><span>Ep. ${ep.number}</span><span>${ep.date}</span></div>
+          <h2 id="ep-title-${ep.number}">${ep.title}</h2>
           <div class="ep-body-wrap ${isExpanded ? 'expanded' : ''}">
             <div class="ep-body">${unsafeHTML(ep.description)}</div>
           </div>
-          <button class="ep-readmore" @click=${() => this._toggleExpanded(ep.id)}>
+          <button class="link ep-readmore" @click=${() => this._toggleExpanded(ep.id)}>
             ${isExpanded ? 'Read less ↑' : 'Read more ↓'}
           </button>
         </div>
@@ -421,19 +261,19 @@ export class MMPodcast extends LitElement {
   render() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-        <div class="meta-label">Projects → Mahdalky</div>
-        <h1>Podcast: Mahdalky</h1>
-        <span class="lang-badge">in Czech</span>
-        <p class="intro">${podcastIntro}</p>
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "Mahdalky" }]}
+          headline="Podcast: Mahdalky">
+          <p slot="lead" class="perex">${LEAD}</p>
+          <p>${INTRO}</p>
+          <span class="chip">in Czech</span>
+        </mm-page-header>
 
         <div class="platforms">
-          <p class="platforms-label">Listen on</p>
-          <div class="platforms-row">
+          <p class="label">Listen on</p>
+          <div class="btn-row">
             <a
-              class="platform-link spotify"
+              class="btn spotify"
               href="https://open.spotify.com/show/5xJhh6irxTHsp40qI5HoSO?si=c4546cb26ce24bad"
               target="_blank"
               rel="noopener noreferrer"
@@ -445,7 +285,7 @@ export class MMPodcast extends LitElement {
             </a>
             ${PLATFORMS.filter(p => p.id !== "spotify").map(p => p.id === "youtube" ? html`
               <a
-                class="platform-link youtube"
+                class="btn youtube"
                 href="${p.href}"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -457,7 +297,7 @@ export class MMPodcast extends LitElement {
               </a>
             ` : html`
               <a
-                class="platform-link"
+                class="btn"
                 href="${p.href}"
                 target="_blank"
                 rel="noopener noreferrer"

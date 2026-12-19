@@ -1,7 +1,9 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
 import { navigate } from "../utils/navigate.js";
 import { OPEN_COOKIE_SETTINGS } from "./mm-consent.js";
+import "./mm-page-header.ts";
 
 /*
  * DRAFT. Every <mark class="question"> is something that still needs an answer from Marie.
@@ -23,10 +25,14 @@ export class MMPrivacy extends LitElement {
 
   render() {
     return html`
-      <div class="privacy-container">
-        <h2 class="privacy-title">Privacy</h2>
-        <p class="intro">
-          The short version: I don't sell anything about you, I don't run ads, and I only use cookies if you say yes.
+      <div class="page">
+        <mm-page-header .crumbs=${[{ label: "Privacy" }]} headline="Privacy">
+          <p slot="lead" class="perex">
+            The short version: I don't sell anything about you, I don't run ads, and I only use cookies if you say yes.
+          </p>
+        </mm-page-header>
+        <div class="prose">
+        <p class="first">
           Here is everything this site collects, who else is involved, and how to change your mind.
         </p>
         <p>
@@ -35,7 +41,7 @@ export class MMPrivacy extends LitElement {
           ${q("Do you want to list an email address here instead of (or as well as) the form? GDPR expects a clear way to reach you.")}
         </p>
 
-        <h3>Analytics (PostHog)</h3>
+        <h2>Analytics (PostHog)</h2>
         <p>
           I use <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog</a> to see which pages
           people visit and where they get stuck. Data goes to PostHog's EU servers.
@@ -62,7 +68,7 @@ export class MMPrivacy extends LitElement {
         <p>
           Your choice is remembered in your browser's storage (not a cookie), so the banner doesn't come back on every
           page. You can change it at any time:
-          <button type="button" class="link-button" @click=${this.openCookieSettings}>Cookie settings</button>.
+          <button type="button" class="link" @click=${this.openCookieSettings}>Cookie settings</button>.
           If you withdraw consent, PostHog's cookie is deleted.
         </p>
         <p>
@@ -70,7 +76,7 @@ export class MMPrivacy extends LitElement {
           ${q("Is 'Discard client IP data' switched on in your PostHog project? If yes, I can say IP addresses are not stored.")}
         </p>
 
-        <h3>Contact form (FormSubmit)</h3>
+        <h2>Contact form (FormSubmit)</h2>
         <p>
           When you send a message, your name, email address and message go to
           <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>, a service that forwards them to
@@ -79,7 +85,7 @@ export class MMPrivacy extends LitElement {
           ${q("How long do you keep contact emails in your inbox? E.g. 'I delete them when the conversation is over' or 'after two years'.")}
         </p>
 
-        <h3>Embedded content</h3>
+        <h2>Embedded content</h2>
         <ul>
           <li>
             <strong>Miro:</strong> the disinformation map on the About page is a Miro board. It only loads when you open
@@ -99,13 +105,13 @@ export class MMPrivacy extends LitElement {
           </li>
         </ul>
 
-        <h3>Hosting</h3>
+        <h2>Hosting</h2>
         <p>
           The site is hosted on GitHub Pages. GitHub may log visitors' IP addresses for security, under
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.
         </p>
 
-        <h3>Your rights</h3>
+        <h2>Your rights</h2>
         <p>
           You can ask me what I have about you, ask me to correct or delete it, or object to how I use it. You can also
           complain to a data protection authority; in the Czech Republic that is the
@@ -113,90 +119,38 @@ export class MMPrivacy extends LitElement {
           ${q("Is the Czech authority the right one to name? You mentioned living between two countries.")}
         </p>
 
-        <p class="updated">Last updated: ${q("publication date")}</p>
+        <p class="updated label quiet">Last updated: ${q("publication date")}</p>
+        </div>
       </div>
     `;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    .privacy-container {
-      padding: 1.5rem 1rem;
-      max-width: 980px;
-      margin: 0 auto;
-      line-height: 1.8;
-    }
-
-    .privacy-title {
-      margin: 0 0 1.5rem 0;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--button-bg, #52C8F4);
-      border-bottom: 2px solid var(--button-bg, #52C8F4);
-      padding-bottom: 0.5rem;
-    }
-
-    h3 {
-      margin: 2rem 0 0.5rem;
-      color: #f1f5f9;
-    }
-
-    p, li {
-      color: #d1d5db;
-    }
-
-    ul {
-      padding-left: 1.25rem;
-    }
-
-    li {
-      margin-bottom: 0.5rem;
-    }
-
-    a,
-    .link-button {
-      color: #52c8f4;
-      text-decoration: underline;
-    }
-
-    .link-button {
-      padding: 0;
-      border: none;
-      background: none;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .updated {
-      margin-top: 2rem;
-      color: #9ca3af;
-      font-size: 0.9rem;
-    }
-
-    /* Draft-only: open questions for review */
-    .question {
-      display: block;
-      margin: 0.5rem 0;
-      padding: 0.35rem 0.6rem;
-      background: rgba(245, 214, 61, 0.15);
-      border-left: 3px solid #f5d63d;
-      color: #f5d63d;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .privacy-container {
-        padding: 1rem;
+  static styles = [
+    shared,
+    css`
+      .first {
+        margin-top: var(--space-3);
       }
 
-      .privacy-title {
-        font-size: 1.5rem;
+      h2 {
+        margin-top: var(--space-4);
       }
-    }
-  `;
+
+      .updated {
+        margin-top: var(--space-4);
+      }
+
+      /* Draft-only: open questions for review */
+      .question {
+        display: block;
+        margin: 0.5rem 0;
+        padding: 0.35rem 0.6rem;
+        background: rgba(245, 214, 61, 0.15);
+        border-left: 3px solid #f5d63d;
+        color: #f5d63d;
+      }
+    `,
+  ];
 }
 
 declare global {

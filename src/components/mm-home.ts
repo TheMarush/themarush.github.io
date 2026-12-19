@@ -1,9 +1,12 @@
-import { css, html, LitElement, nothing } from "lit";
+import { css, html, LitElement, nothing, svg } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
 import { type Artwork, artSrcset, artWebp, artworks } from "../data/art.js";
+import { shared } from "../styles/shared.js";
 import type { MMArtLightbox } from "./mm-art-lightbox.js";
 import "./mm-art-lightbox.ts";
 import { navigate, withSlash } from "../utils/navigate.js";
+import { underline } from "../utils/underline.js";
+import "./mm-page-header.ts";
 
 const INSTAGRAM = "https://www.instagram.com/the.marush.eu/";
 const LINKEDIN = "https://www.linkedin.com/in/marie-anna-mahdalov%C3%A1/";
@@ -11,20 +14,24 @@ const LINKEDIN = "https://www.linkedin.com/in/marie-anna-mahdalov%C3%A1/";
 interface Way {
   title: string;
   text: string;
-  accent: "red" | "green" | "blue";
-  art: Artwork | undefined;
+  /* Decides the card's colour */
+  role: "artist" | "advocate" | "scientist";
+  art?: Artwork;
+  /* Hand-drawn line along the top of the card, in a 320 × 16 box */
+  line: string;
   links: { label: string; href: string }[];
 }
 
 const artBySrc = (src: string) => artworks.find((a) => a.src === src);
 
-/* Three ways in. Each card takes one colour from the opening art's rainbow, and one artwork. */
+/* Pick a door. Each card takes one colour from the opening art's rainbow, and one artwork. */
 const WAYS: Way[] = [
   {
     title: "Artist",
     text: "Drawing, painting, and the “Organized Chaos” collection.",
-    accent: "red",
+    role: "artist",
     art: artBySrc("/art/rooster-with-drawing.jpg"),
+    line: "M3 9 C 45 4, 85 13, 130 8 S 205 4, 245 9 S 295 11, 317 6",
     links: [
       { label: "Gallery", href: "/gallery" },
       { label: "Shop", href: "https://the-marush.tpopsite.com/" },
@@ -33,8 +40,9 @@ const WAYS: Way[] = [
   {
     title: "Advocate",
     text: "Feminism, human rights, and honest conversations about mental health.",
-    accent: "green",
+    role: "advocate",
     art: artBySrc("/art/figure-and-mirror.jpg"),
+    line: "M3 7 C 35 12, 75 4, 120 8 S 190 13, 235 7 S 290 5, 317 10",
     links: [
       { label: "Lifelong Feminist", href: "/projects/feminism" },
       { label: "Mahdalky podcast", href: "/projects/podcast" },
@@ -43,9 +51,10 @@ const WAYS: Way[] = [
   },
   {
     title: "Information scientist",
-    text: "AI, data and cybersecurity, made human.",
-    accent: "blue",
+    text: "AI (LLMs), data, cybersecurity, and the people they affect.",
+    role: "scientist",
     art: artBySrc("/art/ladder-to-the-stars.jpg"),
+    line: "M3 10 C 55 5, 95 11, 145 7 S 215 11, 260 6 S 300 8, 317 9",
     links: [
       { label: "Good Enough", href: "/projects/good-enough" },
       { label: "Cybersecurity Seminars", href: "/projects/cybersecurity" },
@@ -115,25 +124,13 @@ export class MMHome extends LitElement {
 
   private renderManifesto() {
     return html`
-      <section class="manifesto" aria-labelledby="manifesto-title">
-        <h1 id="manifesto-title">Organized chaos, on purpose.</h1>
-        <svg class="squiggle" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="rainbow" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#e5383b" />
-              <stop offset="0.25" stop-color="#f48c2b" />
-              <stop offset="0.5" stop-color="#f5d63d" />
-              <stop offset="0.75" stop-color="#4cb848" />
-              <stop offset="1" stop-color="#3a7bd5" />
-            </linearGradient>
-          </defs>
-          <path stroke="url(#rainbow)" d="M3 10 C 40 3, 70 14, 110 8 S 180 2, 220 9 S 290 13, 317 6" />
-        </svg>
-
-        <p class="intro">
-          I am The Marush: <span class="red">artist</span>, <span class="green">advocate</span>,
-          <span class="blue">information scientist</span>.
-        </p>
+      <section class="manifesto">
+        <mm-page-header headline="Organized chaos, on purpose.">
+          <p slot="lead" class="perex">
+            I am The Marush: <span class="artist">artist</span>, <span class="advocate">advocate</span>,
+            <span class="scientist">information scientist</span>.
+          </p>
+        </mm-page-header>
         <p>
           I notice things. The pattern in the noise, the quiet person in the loud room, the feeling
           underneath the facts. Then I turn it into something you can hold: a drawing, a workshop, a
@@ -144,11 +141,11 @@ export class MMHome extends LitElement {
           feel, how dark the news gets, how loud everyone is online.
         </p>
         <p>
-          But there's another way to see it. I found it, and I want to show it to you. To help you step out
-          of <em>someday</em> and into <em>now</em>.
+          But there's another way to see it. I found it, and I want to show it to you. To help you stop
+          waiting for the perfect moment.
         </p>
-        <p>You're allowed to be more than one thing: soft and sharp, messy and precise.</p>
-        <p class="okay">It's okay.</p>
+        <p>You're allowed to be more than one thing. I'm about seven.</p>
+        <p class="okay perex">It's okay.</p>
       </section>
     `;
   }
@@ -171,14 +168,30 @@ export class MMHome extends LitElement {
     `;
   }
 
+  /* Hand-drawn line that stretches to the width of its box */
+  private renderLine(d: string) {
+    return html`
+      <svg class="card-line" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true">
+        ${svg`<path stroke="currentColor" d=${d} />`}
+      </svg>
+    `;
+  }
+
+  private renderSocial(label: string, href: string) {
+    return html`
+      <a class="plain social" href=${href} target="_blank" rel="noopener"><span>${label}${underline()}</span></a>
+    `;
+  }
+
   private renderWays() {
     return html`
-      <section class="ways" aria-labelledby="ways-title">
-        <h2 id="ways-title">Three ways in</h2>
+      <section class="section" aria-labelledby="ways-title">
+        <h2 id="ways-title">Pick a door</h2>
         <ul class="cards">
           ${WAYS.map(
             (way) => html`
-              <li class="card ${way.accent}">
+              <li class="card ${way.role}">
+                ${this.renderLine(way.line)}
                 <h3>${way.title}</h3>
                 <p>${way.text}</p>
                 <div class="card-row">
@@ -200,385 +213,247 @@ export class MMHome extends LitElement {
 
   private renderTalk() {
     return html`
-      <section class="talk" aria-labelledby="talk-title">
-        <h2 id="talk-title">Let's keep talking</h2>
-        <div class="talk-buttons">
-          <a class="big-btn instagram" href=${INSTAGRAM} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="24" height="24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-            </svg>
-            Instagram
-          </a>
-          <a class="big-btn linkedin" href=${LINKEDIN} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="24" height="24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
+      <section class="section talk" aria-labelledby="talk-title">
+        <h2 id="talk-title">Find me here</h2>
+        <div class="socials">
+          ${this.renderSocial("Instagram", INSTAGRAM)} ${this.renderSocial("LinkedIn", LINKEDIN)}
         </div>
-        <p class="more quiet">${this.link("/contact", "Other ways to reach me →")}</p>
+        <p class="more">${this.link("/contact", "Other ways to reach me →")}</p>
       </section>
     `;
   }
 
-  static styles = css`
-    :host {
-      /* Colours picked from the opening art's rainbow, lightened to read well on the dark page */
-      --red: #ff7b72;
-      --orange: #ffa94d;
-      --yellow: #ffd95c;
-      --green: #7ad67a;
-      --blue: #6ab8ff;
-      --paper: #f4efe6;
-      --text: #e4e0d8;
-      --muted: #b5b0a7;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --serif: var(--font-heading, "Lora", Georgia, serif);
-      display: block;
-      color: var(--text);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--yellow);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: var(--serif);
-      color: var(--paper);
-      font-weight: 700;
-    }
-
-    h2 {
-      font-size: clamp(1.9rem, 6vw, 2.6rem);
-      line-height: 1.1;
-      margin: 0 0 1.5rem;
-    }
-
-    /* ── 1. Opening art ── */
-    .opening {
-      max-width: 1040px;
-      margin: 0 auto;
-      overflow: hidden;
-      background: #111;
-    }
-
-    .opening img {
-      display: block;
-      width: 100%;
-      height: auto;
-      opacity: 0;
-      transform: scale(1.05);
-      transition:
-        opacity 1.2s ease,
-        transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-
-    .opening.loaded img {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Content column */
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1rem 4rem;
-      box-sizing: border-box;
-    }
-
-    section {
-      margin-top: clamp(4rem, 12vw, 7rem);
-    }
-
-    /* ── 2. Manifesto ── */
-    .manifesto {
-      max-width: 40rem;
-      margin-left: auto;
-      margin-right: auto;
-      margin-top: clamp(2.5rem, 9vw, 5rem);
-    }
-
-    .manifesto h1 {
-      font-size: clamp(2.5rem, 10.5vw, 4.75rem);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .squiggle {
-      display: block;
-      width: min(19rem, 75%);
-      height: 0.9rem;
-      margin: 0.9rem 0 2.25rem;
-      fill: none;
-      stroke-width: 4;
-      stroke-linecap: round;
-    }
-
-    .manifesto p {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 4.6vw, 1.45rem);
-      line-height: 1.6;
-      margin: 0 0 1.4em;
-    }
-
-    .manifesto .intro {
-      font-size: clamp(1.35rem, 5.4vw, 1.75rem);
-      line-height: 1.4;
-      color: var(--paper);
-    }
-
-    .intro .red { color: var(--red); }
-    .intro .green { color: var(--green); }
-    .intro .blue { color: var(--blue); }
-
-    .manifesto em {
-      color: var(--paper);
-    }
-
-    /* The quiet final beat */
-    .manifesto .okay {
-      margin: 3.5rem 0 0;
-      padding-top: 2.5rem;
-      border-top: 1px solid rgba(244, 239, 230, 0.12);
-      font-style: italic;
-      font-size: clamp(1.5rem, 6vw, 2rem);
-      color: var(--paper);
-      text-align: center;
-    }
-
-    .more {
-      margin: 1.5rem 0 0;
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .more a {
-      border-bottom: 2px solid var(--yellow);
-      padding-bottom: 2px;
-    }
-
-    .more a:hover {
-      color: var(--yellow);
-    }
-
-    /* ── 4. Three ways in ── */
-    .cards {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .cards {
-        grid-template-columns: repeat(3, 1fr);
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
       }
 
-      /* Subgrid: titles, texts and art rows line up across all three cards */
-      .cards > .card {
-        display: grid;
-        grid-row: span 3;
-        grid-template-rows: subgrid;
-        row-gap: 0;
-        align-content: start;
+      /* The three roles, each in its own colour, on the cards and in the lead sentence */
+      .artist { --accent: var(--red); }
+      .advocate { --accent: var(--green); }
+      .scientist { --accent: var(--blue); }
+
+      /* ── 1. Opening art ── */
+      .opening {
+        max-width: calc(var(--page-width) - 2 * var(--page-pad));
+        margin: 0 auto;
+        overflow: hidden;
+        background: #111;
       }
-    }
 
-    .card {
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1.4rem 1.4rem;
-      background: #141414;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 5px solid var(--accent);
-      border-radius: 6px;
-    }
-
-    /* Small artwork on the left, the card's links beside it on the right */
-    .card-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    /*
-     * Every card's art sits in the same small black frame, so the three cards line up.
-     * The pieces are drawn on black, so object-fit: contain shows each one whole
-     * and the spare space simply disappears into the background.
-     */
-    .card-art {
-      flex: 0 0 auto;
-      display: block;
-      width: 7.5rem;
-      aspect-ratio: 4 / 5;
-      /* Without this, a tall piece stretches its frame past the shared aspect ratio */
-      min-height: 0;
-      overflow: hidden;
-      padding: 0.4rem;
-      border: 0;
-      border-radius: 4px;
-      background: #000;
-      cursor: zoom-in;
-      box-sizing: border-box;
-    }
-
-    @media (min-width: 768px) {
-      .card-art {
-        width: 6.5rem;
-      }
-    }
-
-    .card-row .card-links {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-art img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform 0.4s ease;
-    }
-
-    .card-art:hover img {
-      transform: scale(1.03);
-    }
-
-
-    .card.red { --accent: var(--red); }
-    .card.green { --accent: var(--green); }
-    .card.blue { --accent: var(--blue); }
-
-    .card h3 {
-      font-size: 1.6rem;
-      line-height: 1.15;
-      margin: 0 0 0.6rem;
-    }
-
-    .card p {
-      margin: 0 0 1.25rem;
-      font-size: 1.05rem;
-      line-height: 1.55;
-      color: var(--text);
-      flex: 1;
-    }
-
-    .card-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .card-links a {
-      display: inline-block;
-      padding: 0.3rem 0;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .card-links a:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* ── 5. Let's keep talking ── */
-    .talk {
-      text-align: center;
-      padding: 3rem 0 1rem;
-    }
-
-    .talk-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-width: 22rem;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .talk-buttons {
-        flex-direction: row;
-        max-width: none;
-        justify-content: center;
-      }
-    }
-
-    .big-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      min-height: 3.6rem;
-      padding: 0 2rem;
-      border-radius: 999px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #111;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .big-btn:hover {
-      transform: translateY(-2px) rotate(-1deg);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-      color: #111;
-    }
-
-    .big-btn.instagram {
-      background: linear-gradient(100deg, var(--red), var(--orange) 55%, var(--yellow));
-    }
-
-    .big-btn.linkedin {
-      background: linear-gradient(100deg, var(--green), var(--blue) 60%);
-    }
-
-    .talk .quiet {
-      margin-top: 1.75rem;
-      font-weight: 500;
-    }
-
-    .talk .quiet a {
-      color: var(--muted);
-      border-bottom-color: rgba(244, 239, 230, 0.25);
-    }
-
-    .talk .quiet a:hover {
-      color: var(--paper);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
       .opening img {
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+        transform: scale(1.05);
+        transition:
+          opacity 1.2s ease,
+          transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .opening.loaded img {
         opacity: 1;
         transform: none;
-        transition: none;
       }
 
-      .card-art img,
-      .big-btn {
-        transition: none;
+      /* ── 2. Manifesto ── */
+      .perex span {
+        color: var(--accent);
       }
 
-      .card-art:hover img,
-      .big-btn:hover {
-        transform: none;
+      .manifesto mm-page-header {
+        margin-bottom: var(--space-3);
       }
-    }
-  `;
+
+      /* The quiet final beat */
+      .manifesto .okay {
+        margin-top: var(--space-4);
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--border);
+      }
+
+      .more {
+        margin-top: var(--space-3);
+      }
+
+      /* ── 3. Pick a door ── */
+      .cards {
+        list-style: none;
+        margin: var(--space-3) 0 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-3);
+      }
+
+      @media (min-width: 768px) {
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Subgrid: titles, texts and art rows line up across all three cards */
+        .cards > .card {
+          display: grid;
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+          row-gap: 0;
+          align-content: start;
+        }
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: calc(var(--space-3) + 5px) var(--space-3) var(--space-3);
+        /* A faint glow under the line, like light spilling from the opening art */
+        background:
+          radial-gradient(
+            ellipse 75% 5.5rem at 50% 0,
+            color-mix(in srgb, var(--accent) 15%, transparent),
+            transparent
+          ),
+          var(--surface);
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: var(--radius);
+      }
+
+      /* Hand-drawn line along the top of the card */
+      .card-line {
+        position: absolute;
+        top: -0.45rem;
+        left: 0;
+        width: 100%;
+        height: 0.9rem;
+        overflow: visible;
+        fill: none;
+        color: var(--accent);
+        stroke-width: 4;
+        stroke-linecap: round;
+        pointer-events: none;
+      }
+
+      .card-line path {
+        /* Keeps the pen width even when the line is stretched */
+        vector-effect: non-scaling-stroke;
+      }
+
+      .card p {
+        margin-bottom: var(--space-3);
+      }
+
+      /* Small artwork on the left, the card's links beside it on the right */
+      .card-row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+      }
+
+      /*
+       * Every card's art sits in the same small frame, so the three cards line up.
+       * The pieces are white lines on black: the overlay multiplies the white into the card's colour,
+       * and the screen blend makes the black disappear into the card.
+       */
+      .card-art {
+        position: relative;
+        flex: 0 0 auto;
+        display: block;
+        width: 6.5rem;
+        aspect-ratio: 4 / 5;
+        /* Without this, a tall piece stretches its frame past the shared aspect ratio */
+        min-height: 0;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        mix-blend-mode: screen;
+        cursor: zoom-in;
+      }
+
+      .card-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+
+      .card-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.4s ease;
+      }
+
+      .card-art:hover img {
+        transform: scale(1.03);
+      }
+
+      .card-links {
+        flex: 1;
+        min-width: 0;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      /* ── 4. Find me here ── */
+      .talk {
+        text-align: center;
+      }
+
+      .talk p {
+        margin-inline: auto;
+      }
+
+      .socials {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-3);
+      }
+
+      /* Comfortable to tap: at least 44px in both directions */
+      a.social {
+        display: inline-flex;
+        align-items: center;
+        min-width: 2.75rem;
+        min-height: 3rem;
+        padding: 0 var(--space-1);
+        color: var(--accent);
+      }
+
+      a.social:hover {
+        color: var(--paper);
+      }
+
+      .social .underline {
+        /* As wide as the word: without this, the drawing's own size would stretch the link */
+        width: 0;
+        min-width: 100%;
+        height: 0.6rem;
+        stroke-width: 2.5;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .opening img {
+          opacity: 1;
+          transform: none;
+        }
+
+        .card-art:hover img {
+          transform: none;
+        }
+      }
+    `,
+  ];
 }
 
 declare global {

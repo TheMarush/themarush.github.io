@@ -2,6 +2,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import { type Artwork, artSrcset, artWebp, collectionName } from "../data/art.js";
+import { shared } from "../styles/shared.js";
 
 /** Fired when the lightbox closes. `index` is the piece that was showing last. */
 export type LightboxCloseEvent = CustomEvent<{ index: number }>;
@@ -157,172 +158,152 @@ export class MMArtLightbox extends LitElement {
     `;
   }
 
-  static styles = css`
-    :host {
-      --paper: #f4efe6;
-      --text: #e4e0d8;
-      --muted: #b5b0a7;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --serif: var(--font-heading, "Lora", Georgia, serif);
-    }
-
-    dialog {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100dvh;
-      margin: 0;
-      padding: 3.5rem 1rem 1rem;
-      box-sizing: border-box;
-      border: 0;
-      /* The dialog fills the screen, so its own background does the dimming */
-      background: rgba(10, 10, 10, 0.97);
-      color: var(--text);
-      overscroll-behavior: contain;
-    }
-
-    dialog[open] {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.5);
-    }
-
-    figure {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 100%;
-      max-height: 100%;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(100dvh - 11rem);
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      animation: appear 0.3s ease;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
+  static styles = [
+    shared,
+    css`
+      dialog {
+        width: 100%;
+        height: 100%;
+        max-width: 100vw;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 3.5rem 1rem 1rem;
+        box-sizing: border-box;
+        border: 0;
+        /* The dialog fills the screen, so its own background does the dimming */
+        background: rgba(10, 10, 10, 0.97);
+        color: var(--text);
+        overscroll-behavior: contain;
       }
-    }
 
-    figcaption {
-      margin-top: 1rem;
-      text-align: center;
-    }
+      dialog[open] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    figcaption span {
-      display: block;
-    }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
 
-    .room {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+        max-height: 100%;
+      }
 
-    .title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.3rem;
-      color: var(--paper);
-    }
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 11rem);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        animation: appear 0.3s ease;
+      }
 
-    .technique {
-      margin-top: 0.2rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    button {
-      position: fixed;
-      width: 2.75rem;
-      height: 2.75rem;
-      padding: 0;
-      border: 1px solid rgba(244, 239, 230, 0.3);
-      border-radius: 50%;
-      background: rgba(20, 20, 20, 0.8);
-      color: var(--paper);
-      font-size: 1.6rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    button:hover {
-      border-color: var(--paper);
-    }
-
-    button:focus-visible {
-      outline: 3px solid #ffd95c;
-      outline-offset: 3px;
-    }
-
-    .close {
-      top: 0.75rem;
-      right: 0.75rem;
-    }
-
-    .step {
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2rem;
-    }
-
-    .step span {
-      display: block;
-      margin-top: -0.2rem;
-    }
-
-    .prev {
-      left: 0.75rem;
-    }
-
-    .next {
-      right: 0.75rem;
-    }
-
-    .step[aria-disabled="true"] {
-      opacity: 0.25;
-      cursor: default;
-    }
-
-    .step[aria-disabled="true"]:hover {
-      border-color: rgba(244, 239, 230, 0.3);
-    }
-
-    /* Phones: the arrows move under the artwork, either side of its label, so they don't cover it */
-    @media (max-width: 700px) {
-      .step {
-        top: auto;
-        bottom: 1rem;
-        transform: none;
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
       }
 
       figcaption {
-        max-width: calc(100vw - 9rem);
+        margin-top: 1rem;
+        text-align: center;
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      img {
-        animation: none;
+      figcaption span {
+        display: block;
       }
-    }
-  `;
+
+      .title {
+        margin: 0.2rem 0;
+        font-family: var(--font-perex);
+        font-size: var(--text-perex);
+        font-weight: 400;
+        line-height: var(--leading-perex);
+        color: var(--paper);
+      }
+
+      button {
+        position: fixed;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid rgba(244, 239, 230, 0.3);
+        border-radius: var(--radius-button);
+        background: rgba(20, 20, 20, 0.8);
+        color: var(--paper);
+        font-size: var(--text-h2);
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: var(--paper);
+      }
+
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .close {
+        top: 0.75rem;
+        right: 0.75rem;
+      }
+
+      .step {
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .step span {
+        display: block;
+        margin-top: -0.2rem;
+      }
+
+      .prev {
+        left: 0.75rem;
+      }
+
+      .next {
+        right: 0.75rem;
+      }
+
+      .step[aria-disabled="true"] {
+        opacity: 0.25;
+        cursor: default;
+      }
+
+      .step[aria-disabled="true"]:hover {
+        border-color: rgba(244, 239, 230, 0.3);
+      }
+
+      /* Phones: the arrows move under the artwork, either side of its label, so they don't cover it */
+      @media (max-width: 700px) {
+        .step {
+          top: auto;
+          bottom: 1rem;
+          transform: none;
+        }
+
+        figcaption {
+          max-width: calc(100vw - 9rem);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        img {
+          animation: none;
+        }
+      }
+    `,
+  ];
 }
 
 declare global {

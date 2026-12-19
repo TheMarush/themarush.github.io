@@ -55,10 +55,11 @@ export class Modal extends LitElement {
     }
 
     .modal {
-      background: #242424;
-      color: rgba(255, 255, 255, 0.87);
+      background: var(--surface);
+      color: var(--text);
       padding: 2rem;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
       max-width: 400px;
       margin: 1rem;
@@ -74,7 +75,7 @@ export class Modal extends LitElement {
       width: 100%;
       max-width: 350px;
       height: auto;
-      border-radius: 8px;
+      border-radius: var(--radius);
       margin-bottom: 1rem;
       display: block;
       margin-left: auto;
@@ -85,7 +86,6 @@ export class Modal extends LitElement {
     p {
       margin: 0;
       text-align: center;
-      font-weight: 500;
     }
 
     @keyframes fadeIn {

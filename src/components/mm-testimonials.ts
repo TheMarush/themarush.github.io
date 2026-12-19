@@ -1,5 +1,7 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
+import "./mm-page-header.ts";
 import "./mm-testimonial.ts";
 import type { Testimonial } from "../types/testimonial.js";
 
@@ -10,9 +12,10 @@ export class MMTestimonials extends LitElement {
 
   render() {
     return html`
-      <div class="testimonials-container">
-        <h2 class="testimonials-title">Testimonials</h2>
-        <p class="testimonials-intro">For English translation click on the card!</p>
+      <div class="page">
+        <mm-page-header .crumbs=${[{ label: "Testimonials" }]} headline="Testimonials">
+          <p slot="lead" class="perex">For English translation click on the card!</p>
+        </mm-page-header>
         <div class="testimonials-grid">
           ${this.testimonials.map(
             (testimonial) => html`
@@ -24,70 +27,34 @@ export class MMTestimonials extends LitElement {
     `;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-    }
-
-    .testimonials-container {
-      padding: 1.5rem 1rem;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .testimonials-title {
-      margin: 0 0 1.5rem 0;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--button-bg, #52C8F4);
-      border-bottom: 2px solid var(--button-bg, #52C8F4);
-      padding-bottom: 0.5rem;
-    }
-
-    .testimonials-intro {
-      text-align: center;
-      font-style: italic;
-      margin: 0 0 1.25rem 0;
-      color: inherit;
-    }
-
-    .testimonials-grid {
-      column-count: 2;
-      column-gap: 2em;
-      padding: 2em 0;
-    }
-
-    .testimonials-grid mm-testimonial {
-      display: inline-block;
-      width: 100%;
-      margin-bottom: 2em;
-      break-inside: avoid;
-    }
-
-    @media (max-width: 768px) {
-      .testimonials-container {
-        padding: 1rem;
-      }
-
-      .testimonials-title {
-        font-size: 1.5rem;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
       }
 
       .testimonials-grid {
-        column-count: 1;
-        column-gap: 1em;
+        column-count: 2;
+        column-gap: var(--space-3);
+        margin-top: var(--space-4);
       }
 
       .testimonials-grid mm-testimonial {
-        margin-bottom: 1em;
+        display: inline-block;
+        width: 100%;
+        margin-bottom: var(--space-3);
+        break-inside: avoid;
       }
-    }
-  `;
+
+      @media (max-width: 768px) {
+        .testimonials-grid {
+          column-count: 1;
+        }
+      }
+    `,
+  ];
 }
 
 declare global {

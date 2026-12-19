@@ -1,5 +1,8 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
+import { splitLead } from "../utils/text.js";
+import "./mm-page-header.ts";
 import "./mm-subject.ts";
 import type { Semester } from "../types/study.js";
 
@@ -13,10 +16,17 @@ export class MMSemester extends LitElement {
       return html``;
     }
 
+    const { name, note } = this.semester;
+    const [lead, rest] = splitLead(note);
+
     return html`
-      <div class="semester-container">
-        <h2 class="semester-title">${this.semester.name}</h2>
-        <p class="semester-note">${this.semester.note}</p>
+      <div class="page">
+        <mm-page-header
+          .crumbs=${[{ label: "Study", href: "/study" }, { label: name }]}
+          headline=${name}>
+          <p slot="lead" class="perex">${lead}</p>
+          ${rest ? html`<p class="rest">${rest}</p>` : ""}
+        </mm-page-header>
         <div class="subjects-container">
           ${this.semester.subjects.map(
             (subject) => html`
@@ -28,60 +38,22 @@ export class MMSemester extends LitElement {
     `;
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-    }
-
-    .semester-container {
-      padding: 1.5rem 1rem;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .semester-title {
-      margin: 0 0 1.5rem 0;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--button-bg, #52C8F4);
-      border-bottom: 2px solid var(--button-bg, #52C8F4);
-      padding-bottom: 0.5rem;
-    }
-
-    .semester-note {
-      margin: 0 0 2rem 0;
-      line-height: 1.8;
-      color: inherit;
-      font-size: 1rem;
-      font-style: italic;
-    }
-
-    .subjects-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    @media (max-width: 768px) {
-      .semester-container {
-        padding: 1rem;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
       }
 
-      .semester-title {
-        font-size: 1.5rem;
+      .subjects-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        margin-top: var(--space-section);
       }
-
-      .semester-note {
-        font-size: 0.95rem;
-        line-height: 1.6;
-      }
-    }
-  `;
+    `,
+  ];
 }
 
 declare global {

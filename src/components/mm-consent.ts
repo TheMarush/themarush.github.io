@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
 import { type Consent, getConsent, setConsent } from "../utils/analytics.js";
 import { navigate } from "../utils/navigate.js";
 
@@ -46,76 +47,44 @@ export class MMConsent extends LitElement {
           sessions (anything you type into forms stays hidden). If you decline, I only count page visits, without
           cookies. <a href="/privacy/" @click=${this.onPrivacyClick}>Privacy</a>
         </p>
-        ${current ? html`<p class="current">Your current choice: ${current === "granted" ? "accepted" : "declined"}.</p>` : ""}
+        ${current ? html`<p class="label">Your current choice: ${current === "granted" ? "accepted" : "declined"}.</p>` : ""}
         <div class="actions">
-          <button type="button" @click=${() => this.choose("granted")}>Accept</button>
-          <button type="button" @click=${() => this.choose("denied")}>Decline</button>
+          <button type="button" class="btn" @click=${() => this.choose("granted")}>Accept</button>
+          <button type="button" class="btn" @click=${() => this.choose("denied")}>Decline</button>
         </div>
       </section>
     `;
   }
 
-  static styles = css`
-    .banner {
-      position: fixed;
-      left: 50%;
-      bottom: 1rem;
-      transform: translateX(-50%);
-      z-index: 200;
-      box-sizing: border-box;
-      width: min(36rem, calc(100vw - 2rem));
-      padding: 1rem 1.25rem;
-      background: rgba(12, 12, 12, 0.97);
-      border: 1px solid rgba(82, 200, 244, 0.35);
-      border-radius: 0.5rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-      color: #d1d5db;
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
+  static styles = [
+    shared,
+    css`
+      .banner {
+        position: fixed;
+        left: 50%;
+        bottom: 1rem;
+        transform: translateX(-50%);
+        z-index: 200;
+        width: min(38rem, calc(100vw - 2rem));
+        padding: var(--space-2) var(--space-3);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      }
 
-    p {
-      margin: 0 0 0.75rem;
-    }
+      .actions {
+        display: flex;
+        gap: var(--space-2);
+        margin-top: var(--space-2);
+      }
 
-    .current {
-      color: #9ca3af;
-    }
-
-    a {
-      color: #52c8f4;
-      text-decoration: underline;
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    /* Both choices look exactly the same, so neither is nudged */
-    button {
-      flex: 1;
-      padding: 0.5rem 0.75rem;
-      border: none;
-      border-radius: 0.3rem;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-      background-color: var(--button-bg, #52c8f4);
-      color: var(--button-color, #000);
-      transition: background-color var(--transition-time, 0.5s) ease, color var(--transition-time, 0.5s) ease;
-    }
-
-    button:hover {
-      background-color: #0b76b4;
-      color: #fff;
-    }
-
-    button:focus-visible {
-      outline: 3px solid #f1f5f9;
-      outline-offset: 2px;
-    }
-  `;
+      /* Both choices look exactly the same, so neither is nudged */
+      .btn {
+        flex: 1;
+      }
+    `,
+  ];
 }
 
 declare global {

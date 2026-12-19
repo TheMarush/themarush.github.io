@@ -1,205 +1,74 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
-import "./mm-back-button.ts";
+import { shared } from "../styles/shared.js";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
 
 @customElement("mm-eu-careers")
 export class MMEuCareers extends LitElement {
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
+      }
 
-    :host {
-      display: block;
-      width: 100%;
-      --border: #1e2836;
-      --text: #e8edf5;
-      --text-muted: #7a8a9e;
-      --text-dim: #6b8099;
-      --highlight: #f0f4ff;
-    }
+      figure {
+        margin: var(--space-3) 0 0;
+      }
 
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-      color: var(--text);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 16.5px;
-      line-height: 1.85;
-    }
+      figcaption {
+        margin-top: var(--space-1);
+      }
 
-    .back-row {
-      padding: 1.5rem 0 0.75rem;
-    }
-
-    /* HERO */
-    .hero {
-      padding: 1.75rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 1.8rem;
-    }
-
-    h1 span { color: var(--button-bg, #52c8f4); }
-
-    .hero-body {
-      max-width: 640px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 0;
-    }
-
-    .hero-below-img {
-      margin-top: 1.5rem;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .hero-below-img img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Article photos reuse the hero image frame; only the caption is new */
-    .article-figure {
-      margin: 0 0 1rem;
-    }
-
-    .article-figure figcaption {
-      margin-top: 0.6rem;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    /* Smaller photo to the right of the text; the section grows to contain it */
-    .has-aside {
-      display: flow-root;
-    }
-
-    .article-figure.aside {
-      float: right;
-      width: min(380px, 45%);
-      margin: 0.4rem 0 1rem 1.75rem;
-    }
-
-    .article-figure.aside .hero-below-img {
-      margin-top: 0;
-    }
-
-    /* SECTIONS */
-    .section {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section:last-of-type { border-bottom: none; padding-bottom: 0; }
-
-    .section-marker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-    }
-
-    h2 {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 1.2rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    p:last-child { margin-bottom: 0; }
-
-    strong { color: var(--highlight); font-weight: 600; }
-
-    em { font-style: italic; }
-
-    a {
-      color: var(--button-bg, #52c8f4);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(82, 200, 244, 0.3);
-      transition: border-color 0.2s ease;
-    }
-
-    a:hover,
-    a:focus-visible {
-      border-bottom-color: var(--button-bg, #52c8f4);
-    }
-
-    /* CALLOUT */
-    .callout {
-      border-left: 2px solid var(--button-bg, #52c8f4);
-      padding: 1rem 1.4rem;
-      background: rgba(82, 200, 244, 0.08);
-      border-radius: 0 4px 4px 0;
-      margin: 1.5rem 0;
-    }
-
-    .callout p {
-      color: var(--text);
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 600px) {
-      .page { padding: 0 1.2rem 4rem; }
-      h1 { font-size: 1.75rem; }
+      /* Smaller photo to the right of the text; the section grows to contain it */
+      .has-aside {
+        display: flow-root;
+      }
 
       .article-figure.aside {
-        float: none;
-        width: 100%;
-        margin: 0 0 1rem;
+        float: right;
+        width: min(380px, 45%);
+        margin: 0.3rem 0 var(--space-2) var(--space-3);
       }
-    }
-  `;
+
+      @media (max-width: 700px) {
+        .article-figure.aside {
+          float: none;
+          width: 100%;
+          margin: 0 0 var(--space-2);
+        }
+      }
+    `,
+  ];
 
   render() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-
         <!-- HERO -->
-        <div class="hero">
-          <h1>Opening doors<br>most students don’t know<br><span>exist.</span></h1>
-          <p class="hero-body">
-            This year I’m the <strong>EU Careers Student Ambassador for Masaryk University</strong>. The job is simple
-            to describe and harder to do: be the person at MUNI who knows how to get a job or a traineeship in the EU
-            institutions, and make that information reach people who would never go looking for it.
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "EU Careers Ambassador" }]}
+          headline="Opening doors most students don’t know exist.">
+          <p slot="lead" class="perex">
+            This year I’m the <strong>EU Careers Student Ambassador for Masaryk University</strong>.
           </p>
-          <div class="hero-below-img">
+          <p>
+            The job is simple to describe and harder to do: be the person at MUNI who knows how to get a job or a
+            traineeship in the EU institutions, and make that information reach people who would never go looking for it.
+          </p>
+          <div slot="photo" class="frame">
             <img
               src="/eu-careers/prague-training.jpg"
               alt="EU Careers Student Ambassadors from Czech universities on the staircase of Czernin Palace in Prague"
               loading="lazy"
             />
           </div>
-        </div>
+        </mm-page-header>
 
         <!-- TRAINING DAY -->
         <div class="section">
-          <div class="section-marker">Training Day</div>
+          <div class="label">Training Day</div>
           <h2>Prague, Czernin Palace, way too early</h2>
           <p>
             On 14 October, ambassadors from universities all over the Czech Republic met at Czernin Palace for a full
@@ -231,7 +100,7 @@ export class MMEuCareers extends LitElement {
 
         <!-- WHY I SAID YES -->
         <div class="section">
-          <div class="section-marker">Why I Said Yes</div>
+          <div class="label">Why I Said Yes</div>
           <h2>The problem isn’t the jobs. It’s that nobody hears about them.</h2>
           <p>
             The EU employs over 60,000 people across 79 institutions, bodies and agencies, in 24 languages. That is a
@@ -251,7 +120,7 @@ export class MMEuCareers extends LitElement {
 
         <!-- EUSPA FIELD TRIP -->
         <div class="section" id="euspa">
-          <div class="section-marker">Field Trip</div>
+          <div class="label">Field Trip</div>
           <h2>Field trip to EUSPA: 50&nbsp;students at the headquarters of the EU Agency for the Space Programme</h2>
           <p>
             On Friday 13&nbsp;November&nbsp;2026, as EU Careers Ambassadors at Masaryk University, we took about
@@ -260,7 +129,7 @@ export class MMEuCareers extends LitElement {
             exhibition. We prepared the event ourselves, from promotion all the way to feedback.
           </p>
           <figure class="article-figure">
-            <div class="hero-below-img">
+            <div class="frame">
               <img
                 src="/eu-careers/euspa-group-1600.webp"
                 srcset="/eu-careers/euspa-group-800.webp 800w, /eu-careers/euspa-group-1600.webp 1600w"
@@ -277,7 +146,7 @@ export class MMEuCareers extends LitElement {
         </div>
 
         <div class="section">
-          <div class="section-marker">The Agency</div>
+          <div class="label">The Agency</div>
           <h2>What EUSPA is</h2>
           <p>
             EUSPA is based in Holešovice, Prague. It has operated under this name since 12&nbsp;May&nbsp;2021 and
@@ -289,7 +158,7 @@ export class MMEuCareers extends LitElement {
         </div>
 
         <div class="section">
-          <div class="section-marker">The Visit</div>
+          <div class="label">The Visit</div>
           <h2>How the field trip went</h2>
           <p>
             The main part of the programme was a talk by a representative of EUSPA’s HR department. She showed what the
@@ -304,10 +173,10 @@ export class MMEuCareers extends LitElement {
         </div>
 
         <div class="section has-aside">
-          <div class="section-marker">My Role</div>
+          <div class="label">My Role</div>
           <h2>My role</h2>
           <figure class="article-figure aside">
-            <div class="hero-below-img">
+            <div class="frame">
               <img
                 src="/eu-careers/euspa-photo-booth-1600.webp"
                 srcset="/eu-careers/euspa-photo-booth-800.webp 800w, /eu-careers/euspa-photo-booth-1600.webp 1600w"
@@ -329,7 +198,7 @@ export class MMEuCareers extends LitElement {
         </div>
 
         <div class="section">
-          <div class="section-marker">Feedback</div>
+          <div class="label">Feedback</div>
           <h2>What the feedback showed</h2>
           <p>
             8&nbsp;participants filled in the questionnaire. They rated our organisation 4.2&nbsp;out of&nbsp;5 on
@@ -342,7 +211,7 @@ export class MMEuCareers extends LitElement {
         </div>
 
         <div class="section">
-          <div class="section-marker">Next Time</div>
+          <div class="label">Next Time</div>
           <h2>What I’m taking into the next one</h2>
           <p>
             <strong>Name the event accurately.</strong> When the programme is mainly a talk and a walk through the

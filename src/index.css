@@ -1,30 +1,83 @@
+/*
+ * Design tokens for the whole site. Custom properties reach into every component's shadow DOM,
+ * so components only ever refer to these (and to src/styles/shared.ts, which applies them).
+ */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  --font-heading: "Lora", Georgia, serif;
-  --font-ui: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #1b1b1b;
 
+  /* ── Type: two families, four roles ── */
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-perex: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-accent: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  --headline-weight: 500;
+  /*
+   * A hint of softness and wonk. WONK is an on/off axis: below 0.5 nothing changes, from 0.5 the n, m and h lean.
+   * The optical size (opsz) isn't listed because browsers match it to the font size by themselves.
+   */
+  --headline-axes: "SOFT" 50, "WONK" 1;
+  --accent-weight: 600;
+
+  /* ── Type scale ── */
+  --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 1.32rem + 0.85vw, 2rem);
+  --text-h3: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
+  --text-perex: clamp(1.2rem, 1.16rem + 0.18vw, 1.3rem);
+  --text-body: 1.05rem;
+  --text-accent: 0.8rem;
+
+  --leading-h1: 1.1;
+  --leading-heading: 1.2;
+  --leading-perex: 1.5;
+  --leading-body: 1.6;
+  --leading-accent: 1.4;
+
+  /* ── Layout ── */
+  /* Reading width: 65ch of body text, in rem so that larger and smaller text lines up with it */
+  --measure: 44rem;
+  --page-width: 980px;
+  --page-pad: clamp(1rem, 3vw, 1.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-section: clamp(3.5rem, 8vw, 5.5rem);
+  --radius: 6px; /* images, cards, chips */
+  --radius-button: 8px; /* every button: softly rounded, never a pill */
+
+  /* ── Colour ── */
+  --bg: #1b1b1b;
+  --surface: #141414;
+  --paper: #f4efe6; /* headlines, strong */
+  --perex: #fffbf3; /* lead paragraphs: the brightest */
+  --text: #eae5db; /* body text */
+  --muted: #b5b0a7; /* only dates, captions and other small print */
+  --border: rgba(244, 239, 230, 0.12);
+  --border-strong: rgba(244, 239, 230, 0.28);
+
+  /* The everyday accent: links, hovers, focus, the active nav item, small highlights */
+  --accent: #52c8f4;
+
+  /* Artist, advocate, information scientist: only on the home page */
+  --red: #ff7b72; /* artist */
+  --green: #7ad67a; /* advocate */
+  --blue: #6ab8ff; /* information scientist */
+
+  /* The hand-drawn underline's rainbow */
+  --rainbow-1: #e5383b;
+  --rainbow-2: #f48c2b;
+  --rainbow-3: #f5d63d;
+  --rainbow-4: #4cb848;
+  --rainbow-5: #3a7bd5;
+
+  background-color: var(--bg);
+  color: var(--text);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --transition-time: 0.5s;
-  --button-color: #000;
-  --button-bg: #52c8f4;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
 }
 
 body {
@@ -32,4 +85,8 @@ body {
   display: flex;
   min-width: 320px;
   min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
 }

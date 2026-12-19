@@ -2,9 +2,14 @@ import { css, html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import type { AiSystemData, AiSystemId } from "../data/aiView.js";
 import { aiSystems, aiViewConclusion, aiViewIntro, aiViewPrompt, aiViewSources } from "../data/aiView.js";
+import { shared } from "../styles/shared.js";
 import { navigate } from "../utils/navigate.js";
+import { splitLead } from "../utils/text.js";
 import "./mm-ai-system-page.ts";
-import "./mm-back-button.ts";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
+
+const [LEAD, INTRO] = splitLead(aiViewIntro);
 
 const SYSTEM_ORDER: AiSystemId[] = ["gemini", "claude", "grok"];
 
@@ -19,231 +24,100 @@ export class MMAiViewIndex extends LitElement {
   @state()
   private conclusionOpen: boolean = false;
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 2rem;
-      color: #f9fafb;
-    }
-
-    .meta-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #9ca3af;
-    }
-
-    h1 {
-      margin: 0.35rem 0 0.75rem;
-      font-size: 1.9rem;
-      letter-spacing: 0.04em;
-    }
-
-    .intro {
-      font-size: 0.96rem;
-      color: #d1d5db;
-      line-height: 1.7;
-      margin-bottom: 1.75rem;
-      white-space: pre-line;
-    }
-
-    .sources {
-      font-size: 0.82rem;
-      color: #9ca3af;
-      line-height: 1.65;
-      margin-top: -0.5rem;
-      margin-bottom: 1.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-      white-space: pre-line;
-    }
-
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    @media (max-width: 900px) {
-      .tiles {
-        grid-template-columns: minmax(0, 1fr);
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
       }
-    }
 
-    .tile {
-      position: relative;
-      border-radius: 1rem;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: radial-gradient(
-          circle at top left,
-          rgba(15, 23, 42, 0.96),
-          rgba(15, 23, 42, 0.9)
-        ),
-        #020617;
-      padding: 1.25rem 1.25rem 1.35rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      transition:
-        transform 140ms ease-out,
-        box-shadow 160ms ease-out,
-        border-color 160ms ease-out,
-        background 160ms ease-out;
-    }
+      .intro,
+      .sources {
+        white-space: pre-line;
+      }
 
-    .tile:hover,
-    .tile:focus-visible {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
-      border-color: rgba(148, 163, 184, 0.6);
-      outline: none;
-    }
+      .sources {
+        margin-top: var(--space-4);
+        padding-top: var(--space-2);
+        border-top: 1px solid var(--border);
+      }
 
-    .tile:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 2px;
-    }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: var(--space-2);
+        margin: var(--space-4) 0;
+      }
 
-    .tile-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #9ca3af;
-    }
+      a.tile {
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-3);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: border-color 0.2s ease;
+      }
 
-    .tile-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+      a.tile:hover {
+        border-color: var(--accent);
+      }
 
-    .accent-dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 999px;
-      box-shadow: 0 0 14px rgba(248, 250, 252, 0.7);
-    }
+      a.tile:hover .link {
+        background-size: 100% 3px;
+      }
 
-    .tile-body {
-      font-size: 0.9rem;
-      color: #d1d5db;
-      line-height: 1.6;
-    }
+      .tile-title {
+        margin: 0.2rem 0 var(--space-1);
+        font-size: var(--text-h3);
+        color: var(--accent);
+      }
 
-    .tile-footer {
-      margin-top: auto;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: #e5e7eb;
-    }
+      /* Gemini, Claude and Grok each have their own colour (src/data/aiView.ts) */
+      .system-dot {
+        display: inline-block;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        vertical-align: 0.1em;
+        background: var(--accent);
+      }
 
-    .enter-arrow {
-      font-size: 0.9rem;
-    }
+      .tile-footer {
+        margin-top: auto;
+      }
 
-    .collapsible-section {
-      margin-top: 2.5rem;
-      margin-bottom: 3rem;
-      padding-top: 1.5rem;
-    }
+      .collapsible-section {
+        max-width: var(--measure);
+        margin-top: var(--space-4);
+      }
 
-    .collapsible-section.footer {
-      margin-top: 3.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-    }
+      .collapsible-button .arrow {
+        font-size: var(--text-accent);
+        transition: transform 300ms ease;
+      }
 
-    .collapsible-button {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 0.5rem;
-      width: 100%;
-      background: transparent;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      cursor: pointer;
-      transition: all 250ms ease;
-    }
+      .collapsible-button.open .arrow {
+        transform: rotate(180deg);
+      }
 
-    .collapsible-button:hover {
-      border-color: rgba(148, 163, 184, 0.6);
-      color: #e5e7eb;
-      background: rgba(15, 23, 42, 0.4);
-    }
+      .collapsible-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 500ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
 
-    .collapsible-button.open {
-      background: rgba(15, 23, 42, 0.4);
-      border-color: rgba(148, 163, 184, 0.12);
-      border-bottom: 1px solid transparent;
-      border-radius: 0.5rem 0.5rem 0 0;
-      color: #d1d5db;
-    }
+      .collapsible-content.open {
+        max-height: 6000px;
+      }
 
-    .collapsible-button .arrow {
-      font-size: 0.6rem;
-      transition: transform 300ms ease;
-      margin-left: auto;
-    }
-
-    .collapsible-button.open .arrow {
-      transform: rotate(180deg);
-    }
-
-    .collapsible-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 500ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .collapsible-content.open {
-      max-height: 4000px;
-    }
-
-    .collapsible-text {
-      font-size: 0.88rem;
-      color: #b0b8c4;
-      line-height: 1.75;
-      margin: 0;
-      padding: 0 1.25rem 1.25rem 1.25rem;
-      background: rgba(15, 23, 42, 0.4);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      border-top: none;
-      border-radius: 0 0 0.5rem 0.5rem;
-      white-space: pre-line;
-    }
-
-    .back-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.85rem;
-      color: #e5e7eb;
-    }
-  `;
+      .collapsible-text {
+        padding-top: var(--space-2);
+        white-space: pre-line;
+      }
+    `,
+  ];
 
   connectedCallback() {
     super.connectedCallback();
@@ -300,24 +174,22 @@ export class MMAiViewIndex extends LitElement {
   private renderIndex() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-        <div class="meta-label">Projects → Reimagined by LLM</div>
-        <h1>Reimagined by LLM</h1>
-        <p class="intro">
-          ${aiViewIntro}
-        </p>
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "Reimagined by LLM" }]}
+          headline="Reimagined by LLM">
+          <p slot="lead" class="perex">${LEAD}</p>
+          <p class="intro">${INTRO}</p>
+        </mm-page-header>
         <p class="sources">
           ${aiViewSources}
         </p>
         <div class="collapsible-section">
           <button
-            class="collapsible-button ${this.promptOpen ? "open" : ""}"
+            class="btn collapsible-button ${this.promptOpen ? "open" : ""}"
             @click=${this.togglePrompt}
           >
             <span>Prompt</span>
-            <span class="arrow">▼</span>
+            <span class="arrow" aria-hidden="true">▼</span>
           </button>
           <div class="collapsible-content ${this.promptOpen ? "open" : ""}">
             <p class="collapsible-text">${aiViewPrompt}</p>
@@ -332,35 +204,25 @@ export class MMAiViewIndex extends LitElement {
             return html`
               <a
                 href="/projects/ai-view/${id}/"
-                class="tile"
-                style=${`color: ${system.accent}; text-decoration: none;`}
+                class="plain tile panel"
+                style="--accent: ${system.accent}"
                 @click=${(e: Event) => { e.preventDefault(); navigate(`/projects/ai-view/${id}`); }}
               >
-                <div class="tile-label">System environment</div>
-                <div class="tile-title">
-                  <span
-                    class="accent-dot"
-                    style=${`background: ${system.accent};`}
-                  ></span>
-                  <span>${system.title}</span>
-                </div>
-                <p class="tile-body">${system.descriptor}</p>
-                <div class="tile-footer">
-                  <span class="enter-arrow" aria-hidden="true"
-                    >enter system →</span
-                  >
-                </div>
+                <div class="label">System environment</div>
+                <h2 class="tile-title"><span class="system-dot"></span>${system.title}</h2>
+                <p>${system.descriptor}</p>
+                <div class="tile-footer" aria-hidden="true"><span class="link">enter system →</span></div>
               </a>
             `;
           })}
         </div>
-        <div class="collapsible-section footer">
+        <div class="collapsible-section">
           <button
-            class="collapsible-button ${this.conclusionOpen ? "open" : ""}"
+            class="btn collapsible-button ${this.conclusionOpen ? "open" : ""}"
             @click=${this.toggleConclusion}
           >
             <span>Conclusion</span>
-            <span class="arrow">▼</span>
+            <span class="arrow" aria-hidden="true">▼</span>
           </button>
           <div class="collapsible-content ${this.conclusionOpen ? "open" : ""}">
             <p class="collapsible-text">${aiViewConclusion}</p>
@@ -371,17 +233,7 @@ export class MMAiViewIndex extends LitElement {
   }
 
   private renderSystemPage(id: AiSystemId) {
-    return html`
-      <div class="page">
-        <div class="back-row">
-          <mm-back-button
-            label="Back to Reimagined by LLM"
-            href="/projects/ai-view/"
-          ></mm-back-button>
-        </div>
-        <mm-ai-system-page .systemId=${id}></mm-ai-system-page>
-      </div>
-    `;
+    return html`<mm-ai-system-page .systemId=${id}></mm-ai-system-page>`;
   }
 }
 

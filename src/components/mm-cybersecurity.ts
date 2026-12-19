@@ -7,452 +7,133 @@ import {
   cybersecurityRoadshowCities,
   cybersecurityRoadshowDetails,
 } from "../data/cybersecurity.js";
-import "./mm-back-button.ts";
+import { shared } from "../styles/shared.js";
+import { labelParts } from "../utils/text.js";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
 
 @customElement("mm-cybersecurity")
 export class MMCybersecurity extends LitElement {
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
-
-    :host {
-      display: block;
-      width: 100%;
-      --surface: #0f1218;
-      --border: #1e2836;
-      --text: #e8edf5;
-      --text-muted: #7a8a9e;
-      --text-dim: #6b8099;
-      --highlight: #f0f4ff;
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-      color: var(--text);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 16.5px;
-      line-height: 1.85;
-    }
-
-    .back-row {
-      padding: 1.5rem 0 0.75rem;
-    }
-
-    .google-pip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.6rem;
-      color: var(--text-dim);
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-    }
-
-    .pip {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-    .pip-b { background: #4285F4; }
-    .pip-r { background: #EA4335; }
-    .pip-y { background: #FBBC05; }
-    .pip-g { background: #34A853; }
-
-    /* HERO */
-    .hero {
-      padding: 1.75rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      color: var(--button-bg, #52c8f4);
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-    }
-
-    h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 1.8rem;
-    }
-
-    h1 span { color: var(--button-bg, #52c8f4); }
-
-    .hero-body {
-      max-width: 600px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-body strong {
-      color: var(--highlight);
-      font-weight: 600;
-    }
-
-    .hero-layout {
-      display: flex;
-      gap: 2rem;
-      align-items: stretch;
-    }
-
-    .hero-content {
-      flex: 1 1 55%;
-      min-width: 0;
-    }
-
-    .hero-side-img {
-      flex: 0 0 38%;
-      min-width: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      align-self: flex-start;
-    }
-
-    .hero-side-img img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .hero-below-img {
-      margin-top: 1.5rem;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .hero-below-img img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* SECTIONS */
-    .section {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section:last-of-type { border-bottom: none; padding-bottom: 0; }
-
-    .section-marker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-    }
-
-    h2 {
-      font-family: var(--font-heading);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--highlight);
-      letter-spacing: normal;
-      margin-bottom: 1.2rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    p:last-child { margin-bottom: 0; }
-
-    strong { color: var(--highlight); font-weight: 600; }
-
-    em { font-style: italic; }
-
-    /* CALLOUT */
-    .callout {
-      border-left: 2px solid var(--button-bg, #52c8f4);
-      padding: 1rem 1.4rem;
-      background: rgba(82, 200, 244, 0.08);
-      border-radius: 0 4px 4px 0;
-      margin: 1.5rem 0;
-    }
-
-    .callout p {
-      color: var(--text);
-      margin: 0;
-      font-size: 0.95rem;
-    }
-
-    /* PRESS CARD: the callout as a single link */
-    a.press-card {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-      transition: background 200ms ease;
-    }
-
-    a.press-card:hover,
-    a.press-card:focus-visible {
-      background: rgba(82, 200, 244, 0.14);
-    }
-
-    a.press-card:focus-visible {
-      outline: 2px solid var(--button-bg, #52c8f4);
-      outline-offset: 2px;
-    }
-
-    .press-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .press-card .placement-name {
-      margin-bottom: 0.3rem;
-    }
-
-    /* PLACEMENTS */
-    .placement {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2rem;
-      margin-bottom: 1.2rem;
-      position: relative;
-    }
-
-    .placement::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 2px;
-      height: 100%;
-      background: var(--button-bg, #52c8f4);
-      border-radius: 6px 0 0 6px;
-    }
-
-    .placement-top {
-      margin-bottom: 1rem;
-    }
-
-    .placement-name {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--highlight);
-    }
-
-    .placement-body {
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-    }
-
-    .placement-text {
-      flex: 1 1 60%;
-      min-width: 0;
-    }
-
-    .placement-photo-link {
-      flex: 0 0 38%;
-      min-width: 0;
-      display: block;
-      border-radius: 6px;
-      overflow: hidden;
-      align-self: stretch;
-    }
-
-    .placement-photo {
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-      transition: opacity 200ms ease;
-    }
-
-    .placement-photo-link:hover .placement-photo {
-      opacity: 0.82;
-    }
-
-    .contract-line {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.62rem;
-      color: var(--text-dim);
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* DETAIL GRID */
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-    }
-
-    .detail-cell {
-      background: var(--surface);
-      padding: 1.2rem 1.4rem;
-    }
-
-    .detail-cell .label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .detail-cell .val {
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--highlight);
-    }
-
-    /* CITY CHIPS */
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 1rem;
-    }
-
-    .chip {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.58rem;
-      color: var(--button-bg, #52c8f4);
-      background: rgba(82, 200, 244, 0.08);
-      border: 1px solid rgba(82, 200, 244, 0.18);
-      border-radius: 3px;
-      padding: 0.25rem 0.65rem;
-      letter-spacing: 0.04em;
-    }
-
-    .chip-highlight {
-      background: rgba(82, 200, 244, 0.2);
-      border-color: var(--button-bg, #52c8f4);
-      font-weight: 600;
-    }
-
-    .chip-arrow {
-      color: var(--text-dim);
-      font-size: 0.75rem;
-      align-self: center;
-      line-height: 1;
-    }
-
-    /* FLOAT IMAGE */
-    .float-img-right {
-      float: right;
-      width: 52%;
-      margin: 0.25rem 0 1rem 1.5rem;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .float-img-right img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* PHOTO SLOT */
-    .photo-slot {
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      margin: 1.5rem 0;
-    }
-
-    .photo-slot p {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      margin: 0;
-    }
-
-    /* INTRO SPACING */
-    .placements-intro {
-      margin-bottom: 1.8rem;
-    }
-
-    @media (max-width: 600px) {
-      .page { padding: 0 1.2rem 4rem; }
-      h1 { font-size: 1.75rem; }
-      .detail-grid { grid-template-columns: 1fr; }
-      .placement-body { flex-direction: column; }
-      .placement-photo-link {
-        flex: none;
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
         width: 100%;
-        order: 2;
       }
-      .hero-layout { flex-direction: column; }
-      .hero-side-img { flex: none; width: 100%; }
-      .hero-side-img img { height: auto; max-height: 280px; }
-      .float-img-right { float: none; width: 100%; margin: 0 0 1rem; }
-      .expedition-img { width: 100%; }
-    }
-  `;
+
+      .wide {
+        margin: var(--space-3) 0;
+      }
+
+      .section > .wide:last-child {
+        margin-bottom: 0;
+      }
+
+      /* PRESS CARD: the callout as a single link */
+      a.press-card {
+        display: block;
+        padding: 0.15rem 0 0.15rem var(--space-3);
+      }
+
+      a.press-card:hover h3 {
+        color: var(--accent);
+      }
+
+      /* PLACEMENTS */
+      .placement {
+        margin: var(--space-4) 0;
+      }
+
+      .placement-body {
+        display: flex;
+        gap: var(--space-3);
+      }
+
+      .placement-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .placement .callout {
+        margin-bottom: 0;
+      }
+
+      .placement-photo-link {
+        flex: 0 0 38%;
+      }
+
+      .placement-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        transition: opacity 0.2s ease;
+      }
+
+      .placement-photo-link:hover .placement-photo {
+        opacity: 0.82;
+      }
+
+      .contract-line {
+        margin-top: var(--space-2);
+      }
+
+      .with-float {
+        display: flow-root;
+      }
+
+      .float-right {
+        float: right;
+        width: 45%;
+        margin: 0.3rem 0 var(--space-2) var(--space-3);
+      }
+
+      @media (max-width: 700px) {
+        .placement-body {
+          flex-direction: column;
+        }
+
+        .placement-photo-link {
+          flex: none;
+        }
+
+        .float-right {
+          float: none;
+          width: 100%;
+          margin: 0 0 var(--space-2);
+        }
+      }
+    `,
+  ];
 
   render() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-
         <!-- HERO -->
-        <div class="hero">
-          <div class="hero-layout">
-            <div class="hero-content">
-              <div class="google-pip">
-                <span class="pip pip-b"></span>
-                <span class="pip pip-r"></span>
-                <span class="pip pip-y"></span>
-                <span class="pip pip-g"></span>
-                Google.org Cybersecurity Seminars
-              </div>
-              <h1>Teaching security<br>to people who need it <span>most.</span></h1>
-              <p class="hero-body">
-                I participated in <strong>Google.org's Cybersecurity Seminars programme</strong>, a global initiative
-                supporting hands-on cybersecurity training at universities across Europe, the Middle East, and Africa.
-                Masaryk University is one of roughly 20 institutions worldwide selected for this funding. The work is not
-                about earning a certificate. It is about taking what you learn and actually doing something with it, in
-                communities that do not have a dedicated IT team, or a security budget, or anyone to ask.
-              </p>
-            </div>
-            <div class="hero-side-img">
-              <img src="https://i.imgur.com/ObESF8o.jpg" alt="Google.org Cybersecurity Seminars" loading="lazy" />
-            </div>
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "Cybersecurity" }]}
+          meta="Google.org Cybersecurity Seminars"
+          headline="Teaching security to people who need it most.">
+          <p slot="lead" class="perex">
+            I participated in <strong>Google.org's Cybersecurity Seminars programme</strong>, a global initiative
+            supporting hands-on cybersecurity training at universities across Europe, the Middle East, and Africa.
+          </p>
+          <p>
+            Masaryk University is one of roughly 20 institutions worldwide selected for this funding. The work is not
+            about earning a certificate. It is about taking what you learn and actually doing something with it, in
+            communities that do not have a dedicated IT team, or a security budget, or anyone to ask.
+          </p>
+          <div slot="photo" class="frame">
+            <img src="https://i.imgur.com/ObESF8o.jpg" alt="Google.org Cybersecurity Seminars" loading="lazy" />
           </div>
-        </div>
+        </mm-page-header>
 
         <!-- THE PROGRAMME -->
         <div class="section">
-          <div class="section-marker">The Programme</div>
+          <div class="label">The Programme</div>
           <h2>What Google.org is funding, and why</h2>
           <p>
             The Cybersecurity Seminars initiative is run by <strong>Virtual Routes</strong> (formerly the European
@@ -474,7 +155,7 @@ export class MMCybersecurity extends LitElement {
 
         <!-- EXPERT TRAINING -->
         <div class="section">
-          <div class="section-marker">Expert Training</div>
+          <div class="label">Expert Training</div>
           <h2>What I learned before I taught anyone anything</h2>
           <p>
             Before designing a single session, <strong>I went through substantial expert-led instruction: lectures
@@ -492,18 +173,16 @@ export class MMCybersecurity extends LitElement {
 
         <!-- COMMUNITY PLACEMENTS -->
         <div class="section">
-          <div class="section-marker">Community Placements</div>
+          <div class="label">Community Placements</div>
           <h2>Where the work actually happened</h2>
-          <p class="placements-intro">
+          <p>
             The programme required one placement. I completed two. The first was through the programme. The second
             I chose and set up myself.
           </p>
 
           ${cybersecurityPlacements.map((placement) => html`
             <div class="placement">
-              <div class="placement-top">
-                <div class="placement-name">${placement.name}</div>
-              </div>
+              <h3>${placement.name}</h3>
               <div class="placement-body">
                 <div class="placement-text">
                   ${placement.paragraphs.map((para) => html`<p>${unsafeHTML(para)}</p>`)}
@@ -516,7 +195,7 @@ export class MMCybersecurity extends LitElement {
                     href=${placement.photo.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="placement-photo-link"
+                    class="plain placement-photo-link"
                     aria-label=${placement.photo.ariaLabel}
                   >
                     <img
@@ -527,22 +206,22 @@ export class MMCybersecurity extends LitElement {
                   </a>
                 ` : ""}
               </div>
-              <div class="contract-line">${placement.contractLine}</div>
+              <div class="contract-line label label-row quiet">${labelParts(placement.contractLine)}</div>
             </div>
           `)}
         </div>
 
         <!-- CYBERIMPACT ROADSHOW -->
         <div class="section">
-          <div class="section-marker">CyberImpact Roadshow</div>
+          <div class="label">CyberImpact Roadshow</div>
           <h2>Forty people on a bus, ten cities, five days</h2>
-          <div class="chip-row">
+          <div class="chips">
             ${cybersecurityRoadshowCities.map((city, i) => html`
-              <span class="chip ${city.highlight ? "chip-highlight" : ""}">${city.name}</span>
-              ${i < cybersecurityRoadshowCities.length - 1 ? html`<span class="chip-arrow">→</span>` : ""}
+              <span class="chip ${city.highlight ? "current" : ""}">${city.name}</span>
+              ${i < cybersecurityRoadshowCities.length - 1 ? html`<span class="label">→</span>` : ""}
             `)}
           </div>
-          <div class="hero-below-img">
+          <div class="frame wide">
             <img src="https://i.imgur.com/CqGRYkq.jpg" alt="CyberImpact Roadshow" loading="lazy" />
           </div>
           <p>
@@ -552,13 +231,13 @@ export class MMCybersecurity extends LitElement {
             and a workshop in every city we stopped in.
           </p>
           <a
-            class="callout press-card"
+            class="plain callout press-card"
             href=${cybersecurityRoadshowArticleUrl}
             target="_blank"
             rel="noopener"
           >
-            <div class="press-label">In the press · Magazín M · 9 June 2026</div>
-            <div class="placement-name"><span lang="cs">MU vyslala do regionů kyberbus</span> <span aria-hidden="true">↗</span></div>
+            <div class="label label-row quiet"><span>In the press</span><span>Magazín M</span><span>9 June 2026</span></div>
+            <h3><span lang="cs">MU vyslala do regionů kyberbus</span> <span aria-hidden="true">↗</span></h3>
             <p>Masaryk University's magazine on the roadshow: the route, the ten workshops and the questions people asked most. In Czech.</p>
           </a>
           <p>
@@ -579,11 +258,9 @@ export class MMCybersecurity extends LitElement {
           </p>
 
           <div class="placement">
-            <div class="placement-top">
-              <div class="placement-name">Ústí nad Labem: Device Security</div>
-            </div>
-            <div class="placement-text" style="overflow:hidden;">
-              <div class="float-img-right">
+            <h3>Ústí nad Labem: Device Security</h3>
+            <div class="with-float">
+              <div class="frame float-right">
                 <img src="https://i.imgur.com/zQiOn4G.jpg" alt="Workshop in Ústí nad Labem" loading="lazy" />
               </div>
               <p>
@@ -618,17 +295,17 @@ export class MMCybersecurity extends LitElement {
             </div>
           </div>
 
-          <div class="detail-grid">
+          <div class="cells">
             ${cybersecurityRoadshowDetails.map((cell) => html`
-              <div class="detail-cell">
+              <div class="cell">
                 <div class="label">${cell.label}</div>
-                <div class="val">${cell.value}</div>
+                <div>${cell.value}</div>
               </div>
             `)}
           </div>
 
-          <div class="hero-below-img">
-            <img src="https://i.imgur.com/gvAtj7L.jpg" alt="CyberImpact Roadshow expedition" class="expedition-img" loading="lazy" />
+          <div class="frame wide">
+            <img src="https://i.imgur.com/gvAtj7L.jpg" alt="CyberImpact Roadshow expedition" loading="lazy" />
           </div>
         </div>
 

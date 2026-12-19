@@ -1,7 +1,9 @@
 import { css, html, LitElement, type SVGTemplateResult, svg } from "lit";
 import { customElement } from "lit/decorators.js";
+import { shared } from "../styles/shared.js";
 import { navigate } from "../utils/navigate.js";
-import "./mm-back-button.ts";
+import { PROJECTS_CRUMB } from "./mm-page-header.js";
+import "./mm-page-header.ts";
 
 const PATH = "/projects/head-in-the-clouds";
 const SEO_TITLE = "Head in the clouds, plan in hand | Marush";
@@ -243,476 +245,231 @@ export class MMHeadInTheClouds extends LitElement {
     for (const el of items) this._observer.observe(el);
   }
 
-  static styles = css`
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-    }
+  static styles = [
+    shared,
+    css`
+      :host {
+        display: block;
+        width: 100%;
+      }
 
-    :host {
-      display: block;
-      width: 100%;
-      --border: rgba(148, 163, 184, 0.18);
-      --surface: rgba(148, 163, 184, 0.05);
-      --text: #e8edf5;
-      --text-muted: #9aa8ba;
-      --text-dim: #6b8099;
-      --highlight: #f0f4ff;
-      --accent: var(--button-bg, #52c8f4);
-      --page-bg: #1b1b1b;
-    }
+      dl,
+      dd,
+      figure {
+        margin: 0;
+      }
 
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-      color: var(--text);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 16.5px;
-      line-height: 1.75;
-    }
-
-    .back-row {
-      padding: 1.5rem 0 0.75rem;
-    }
-
-    h1, h2, h3, p, ul, dl, dd, blockquote, figure {
-      margin: 0;
-    }
-
-    h1, h2, h3, .strength-name, .test-name {
-      font-family: var(--font-heading);
-    }
-
-    .eyebrow, .meta, .section-marker, .row-label {
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .btn {
-      font-family: var(--font-ui);
-    }
-
-    p { color: var(--text-muted); }
-    p + p { margin-top: 1rem; }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(82, 200, 244, 0.3);
-      transition: border-color 0.2s ease;
-    }
-
-    a:hover,
-    a:focus-visible {
-      border-bottom-color: var(--accent);
-    }
-
-    .tagline {
-      font-style: italic;
-    }
-
-    /* ── REVEAL ON SCROLL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+      /* ── REVEAL ON SCROLL ── */
       .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.in {
         opacity: 1;
         transform: none;
-        transition: none;
       }
-    }
 
-    /* ── HERO ── */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 2rem;
-      align-items: center;
-      padding: 1.75rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
-    .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
+      .meta {
+        margin-top: var(--space-2);
+      }
 
-    h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--highlight);
-      letter-spacing: -0.02em;
-      margin-bottom: 1.2rem;
-    }
+      .hero-art {
+        max-width: 26rem;
+        color: var(--accent);
+      }
 
-    .subtitle {
-      font-size: 1.05rem;
-      max-width: 34rem;
-    }
+      .hero-art svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
 
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.75rem;
-      margin-top: 1.75rem;
-      font-size: 0.8rem;
-      line-height: 1.5;
-    }
+      /* ── PROCESS ── */
+      .tests {
+        display: grid;
+        gap: var(--space-3) var(--space-4);
+      }
 
-    .meta dt {
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
+      /* ── STRENGTHS: five colours, the same ones as in the diagram below ── */
+      .strengths {
+        display: grid;
+        gap: var(--space-4);
+        margin-top: var(--space-3);
+      }
 
-    .meta dd { color: var(--text); }
+      .strength {
+        display: grid;
+        gap: var(--space-2) var(--space-3);
+        padding-top: var(--space-3);
+        border-top: 3px solid var(--c);
+      }
 
-    .hero-art {
-      color: var(--accent);
-    }
+      .strength-icon {
+        width: 4rem;
+        height: 4rem;
+        padding: 0.75rem;
+        border-radius: 50%;
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 12%, transparent);
+      }
 
-    .hero-art svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+      .strength-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
 
-    /* ── SECTIONS ── */
-    .section {
-      padding: 2.75rem 0 2.25rem;
-      border-bottom: 1px solid var(--border);
-    }
+      .tagline {
+        color: var(--paper);
+      }
 
-    .section:last-of-type { border-bottom: none; }
+      .rows {
+        display: grid;
+        gap: var(--space-2);
+        margin-top: var(--space-2);
+      }
 
-    .section-marker {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 0.9rem;
-    }
+      .row .label {
+        color: var(--c);
+        line-height: calc(var(--text-body) * var(--leading-body));
+      }
 
-    h2 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--highlight);
-      letter-spacing: -0.01em;
-      margin-bottom: 1.3rem;
-    }
+      /* ── PATTERN ── */
+      .pattern {
+        display: grid;
+        gap: var(--space-4);
+        align-items: center;
+      }
 
-    .prose { max-width: 680px; }
+      .diagram svg {
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        display: block;
+      }
 
-    .section-intro {
-      max-width: 680px;
-      margin-bottom: 1.75rem;
-    }
+      .diagram .spoke {
+        stroke: var(--border-strong);
+        stroke-width: 1;
+      }
 
-    /* ── PROCESS ── */
-    .tests {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
+      .diagram .curve {
+        stroke: var(--muted);
+        stroke-width: 1.4;
+        stroke-dasharray: 2 5;
+        stroke-linecap: round;
+        fill: none;
+      }
 
-    .test {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
+      .diagram .node {
+        fill: var(--bg);
+        stroke-width: 1.6;
+      }
 
-    .test-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--highlight);
-    }
+      .diagram .core {
+        fill: var(--bg);
+        stroke: var(--paper);
+        stroke-width: 1.8;
+      }
 
-    .test-result {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--text);
-    }
+      .diagram text {
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+      }
 
-    .callout {
-      border-left: 2px solid var(--accent);
-      padding: 1.1rem 1.4rem;
-      background: rgba(82, 200, 244, 0.08);
-      border-radius: 0 4px 4px 0;
-      margin-top: 1.5rem;
-    }
+      .diagram .core-label {
+        fill: var(--paper);
+      }
 
-    .callout h3 {
-      font-size: 0.95rem;
-      color: var(--highlight);
-      margin-bottom: 0.5rem;
-    }
+      .links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-2);
+      }
 
-    .callout p {
-      color: var(--text);
-      font-size: 0.95rem;
-    }
+      .links li {
+        padding-left: var(--space-2);
+        border-left: 1px dashed var(--border-strong);
+      }
 
-    /* ── STRENGTHS ── */
-    .strengths {
-      display: grid;
-      gap: 1.25rem;
-    }
+      /* ── WORKING WITH ME ── */
+      .checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-2) var(--space-4);
+      }
 
-    .strength {
-      --c: var(--accent);
-      display: grid;
-      grid-template-columns: 4.5rem 1fr;
-      gap: 0 1.5rem;
-      padding: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--c);
-      border-radius: 6px;
-    }
+      .checklist li {
+        position: relative;
+        padding-left: 1.75rem;
+      }
 
-    .strength-icon {
-      width: 4.5rem;
-      height: 4.5rem;
-      color: var(--c);
-      padding: 0.75rem;
-      box-sizing: border-box;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--c) 12%, transparent);
-    }
+      .checklist svg {
+        position: absolute;
+        left: 0;
+        top: 0.3em;
+        width: 1.05rem;
+        height: 1.05rem;
+        color: var(--accent);
+      }
 
-    .strength-icon svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+      /* ── CLOSING ── */
+      blockquote {
+        max-width: var(--measure);
+        margin: 0 0 var(--space-3);
+        font-family: var(--font-headline);
+        font-size: var(--text-h2);
+        font-weight: var(--headline-weight);
+        font-variation-settings: var(--headline-axes);
+        line-height: var(--leading-heading);
+        color: var(--paper);
+      }
 
-    .strength-name {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--c);
-      line-height: 1.2;
-    }
+      blockquote::before { content: "\\201C"; }
+      blockquote::after { content: "\\201D"; }
 
-    .strength .tagline {
-      color: var(--text);
-      font-size: 1.05rem;
-      margin: 0.3rem 0 1.1rem;
-    }
+      a.btn {
+        margin-top: var(--space-2);
+      }
 
-    .rows {
-      display: grid;
-      gap: 0.85rem;
-    }
+      @media (min-width: 701px) {
+        .tests,
+        .checklist,
+        .pattern {
+          grid-template-columns: 1fr 1fr;
+        }
 
-    .row {
-      display: grid;
-      grid-template-columns: 9rem 1fr;
-      gap: 1rem;
-    }
+        .strength {
+          grid-template-columns: 4rem minmax(0, 1fr);
+        }
 
-    .row-label {
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--c);
-      padding-top: 0.3rem;
-    }
+        .row {
+          display: grid;
+          grid-template-columns: 8rem minmax(0, 1fr);
+          gap: var(--space-2);
+        }
+      }
 
-    .row dd {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* ── PATTERN ── */
-    .pattern {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .diagram svg {
-      width: 100%;
-      max-width: 440px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .diagram .spoke {
-      stroke: rgba(148, 163, 184, 0.35);
-      stroke-width: 1;
-    }
-
-    .diagram .link {
-      stroke: rgba(226, 232, 240, 0.55);
-      stroke-width: 1.4;
-      stroke-dasharray: 2 5;
-      stroke-linecap: round;
-      fill: none;
-    }
-
-    .diagram .node {
-      fill: var(--page-bg);
-      stroke-width: 1.6;
-    }
-
-    .diagram .core {
-      fill: var(--page-bg);
-      stroke: var(--accent);
-      stroke-width: 1.8;
-    }
-
-    .diagram .core-label {
-      fill: var(--highlight);
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 17px;
-    }
-
-    .diagram .node-label {
-      font-family: var(--font-heading);
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .links {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      gap: 1.1rem;
-    }
-
-    .links li {
-      padding-left: 1rem;
-      border-left: 1px dashed rgba(148, 163, 184, 0.45);
-    }
-
-    .link-names {
-      display: block;
-      font-family: var(--font-heading);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-
-    .link-names .plus { color: var(--text-dim); }
-
-    .links p { font-size: 0.95rem; }
-
-    /* ── WORKING WITH ME ── */
-    .checklist {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem 2rem;
-    }
-
-    .checklist li {
-      position: relative;
-      padding-left: 1.75rem;
-      color: var(--text);
-    }
-
-    .checklist svg {
-      position: absolute;
-      left: 0;
-      top: 0.35em;
-      width: 1.05rem;
-      height: 1.05rem;
-      color: var(--accent);
-    }
-
-    /* ── CLOSING ── */
-    .closing {
-      text-align: center;
-      padding: 3.5rem 0 1rem;
-    }
-
-    .closing blockquote {
-      max-width: 720px;
-      margin: 0 auto 1.75rem;
-      font-size: clamp(1.3rem, 3vw, 1.75rem);
-      font-style: italic;
-      line-height: 1.45;
-      color: var(--highlight);
-    }
-
-    .closing blockquote::before,
-    .closing blockquote::after {
-      color: var(--accent);
-    }
-
-    .closing blockquote::before { content: "\\201C"; }
-    .closing blockquote::after { content: "\\201D"; }
-
-    .closing p { margin-bottom: 1.5rem; }
-
-    a.btn {
-      display: inline-block;
-      padding: 0.6rem 1.25rem;
-      border: none;
-      border-radius: 0.3rem;
-      background: var(--button-bg, #52c8f4);
-      color: var(--button-color, #000);
-      font-weight: 700;
-      font-size: 1.05rem;
-      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    a.btn:hover,
-    a.btn:focus-visible {
-      transform: scale(1.05);
-      background: #0b76b4;
-      color: #fff;
-    }
-
-    a.btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      a.btn { transition: none; }
-      a.btn:hover, a.btn:focus-visible { transform: none; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      .pattern { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 700px) {
-      .page { padding: 0 1.2rem 4rem; }
-      .hero,
-      .tests,
-      .checklist { grid-template-columns: 1fr; }
-      .hero-art { max-width: 420px; }
-      .strength { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem; }
-      .strength-icon { width: 3.75rem; height: 3.75rem; }
-      .row { grid-template-columns: 1fr; gap: 0.15rem; }
-      .row-label { padding-top: 0; }
-    }
-  `;
+      @media (min-width: 861px) {
+        .tests {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    `,
+  ];
 
   private _icon(s: Strength) {
     return html`
@@ -737,9 +494,9 @@ export class MMHeadInTheClouds extends LitElement {
           <h3 id="strength-${s.id}" class="strength-name">${s.name}</h3>
           <p class="tagline">${s.tagline}</p>
           <dl class="rows">
-            <div class="row"><dt class="row-label">In real life</dt><dd>${s.life}</dd></div>
-            <div class="row"><dt class="row-label">What you get</dt><dd>${s.get}</dd></div>
-            <div class="row"><dt class="row-label">How I work best</dt><dd>${s.best}</dd></div>
+            <div class="row"><dt class="label">In real life</dt><dd>${s.life}</dd></div>
+            <div class="row"><dt class="label">What you get</dt><dd>${s.get}</dd></div>
+            <div class="row"><dt class="label">How I work best</dt><dd>${s.best}</dd></div>
           </dl>
         </div>
       </article>
@@ -754,7 +511,7 @@ export class MMHeadInTheClouds extends LitElement {
         aria-label="Diagram: Marush in the center, connected to Philomath, Strategist, Optimist, Empathizer and Coach. Dotted curves link Philomath with Strategist, Strategist with Optimist, Optimist with Empathizer, Empathizer with Coach, and Coach with Philomath."
       >
         ${STRENGTHS.map((s) => svg`<line class="spoke" x1=${CX} y1=${CY} x2=${s.x} y2=${s.y} />`)}
-        ${LINK_CURVES.map((d) => svg`<path class="link" d=${d} />`)}
+        ${LINK_CURVES.map((d) => svg`<path class="curve" d=${d} />`)}
         <circle class="core" cx=${CX} cy=${CY} r="46" />
         <text class="core-label" x=${CX} y=${CY} text-anchor="middle" dominant-baseline="central">Marush</text>
         ${STRENGTHS.map((s) => {
@@ -789,28 +546,23 @@ export class MMHeadInTheClouds extends LitElement {
   render() {
     return html`
       <div class="page">
-        <div class="back-row">
-          <mm-back-button label="Back to Projects" href="/projects"></mm-back-button>
-        </div>
-
-        <!-- HERO -->
-        <header class="hero">
-          <div>
-            <p class="eyebrow">Personal project · Self-discovery</p>
-            <h1>Head in the clouds, plan in hand.</h1>
-            <p class="subtitle">
-              Three personality tests, one honest reflection and a map of how I think, create and work with people.
-            </p>
-            <dl class="meta">
-              <div><dt>Tools</dt><dd>HIGH5, VIA, 16Personalities</dd></div>
-            </dl>
-          </div>
-          <div class="hero-art">${heroIllustration}</div>
-        </header>
+        <mm-page-header
+          .crumbs=${[PROJECTS_CRUMB, { label: "Head in the clouds" }]}
+          meta="2026"
+          headline="Head in the clouds, plan in hand.">
+          <p slot="lead" class="perex">
+            Three personality tests, one honest reflection and a map of how I think, create and work with people.
+          </p>
+          <dl class="meta">
+            <dt class="label">Tools</dt>
+            <dd>HIGH5, VIA, 16Personalities</dd>
+          </dl>
+          <div slot="photo" class="hero-art">${heroIllustration}</div>
+        </mm-page-header>
 
         <!-- WHY I DID THIS -->
         <section class="section reveal" aria-labelledby="why-title">
-          <p class="section-marker">Why I did this</p>
+          <p class="label">Why I did this</p>
           <h2 id="why-title">It started as homework.</h2>
           <div class="prose">
             <p>
@@ -832,20 +584,34 @@ export class MMHeadInTheClouds extends LitElement {
 
         <!-- THE PROCESS -->
         <section class="section" aria-labelledby="process-title">
-          <p class="section-marker">The process</p>
+          <p class="label">The process</p>
           <h2 id="process-title">Three tests, three different mirrors</h2>
           <div class="tests">
-            <article class="test reveal">
-              <h3 class="test-name">HIGH5</h3>
-              <p class="test-result">Philomath · Strategist · Optimist · Empathizer · Coach</p>
+            <article class="reveal">
+              <h3>HIGH5</h3>
+              <div class="chips">
+                <span class="chip">Philomath</span>
+                <span class="chip">Strategist</span>
+                <span class="chip">Optimist</span>
+                <span class="chip">Empathizer</span>
+                <span class="chip">Coach</span>
+              </div>
             </article>
-            <article class="test reveal">
-              <h3 class="test-name">VIA Character Strengths</h3>
-              <p class="test-result">Creativity · Curiosity · Honesty · Love of Learning · Hope</p>
+            <article class="reveal">
+              <h3>VIA Character Strengths</h3>
+              <div class="chips">
+                <span class="chip">Creativity</span>
+                <span class="chip">Curiosity</span>
+                <span class="chip">Honesty</span>
+                <span class="chip">Love of Learning</span>
+                <span class="chip">Hope</span>
+              </div>
             </article>
-            <article class="test reveal">
-              <h3 class="test-name">16Personalities</h3>
-              <p class="test-result">INTJ-T, the Architect</p>
+            <article class="reveal">
+              <h3>16Personalities</h3>
+              <div class="chips">
+                <span class="chip">INTJ-T, the Architect</span>
+              </div>
             </article>
           </div>
           <aside class="callout reveal" aria-labelledby="wrong-title">
@@ -861,7 +627,7 @@ export class MMHeadInTheClouds extends LitElement {
 
         <!-- THE FINDINGS -->
         <section class="section" aria-labelledby="findings-title">
-          <p class="section-marker">The findings</p>
+          <p class="label">The findings</p>
           <h2 id="findings-title">Five strengths</h2>
           <p class="section-intro">
             HIGH5 felt closest, so it became the backbone. Where another test described the same thing in different
@@ -872,7 +638,7 @@ export class MMHeadInTheClouds extends LitElement {
 
         <!-- THE PATTERN -->
         <section class="section" aria-labelledby="pattern-title">
-          <p class="section-marker">The pattern</p>
+          <p class="label">The pattern</p>
           <h2 id="pattern-title">How they connect</h2>
           <div class="pattern">
             <figure class="diagram reveal">${this._renderDiagram()}</figure>
@@ -880,7 +646,7 @@ export class MMHeadInTheClouds extends LitElement {
               ${LINKS.map(
                 (l) => html`
                   <li>
-                    <span class="link-names">
+                    <span class="link-names label">
                       ${l.ids.map(
                         (id, i) =>
                           html`${i > 0 ? html`<span class="plus"> + </span>` : ""}<span style="color: ${byId[id].color}">${byId[id].name}</span>`,
@@ -896,7 +662,7 @@ export class MMHeadInTheClouds extends LitElement {
 
         <!-- IN SHORT -->
         <section class="section reveal" aria-labelledby="short-title">
-          <p class="section-marker">In short</p>
+          <p class="label">In short</p>
           <h2 id="short-title">Working with me</h2>
           <ul class="checklist">
             ${WORKING_WITH_ME.map(
@@ -914,7 +680,7 @@ export class MMHeadInTheClouds extends LitElement {
 
         <!-- WHERE IT'S GOING -->
         <section class="section" aria-labelledby="building-title">
-          <p class="section-marker">Where it's going</p>
+          <p class="label">Where it's going</p>
           <h2 id="building-title">What I'm building</h2>
           <div class="prose reveal">
             <p>
@@ -929,7 +695,7 @@ export class MMHeadInTheClouds extends LitElement {
         </section>
 
         <!-- CLOSING -->
-        <section class="closing reveal" aria-label="Get in touch">
+        <section class="section reveal" aria-label="Get in touch">
           <blockquote>
             I like to have my head in the clouds, because that's what drives me through all of those hurdles more easily.
           </blockquote>
