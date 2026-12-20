@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { colorBorders } from "../styles/borders.js";
 import { shared } from "../styles/shared.js";
 import type { Semester } from "../types/study.js";
 import { navigate } from "../utils/navigate.js";
@@ -12,6 +13,7 @@ export class MMStudy extends LitElement {
 
   static styles = [
     shared,
+    colorBorders,
     css`
       :host {
         display: block;
@@ -70,20 +72,26 @@ export class MMStudy extends LitElement {
         <div class="grid">
           ${this.semesters.map(
             (semester) => html`
-              <article class="card panel" aria-labelledby="${semester.id}-title">
-                <div class="label label-row quiet"><span>${semester.subjects.length} subjects</span>${semester.credits ? html`<span>${semester.credits} ECTS</span>` : ""}</div>
+              <article class="card panel color-border color-border-${semester.color}" aria-labelledby="${semester.id}-title">
+                ${semester.subjects.length ? html`<div class="label label-row quiet"><span>${semester.subjects.length} subjects</span>${semester.credits ? html`<span>${semester.credits} ECTS</span>` : ""}</div>` : ""}
                 <h2 id="${semester.id}-title" class="card-title">${semester.name}</h2>
                 <p class="card-body">${semester.note}</p>
-                <div class="cta-row">
-                  <button
-                    type="button"
-                    class="btn"
-                    @click=${() => navigate(`/study/${semester.id}`)}
-                  >
-                    <span>View semester</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                </div>
+                ${
+                  semester.subjects.length
+                    ? html`
+                    <div class="cta-row">
+                      <button
+                        type="button"
+                        class="btn"
+                        @click=${() => navigate(`/study/${semester.id}`)}
+                      >
+                        <span>View semester</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  `
+                    : ""
+                }
               </article>
             `,
           )}

@@ -17,5 +17,6 @@ export interface Semester {
   name: string;
   note: string;
   credits: number;
+  color: string;
   subjects: Subject[];
 }

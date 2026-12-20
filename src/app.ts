@@ -9,7 +9,7 @@ import "./components/mm-consent.ts";
 import "./components/mm-page-header.ts";
 import { OPEN_COOKIE_SETTINGS } from "./components/mm-consent.js";
 import { galleryImages } from "./data/gallery.js";
-import { semester1, semester2, semester3, semester4, semester5 } from "./data/semesters.js";
+import { semester1, semester2, semester3, semester4, semester5, semester6 } from "./data/semesters.js";
 import { testimonials } from "./data/testimonials.js";
 import { shared } from "./styles/shared.js";
 import { initAnalytics } from "./utils/analytics.js";
@@ -101,7 +101,7 @@ export class App extends LitElement {
           this.modal.show("Why you not listen?", e.detail.imageUrl);
         }}></mm-contact>`;
       case "study":
-        return html`<mm-study .semesters=${[semester1, semester2, semester3, semester4, semester5]}></mm-study>`;
+        return html`<mm-study .semesters=${[semester1, semester2, semester3, semester4, semester5, semester6]}></mm-study>`;
       case "donate":
         return html`<mm-donate></mm-donate>`;
       case "privacy":

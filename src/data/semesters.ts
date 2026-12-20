@@ -5,6 +5,7 @@ export const semester1: Semester = {
   name: "1st Semester",
   note: "I started the semester not really knowing what I signed up for. AI, ethics, librarianship. It all sounded a bit abstract and a lot overwhelming. I was confused, undercaffeinated, and pretty sure I'd made a terrible mistake. But as the weeks went on, things started to connect. I built a chatbot, questioned capitalism, made peace with academic writing, and even developed a strange respect for library systems. Turns out, this place might just be for me after all.",
   credits: 39,
+  color: "red",
   subjects: [
     {
       code: "AI001",
@@ -82,6 +83,7 @@ export const semester2: Semester = {
   name: "2nd Semester",
   note: "In my second semester, theory met practice. I moved from foundations of information science to real-world media analysis, data-informed thinking, and hands-on digital competences. Along the way I built the base of this website, mapped Czech disinformation ecosystems, and co-created community learning spaces in Bratislava to a cybersecurity intervention in an NGO. The semester tied my interests together into a clearer, more confident professional direction.",
   credits: 39,
+  color: "blue",
   subjects: [
     {
       code: "ISKB01",
@@ -165,6 +167,7 @@ export const semester3: Semester = {
   name: "3rd Semester",
   note: "This semester bridged theory and practice in unexpected ways. I explored research methodology, navigated legal frameworks, and discovered creative applications of information science through geocaching. The highlight was creating a digital art exhibition that examines how AI systems construct identity from personal data – a project that emerged from the Digital Curator course and became one of my most meaningful academic works.",
   credits: 26,
+  color: "yellow",
   subjects: [
     {
       code: "ISKB06",
@@ -224,6 +227,7 @@ export const semester4: Semester = {
   name: "4th Semester",
   note: "My fullest semester yet. I built Good Enough from the first interview to a working prototype, worked the desk of an academic library, rode a cyberbus across ten Czech cities teaching cybersecurity, took my notes to a journalism festival in Perugia, and ran workshops at both winter and summer school. Somewhere between all of it, research methods stopped being scary and started being fun.",
   credits: 45,
+  color: "purple",
   subjects: [
     {
       code: "ISKB10",
@@ -322,6 +326,7 @@ export const semester5: Semester = {
   name: "5th Semester",
   note: "Coming soon...",
   credits: 25,
+  color: "green",
   subjects: [
     {
       code: "CJVVsT",
@@ -376,4 +381,14 @@ export const semester5: Semester = {
       description: "Coming soon...",
     },
   ],
+};
+
+/* No subjects yet, so it only has a card on the Study page. Once it has some, add its page in src/app.ts and scripts/prerender.js */
+export const semester6: Semester = {
+  id: "semester6",
+  name: "6th Semester",
+  note: "Coming soon...",
+  credits: 0,
+  color: "orange",
+  subjects: [],
 };
