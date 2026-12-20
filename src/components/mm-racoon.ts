@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { imageSrc } from "../utils/images.js";
 
 type RacoonClickDetail = { imageUrl: string };
 
@@ -8,26 +9,26 @@ export class Racoon extends LitElement {
   @property({ type: Boolean }) private isHovered = false;
 
   private fixedUrls = [
-    "https://i.imgur.com/HaQZoZH.jpeg",
-    "https://i.imgur.com/tAghBaA.jpg",
-  ];
+    "/racoons/three-racoons.jpg",
+    "/racoons/stickers.jpg",
+  ].map(imageSrc);
 
   private randomUrls = [
-    "https://i.imgur.com/jiDnkKq.jpg",
-    "https://i.imgur.com/evbLt60.jpg",
-    "https://i.imgur.com/MudSgmc.jpg",
-    "https://i.imgur.com/yWUddaf.jpg",
-    "https://i.imgur.com/Q65qcNm.jpg",
-    "https://i.imgur.com/Z1LpEhD.jpg",
-    "https://i.imgur.com/2X5zBnj.jpg",
-    "https://i.imgur.com/9FmlNFY.jpg",
-    "https://i.imgur.com/J721UWk.jpg",
-    "https://i.imgur.com/xO4ciJM.jpg",
-    "https://i.imgur.com/Mh3vZlU.jpg",
-    "https://i.imgur.com/VxfBb5E.jpg",
-    "https://i.imgur.com/9HDyTvx.jpg",
-    "https://i.imgur.com/KUYG2c1.jpg",
-  ];
+    "/racoons/love.jpg",
+    "/racoons/trash-day.jpg",
+    "/racoons/trash-can.jpg",
+    "/racoons/business.jpg",
+    "/racoons/crime-brulee.jpg",
+    "/racoons/annoying.jpg",
+    "/racoons/peak-performance.jpg",
+    "/racoons/boop.jpg",
+    "/racoons/kind.jpg",
+    "/racoons/transparency.jpg",
+    "/racoons/lone-ranger.jpg",
+    "/racoons/no-clue.jpg",
+    "/racoons/birthstone.jpg",
+    "/racoons/hang-in-there.jpg",
+  ].map(imageSrc);
 
   private phase: "fixed" | "random" = "fixed";
   private fixedIndex = 0;

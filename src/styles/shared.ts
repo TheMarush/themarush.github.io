@@ -179,7 +179,12 @@ export const shared = css`
     border-radius: 3px;
   }
 
-  /* ── Buttons: the corner radius is set here, once (--radius-button in src/index.css) ── */
+  /*
+   * ── Buttons ── One size, two kinds:
+   *   .btn          secondary, the default: an outline
+   *   .btn.primary  filled; at most one main action per page or section
+   * The corner radius is set here, once (--radius-button in src/index.css).
+   */
   button,
   a.btn,
   a.btn:focus-visible {
@@ -197,19 +202,31 @@ export const shared = css`
     gap: var(--space-1);
     min-height: 2.75rem;
     padding: 0.4rem 1.15rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--paper) 35%, transparent);
     color: var(--paper);
     font: 400 var(--text-body) / 1.2 var(--font-body);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    background: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
 
   .btn:hover {
-    color: var(--bg);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn.primary {
+    border: 0;
+    color: #111;
+    font-weight: 700;
     background: var(--accent);
+  }
+
+  .btn.primary:hover {
+    background: color-mix(in srgb, var(--accent) 80%, white);
+    transform: translateY(-1px);
   }
 
   .btn svg {

@@ -64,6 +64,7 @@ const routes = [
   "/study/semester2/",
   "/study/semester3/",
   "/study/semester4/",
+  "/study/semester5/",
   "/contact/",
   "/donate/",
   "/privacy/",

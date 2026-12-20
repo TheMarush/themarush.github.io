@@ -1,7 +1,9 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { shared } from "../styles/shared.js";
 import type { Subject } from "../types/study.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
 import { navigate, withSlash } from "../utils/navigate.js";
 
 @customElement("mm-subject")
@@ -45,7 +47,9 @@ export class MMSubject extends LitElement {
           ${this.subject.image
             ? html`<img
                 class="subject-image"
-                src="${this.subject.image}"
+                src=${imageSrc(this.subject.image)}
+                srcset=${ifDefined(imageSrcset(this.subject.image))}
+                sizes="260px"
                 alt="${this.subject.name} certificate"
                 loading="lazy"
                 @click=${this._openLightbox}
@@ -55,7 +59,7 @@ export class MMSubject extends LitElement {
         ${this._lightboxOpen && this.subject.image
           ? html`<div class="lightbox-overlay" @click=${this._closeLightbox}>
               <button class="lightbox-close" @click=${this._closeLightbox} aria-label="Close">&#x2715;</button>
-              <img class="lightbox-image" src="${this.subject.image}" alt="${this.subject.name} certificate" @click=${(e: Event) => e.stopPropagation()} />
+              <img class="lightbox-image" src=${imageSrc(this.subject.image)} alt="${this.subject.name} certificate" @click=${(e: Event) => e.stopPropagation()} />
             </div>`
           : ""}
         ${hasLinks

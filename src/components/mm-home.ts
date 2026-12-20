@@ -1,15 +1,12 @@
 import { css, html, LitElement, nothing, svg } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
 import { type Artwork, artSrcset, artWebp, artworks } from "../data/art.js";
+import { SOCIALS } from "../data/socials.js";
 import { shared } from "../styles/shared.js";
 import type { MMArtLightbox } from "./mm-art-lightbox.js";
 import "./mm-art-lightbox.ts";
 import { navigate, withSlash } from "../utils/navigate.js";
-import { underline } from "../utils/underline.js";
 import "./mm-page-header.ts";
-
-const INSTAGRAM = "https://www.instagram.com/the.marush.eu/";
-const LINKEDIN = "https://www.linkedin.com/in/marie-anna-mahdalov%C3%A1/";
 
 interface Way {
   title: string;
@@ -177,12 +174,6 @@ export class MMHome extends LitElement {
     `;
   }
 
-  private renderSocial(label: string, href: string) {
-    return html`
-      <a class="plain social" href=${href} target="_blank" rel="noopener"><span>${label}${underline()}</span></a>
-    `;
-  }
-
   private renderWays() {
     return html`
       <section class="section" aria-labelledby="ways-title">
@@ -215,8 +206,15 @@ export class MMHome extends LitElement {
     return html`
       <section class="section talk" aria-labelledby="talk-title">
         <h2 id="talk-title">Find me here</h2>
-        <div class="socials">
-          ${this.renderSocial("Instagram", INSTAGRAM)} ${this.renderSocial("LinkedIn", LINKEDIN)}
+        <div class="socials btn-row">
+          ${SOCIALS.filter((s) => s.label !== "GitHub").map(
+            (s) => html`
+              <a class="btn" href=${s.href} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${s.icon}</svg>
+                ${s.label}
+              </a>
+            `,
+          )}
         </div>
         <p class="more">${this.link("/contact", "Other ways to reach me →")}</p>
       </section>
@@ -415,31 +413,7 @@ export class MMHome extends LitElement {
       }
 
       .socials {
-        display: flex;
         justify-content: center;
-        gap: var(--space-3);
-      }
-
-      /* Comfortable to tap: at least 44px in both directions */
-      a.social {
-        display: inline-flex;
-        align-items: center;
-        min-width: 2.75rem;
-        min-height: 3rem;
-        padding: 0 var(--space-1);
-        color: var(--accent);
-      }
-
-      a.social:hover {
-        color: var(--paper);
-      }
-
-      .social .underline {
-        /* As wide as the word: without this, the drawing's own size would stretch the link */
-        width: 0;
-        min-width: 100%;
-        height: 0.6rem;
-        stroke-width: 2.5;
       }
 
       @media (prefers-reduced-motion: reduce) {

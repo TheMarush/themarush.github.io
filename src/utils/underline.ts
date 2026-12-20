@@ -2,7 +2,7 @@ import { html, svg } from "lit";
 
 const LINE = "M3 10 C 40 3, 70 14, 110 8 S 180 2, 220 9 S 290 13, 317 6";
 
-/** The hand-drawn rainbow line under headlines and the home page's social links. Styled by .underline in shared.ts. */
+/** The hand-drawn rainbow line under headlines. Styled by .underline in shared.ts. */
 export const underline = () => html`
   <svg class="underline" viewBox="3 0 314 16" preserveAspectRatio="none" aria-hidden="true">
     <defs>

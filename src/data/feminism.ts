@@ -5,6 +5,8 @@ export interface FeminismEntry {
   body: string;
   image: string;
   imageAlt: string;
+  /* Portrait photos stand beside the text instead of above it */
+  portrait?: boolean;
   link?: { href: string; label: string };
   pdf?: { path: string; label: string; disclaimer: string };
 }
@@ -62,6 +64,7 @@ I also addressed what I see as a significant strategic liability in contemporary
 <strong class="key-statement">Coalition does not require agreement on everything. It requires agreement on enough.</strong>`,
     image: "/pj-feminism/kisk-forum.webp",
     imageAlt: "KISK Forum",
+    portrait: true,
     link: {
       href: "https://stisk.online/a/pfp9T/breznove-kiskforum-se-neslo-v-aktivistickem-duchu-prostor-dostala-temata-spojena-s-zenami",
       label: "Read the KISK Forum write-up",

@@ -1,5 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   cybersecurityPlacements,
@@ -8,6 +9,7 @@ import {
   cybersecurityRoadshowDetails,
 } from "../data/cybersecurity.js";
 import { shared } from "../styles/shared.js";
+import { imageSrc, imageSrcset } from "../utils/images.js";
 import { labelParts } from "../utils/text.js";
 import { PROJECTS_CRUMB } from "./mm-page-header.js";
 import "./mm-page-header.ts";
@@ -45,66 +47,21 @@ export class MMCybersecurity extends LitElement {
         margin: var(--space-4) 0;
       }
 
-      .placement-body {
-        display: flex;
-        gap: var(--space-3);
-      }
-
-      .placement-text {
-        flex: 1;
-        min-width: 0;
-      }
-
       .placement .callout {
         margin-bottom: 0;
       }
 
-      .placement-photo-link {
-        flex: 0 0 38%;
-      }
-
       .placement-photo {
         display: block;
-        width: 100%;
-        height: 100%;
-        min-height: 280px;
-        object-fit: cover;
-        border-radius: var(--radius);
         transition: opacity 0.2s ease;
       }
 
-      .placement-photo-link:hover .placement-photo {
+      a.placement-photo:hover {
         opacity: 0.82;
       }
 
       .contract-line {
         margin-top: var(--space-2);
-      }
-
-      .with-float {
-        display: flow-root;
-      }
-
-      .float-right {
-        float: right;
-        width: 45%;
-        margin: 0.3rem 0 var(--space-2) var(--space-3);
-      }
-
-      @media (max-width: 700px) {
-        .placement-body {
-          flex-direction: column;
-        }
-
-        .placement-photo-link {
-          flex: none;
-        }
-
-        .float-right {
-          float: none;
-          width: 100%;
-          margin: 0 0 var(--space-2);
-        }
       }
     `,
   ];
@@ -126,8 +83,8 @@ export class MMCybersecurity extends LitElement {
             about earning a certificate. It is about taking what you learn and actually doing something with it, in
             communities that do not have a dedicated IT team, or a security budget, or anyone to ask.
           </p>
-          <div slot="photo" class="frame">
-            <img src="https://i.imgur.com/ObESF8o.jpg" alt="Google.org Cybersecurity Seminars" loading="lazy" />
+          <div slot="photo-beside" class="frame">
+            <img src=${imageSrc("/cybersecurity/roadshow-banner.jpg")} srcset=${ifDefined(imageSrcset("/cybersecurity/roadshow-banner.jpg"))} sizes="(max-width: 700px) 100vw, 400px" width="3089" height="3511" alt="Google.org Cybersecurity Seminars" />
           </div>
         </mm-page-header>
 
@@ -183,28 +140,28 @@ export class MMCybersecurity extends LitElement {
           ${cybersecurityPlacements.map((placement) => html`
             <div class="placement">
               <h3>${placement.name}</h3>
-              <div class="placement-body">
-                <div class="placement-text">
-                  ${placement.paragraphs.map((para) => html`<p>${unsafeHTML(para)}</p>`)}
-                  <div class="callout">
-                    <p>${placement.callout}</p>
-                  </div>
-                </div>
-                ${placement.photo ? html`
-                  <a
-                    href=${placement.photo.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="plain placement-photo-link"
-                    aria-label=${placement.photo.ariaLabel}
-                  >
-                    <img
-                      src=${placement.photo.src}
-                      alt=${placement.photo.alt}
-                      class="placement-photo"
-                    />
-                  </a>
-                ` : ""}
+              ${placement.photo ? html`
+                <a
+                  href=${placement.photo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="plain frame wide placement-photo"
+                  aria-label=${placement.photo.ariaLabel}
+                >
+                  <img
+                    src=${imageSrc(placement.photo.src)}
+                    srcset=${ifDefined(imageSrcset(placement.photo.src))}
+                    sizes="(max-width: 980px) 100vw, 932px"
+                    alt=${placement.photo.alt}
+                    loading="lazy"
+                  />
+                </a>
+              ` : ""}
+              <div>
+                ${placement.paragraphs.map((para) => html`<p>${unsafeHTML(para)}</p>`)}
+              </div>
+              <div class="callout">
+                <p>${placement.callout}</p>
               </div>
               <div class="contract-line label label-row quiet">${labelParts(placement.contractLine)}</div>
             </div>
@@ -222,7 +179,7 @@ export class MMCybersecurity extends LitElement {
             `)}
           </div>
           <div class="frame wide">
-            <img src="https://i.imgur.com/CqGRYkq.jpg" alt="CyberImpact Roadshow" loading="lazy" />
+            <img src=${imageSrc("/cybersecurity/roadshow-group.jpg")} srcset=${ifDefined(imageSrcset("/cybersecurity/roadshow-group.jpg"))} sizes="(max-width: 980px) 100vw, 932px" width="2048" height="1012" alt="CyberImpact Roadshow" loading="lazy" />
           </div>
           <p>
             After completing my placements, I was accepted into the <strong>CyberImpact Roadshow</strong>, an
@@ -259,10 +216,10 @@ export class MMCybersecurity extends LitElement {
 
           <div class="placement">
             <h3>Ústí nad Labem: Device Security</h3>
-            <div class="with-float">
-              <div class="frame float-right">
-                <img src="https://i.imgur.com/zQiOn4G.jpg" alt="Workshop in Ústí nad Labem" loading="lazy" />
-              </div>
+            <div class="frame wide">
+              <img src=${imageSrc("/cybersecurity/usti-workshop.jpg")} srcset=${ifDefined(imageSrcset("/cybersecurity/usti-workshop.jpg"))} sizes="(max-width: 980px) 100vw, 932px" width="4284" height="2790" alt="Workshop in Ústí nad Labem" loading="lazy" />
+            </div>
+            <div>
               <p>
                 The workshop ran on 20 May at the Knihovna Ústeckého kraje, co-facilitated with CSIRT-MU. The audience
                 was general public with no assumed technical background. The session was designed for exactly the group
@@ -305,7 +262,7 @@ export class MMCybersecurity extends LitElement {
           </div>
 
           <div class="frame wide">
-            <img src="https://i.imgur.com/gvAtj7L.jpg" alt="CyberImpact Roadshow expedition" loading="lazy" />
+            <img src=${imageSrc("/cybersecurity/roadshow-portraits.jpg")} srcset=${ifDefined(imageSrcset("/cybersecurity/roadshow-portraits.jpg"))} sizes="(max-width: 980px) 100vw, 932px" width="2048" height="1758" alt="CyberImpact Roadshow expedition" loading="lazy" />
           </div>
         </div>
 

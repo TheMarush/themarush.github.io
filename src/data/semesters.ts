@@ -9,7 +9,7 @@ export const semester1: Semester = {
     {
       code: "AI001",
       name: "Elements of AI",
-      image: "https://i.imgur.com/wmKnNvc.jpg",
+      image: "/certificates/elements-of-ai.png",
       description:
         "This course, developed by the University of Helsinki, introduced me to the fundamentals of artificial intelligence, including its definitions, core concepts (like autonomy and adaptability), and real-world applications such as self-driving cars, recommendation systems, and image recognition. I gained a deeper understanding of how AI systems operate, how they differ from human intelligence, and why common terms like learning or understanding can be misleading in this context. The course also encouraged critical reflection on the societal impact of AI and helped me build a clear conceptual foundation for future work in the field.",
     },
@@ -22,7 +22,7 @@ export const semester1: Semester = {
     {
       code: "AI003",
       name: "Ethics of AI",
-      image: "https://i.imgur.com/62dOYR0.jpg",
+      image: "/certificates/ethics-of-ai.png",
       description:
         "This course by the University of Helsinki introduced me to the ethical challenges surrounding artificial intelligence, expanding on the foundations laid in Elements of AI and Building AI. I explored philosophical frameworks like utilitarianism and deontology, and how they apply to AI development, especially in relation to transparency, accountability, fairness, and human rights. Through real-life case studies, I critically examined the risks of bias, discrimination, surveillance, and automation, and reflected on the role of regulation and interdisciplinary collaboration. The course helped me see AI not only as a technical innovation, but as a societal force that requires thoughtful and responsible design.",
     },
@@ -118,6 +118,10 @@ export const semester2: Semester = {
       name: "Media in the Information Age",
       description:
         "Centred on contemporary public affairs and media dynamics, the class combined critical reading with guided discussion of current events and their historical context. Together with a journalist, Bedřich Musil, we examined agenda-setting, propaganda, ownership and financing, platform effects, and AI-driven transformations of content and distribution. For the final project, I created an investigative media map of influential disinformation outlets in the Czech Republic, tracing ownership structures and histories via domain and registry sources and estimating reach across social platforms. The project received special recognition for investigative rigor.",
+      projectLink: {
+        url: "/about#disinformation-map",
+        label: "See the disinformation map",
+      },
     },
     {
       code: "CORE030",
@@ -218,68 +222,158 @@ export const semester3: Semester = {
 export const semester4: Semester = {
   id: "semester4",
   name: "4th Semester",
-  note: "Coming soon...",
+  note: "My fullest semester yet. I built Good Enough from the first interview to a working prototype, worked the desk of an academic library, rode a cyberbus across ten Czech cities teaching cybersecurity, took my notes to a journalism festival in Perugia, and ran workshops at both winter and summer school. Somewhere between all of it, research methods stopped being scary and started being fun.",
   credits: 45,
   subjects: [
     {
       code: "ISKB10",
       name: "Information Retrieval",
-      description: "...",
+      description:
+        "This course changed how I search for anything, in school and in life. We started with the basics: what information needs are, how people look for information, and how search systems are built. We went through search models, turning an information need into a query, catalogues, professional databases, open access and specialised searching in medicine, law and patents, and practised all of it hands-on. I got to experience the full range of what's possible, and the semester project, a literature search I had to defend in a debate at the exam, made it stick.",
     },
     {
       code: "ISKB12",
       name: "Information Systems",
-      description: "...",
+      description:
+        "A look into the core of how organisations run. The course followed an information system through its whole life cycle: gathering requirements, analysis and design, management, and maintenance and support. We covered how information systems are built and how they live and change over time, ERP, CRM and supply chain tools, and building reports in Power BI. Guests from practice showed us what it looks like in real companies and how to talk with employees about what they actually need from a system. The homework made one thing very clear: different people ask for different things, sometimes contradicting themselves, and the job is to listen, prioritise and find the version that works best.",
     },
     {
       code: "ISKB14",
       name: "Information Education",
-      description: "...",
+      description:
+        "Educational theory and teaching techniques for literacy, including SCONUL's Seven Pillars of Information Literacy (identify, scope, plan, gather, evaluate, manage and present). We also looked at Czech and international information policy, didactics for librarians, and how to plan, run and evaluate educational programmes. For the final project, our team of three designed Digital Triangle, a programme of three workshops for the school libraries of two vocational schools in South Moravia: digital wellbeing, information literacy and media literacy, built on the European DigComp 2.2 framework. Each workshop had clear learning goals based on Bloom's taxonomy, and we built in anonymous self-assessment before and after the series. I designed the digital wellbeing workshop. We chose apprentices aged 15 to 19 on purpose: they are left out of the big international literacy studies, and their schools often teach little or no media education.",
     },
     {
       code: "ISKB15",
       name: "Bachelor Thesis Seminar: Methodology of LIS",
-      description: "...",
+      description:
+        "The research methods course for our bachelor theses, walking through both quantitative and qualitative research: questionnaires, interviews, coding and descriptive statistics. It took us through the whole process: research questions, literature review and ethics, sampling and getting into the field, interview scenarios and coding, variables and questionnaires, data cleaning, and finally a group research project written up as a proper research report. I used it to collect and analyse the survey data for Good Enough, working in JASP, and honestly, it was really fun.",
+      projectLink: {
+        url: "/projects/good-enough",
+        label: "See the research in Good Enough",
+      },
     },
     {
       code: "ISKB16",
       name: "Reference and Information Services 1",
-      description: "...",
+      description:
+        "Hands-on practice in Masaryk University's Central Library. After an introduction to the library's services, its collection and the university's electronic resources, it was time for the real thing. For five days in a row I worked at the desk, helping users and getting to know the collection. I also learned how to run a reference interview: the short conversation that figures out what someone is really looking for. It was calm, quiet and really interesting, and I learned a lot about how an academic library actually runs.",
     },
     {
       code: "ISKB40",
       name: "Summer School: Master Course",
-      description: "...",
+      description:
+        "A five-day peer-learning week in the woods at Prudká to close the school year, with days on the animal turn in information science, who steers the future, ed-tech and art as a way to information. It brought together students from every year, teachers and alumni. The animal turn day covered interspecies communication and bioacoustics, and the future day connected degrowth, democratic schools and the Pause AI movement. Part of the programme was run by us students. I ran my own workshop on feminism again, this time closer to the people: we sat on the grass and talked about how patriarchy shows up in everyday life and how to catch ourselves repeating its patterns.",
     },
     {
       code: "ISKB45",
       name: "Participation at Conferences",
-      description: "...",
+      description:
+        "A course about stepping out of the classroom and into the professional world: you pick a conference, take part, and write a report about it. This one sent me to Perugia for the International Journalism Festival. Three days, nineteen panels on gender, cybersecurity, conflict reporting and the future of journalism, with notes taken in the rooms, in real time. My report became the IJF26 coverage on this site.",
+      projectLink: {
+        url: "/projects/ijf26",
+        label: "Read my IJF26 coverage",
+      },
     },
     {
       code: "ISKB81",
       name: "Winter School",
-      description: "...",
+      description:
+        "A weekend of peer learning in Mikulov, all about resilience. Every participant prepared part of the programme, so it was as much about facilitating, communicating and teamwork as about the topics. I ran a mental health workshop on the window of tolerance and working with your inner child.",
+      // TODO: add externalLink { url: <LinkedIn post URL>, label: "See the post on LinkedIn" } once the URL is known
     },
     {
       code: "ISKB82",
       name: "AI in Practice: Skills for the Future and Better Services",
-      description: "...",
+      description:
+        "A hands-on course in using AI well: prompting, data analysis and visualisation, prototyping, personalising services, and the ethics and security of it all, practised with tools like the Tarot Cards of Tech and the Ethical Canvas. This is where Good Enough was born. Over one semester I took it from a stuck opening message to a deployed prototype, using the Double Diamond design framework I learned here, and kept an honest record of what AI could and couldn't do along the way.",
+      projectLink: {
+        url: "/projects/good-enough",
+        label: "See Good Enough",
+      },
+    },
+    {
+      code: "ISKM111",
+      name: "CyberImpact Roadshow",
+      description:
+        "Five days on a cyberbus across ten Czech regional cities, running cybersecurity and digital literacy workshops for social workers, librarians, carers and other community groups, side by side with experts from the university. In May, a team of 45 (20 students, 10 experts and 15 representatives of the communities we worked with) travelled around 1,400 km and reached more than 200 people, with workshops on phishing, passwords and password managers, multi-factor authentication, device security and privacy. I led the device security workshop in Ústí nad Labem. The course ended with reflection, impact evaluation and our contribution to the Cybersecurity Atlas of Czechia 2026.",
+      projectLink: {
+        url: "/projects/cybersecurity",
+        label: "Read about the roadshow",
+      },
     },
     {
       code: "KPI22",
       name: "Creative Work with Information",
-      description: "...",
-    },
-    {
-      code: "MKM11",
-      name: "Introduction to Critical Thinking",
-      description: "...",
+      description:
+        "An online course about working with information creatively. Mind maps, brainstorming, thinking hats, creative writing, visual thinking and sketchnotes, with a written task every single week. We also practised critical and fast reading, infographics and learning how to learn. I loved it. The weekly deadlines were stressful, but I managed them all, and I got to be creative with information in a whole lot of ways.",
     },
     {
       code: "p9911",
       name: "Physical Education – Outdoor Activities",
-      description: "...",
+      description:
+        "A distance PE course from the Faculty of Sports Studies: you choose your sport, log every activity in Strava and prove it with selfies from the route. I chose running and had the time of my life. Twenty hours of logged runs sounds easy until you have a pollen allergy and the course runs through spring. I made it anyway, sneezing.",
+    },
+  ],
+};
+
+export const semester5: Semester = {
+  id: "semester5",
+  name: "5th Semester",
+  note: "Coming soon...",
+  credits: 25,
+  subjects: [
+    {
+      code: "CJVVsT",
+      name: "Entrance Test",
+      description:
+        "A standardised language placement test, checking reading and listening against the European framework (CEFR). You need at least B1 to take it, and the result decides whether you go to a preparatory B1 course or straight to the B2 exam course. I took it in German, and it sent me to the B2 course.",
+    },
+    {
+      code: "CJVN2B",
+      name: "German for Academic Purposes II",
+      description:
+        "German for academic and professional life, taught entirely in German and finishing at level B2. Even with an Austrian Matura, I took it to refresh my German and reinforce the basics. We talked, read and presented on cultural heritage, literature, society and education, traditions, art and architecture, worked with academic texts and listening, wrote formal letters and practised arguing a point. The final exam was oral: a conversation, giving my opinion on a picture, and a presentation.",
+    },
+    {
+      code: "ENTRE01",
+      name: "Introduction to Entrepreneurship",
+      description:
+        "An online course about freelancing, with a different successful independent professional every week: personal productivity, IT, teamwork, pricing, negotiation, financial self-management, online communication, personal marketing and professional growth, each followed by a discussion with us. Two short assignments asked me to identify my own strengths and to sketch the basics of a business plan. The strengths one grew into Head in the clouds, plan in hand: three personality tests and an honest look at what they got right and wrong.",
+      projectLink: {
+        url: "/projects/head-in-the-clouds",
+        label: "Read the story",
+      },
+    },
+    {
+      code: "ISKB17",
+      name: "Information Ethics",
+      description: "Coming soon...",
+    },
+    {
+      code: "ISKB18",
+      name: "Organization of Information",
+      description: "Coming soon...",
+    },
+    {
+      code: "ISKB20",
+      name: "Bachelor Thesis Seminar: Creation of a Professional Text",
+      description:
+        "The second half of the bachelor thesis seminar, guiding us step by step from a topic to a finished thesis project: structure, finding and evaluating sources, citation and publishing ethics, academic style and typography. My thesis project grew out of Good Enough. I first wanted to build my own planning tool, but it turned out more useful to map what already exists: which digital support tools are available to neurodivergent adults, including people without a formal diagnosis, which needs and situations they cover, and how people can even find out about them. The plan combines a scoping review, a systematic mapping of tools, and interviews with people who create these tools or bring them to others. The result will be a clear overview organised by needs, with recommendations on how to make information about these tools easier to find.",
+      projectLink: {
+        url: "/projects/good-enough",
+        label: "See where it started",
+      },
+    },
+    {
+      code: "ISKB21",
+      name: "Reference and Information Services 2",
+      description: "Coming soon...",
+    },
+    {
+      code: "ISKB25",
+      name: "Internship",
+      description: "Coming soon...",
     },
   ],
 };

@@ -50,7 +50,7 @@ export class MMContact extends LitElement {
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
-          <button type="submit" class="btn">Send Message</button>
+          <button type="submit" class="btn primary">Send Message</button>
         </form>
         <p class="form-privacy label quiet">
           Your message is sent through FormSubmit to my inbox.

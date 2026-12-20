@@ -133,7 +133,7 @@ export class MMIjf26 extends LitElement {
           <div class="intro-expanded-body">
             ${ijf26Intro.image ? html`
               <figure class="intro-img-float">
-                <img src=${imageSrc(ijf26Intro.image)} srcset=${ifDefined(imageSrcset(ijf26Intro.image))} sizes="(max-width: 560px) 100vw, 270px" alt="Andrea Marchi photographing the Rewriting Her Story panel at IJF26" loading="lazy" />
+                <img src=${imageSrc(ijf26Intro.image)} srcset=${ifDefined(imageSrcset(ijf26Intro.image))} sizes="(max-width: 700px) 100vw, 400px" alt="Andrea Marchi photographing the Rewriting Her Story panel at IJF26" loading="lazy" />
                 <figcaption>
                   <span>Photo: Andrea Marchi</span>
                   <a href="${REWRITING_HER_STORY_URL}" target="_blank" rel="noopener noreferrer">
@@ -349,7 +349,7 @@ export class MMIjf26 extends LitElement {
 
       .intro-img-float {
         float: right;
-        width: 270px;
+        width: 42%;
         margin: 0.3rem 0 var(--space-3) var(--space-3);
       }
 

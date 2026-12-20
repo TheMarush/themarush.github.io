@@ -34,7 +34,7 @@ export const cybersecurityPlacements: CyberPlacement[] = [
     contractLine:
       "Formal contract: MU x Domov pro seniory Holásecká, p.o. · ICO 75145189 · Signed 26.3.2026",
     photo: {
-      src: "https://i.imgur.com/vi56Vyo.jpg",
+      src: "/cybersecurity/holasecka-workshop.jpg",
       alt: "Workshop session at Domov pro seniory Holásecká",
       href: "https://www.facebook.com/dsholasecka/posts/pfbid09CivaAmA7svMviDkbtszjjUbdaoRAgccXkfFKDHQnuGucxtthkJhkWrE1KgdWJpBl",
       ariaLabel: "View on Facebook",

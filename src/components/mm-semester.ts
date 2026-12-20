@@ -16,13 +16,14 @@ export class MMSemester extends LitElement {
       return html``;
     }
 
-    const { name, note } = this.semester;
+    const { name, note, credits } = this.semester;
     const [lead, rest] = splitLead(note);
 
     return html`
       <div class="page">
         <mm-page-header
           .crumbs=${[{ label: "Study", href: "/study" }, { label: name }]}
+          meta=${credits ? `${credits} ECTS` : ""}
           headline=${name}>
           <p slot="lead" class="perex">${lead}</p>
           ${rest ? html`<p class="rest">${rest}</p>` : ""}

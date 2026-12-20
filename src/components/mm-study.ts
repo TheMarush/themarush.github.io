@@ -71,7 +71,7 @@ export class MMStudy extends LitElement {
           ${this.semesters.map(
             (semester) => html`
               <article class="card panel" aria-labelledby="${semester.id}-title">
-                <div class="label label-row quiet"><span>${semester.subjects.length} subjects</span><span>${semester.credits} ECTS</span></div>
+                <div class="label label-row quiet"><span>${semester.subjects.length} subjects</span>${semester.credits ? html`<span>${semester.credits} ECTS</span>` : ""}</div>
                 <h2 id="${semester.id}-title" class="card-title">${semester.name}</h2>
                 <p class="card-body">${semester.note}</p>
                 <div class="cta-row">

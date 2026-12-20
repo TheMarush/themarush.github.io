@@ -9,7 +9,35 @@ import { dirname, join } from "node:path";
 import sharp from "sharp";
 
 const WIDTHS = [640, 1280, 1920];
-const images = ["ijf26/intro.jpeg", "pj-feminism/kisk-forum.webp", "ai-gallery/grok-image.jpg"];
+const images = [
+  "ijf26/intro.jpeg",
+  "pj-feminism/kisk-forum.webp",
+  "ai-gallery/grok-image.jpg",
+  "cybersecurity/roadshow-banner.jpg",
+  "cybersecurity/roadshow-group.jpg",
+  "cybersecurity/roadshow-portraits.jpg",
+  "cybersecurity/usti-workshop.jpg",
+  "cybersecurity/holasecka-workshop.jpg",
+  "certificates/elements-of-ai.png",
+  "certificates/ethics-of-ai.png",
+  /* The pop-up pictures behind the racoon (src/components/mm-racoon.ts) */
+  "racoons/three-racoons.jpg",
+  "racoons/stickers.jpg",
+  "racoons/love.jpg",
+  "racoons/trash-day.jpg",
+  "racoons/trash-can.jpg",
+  "racoons/business.jpg",
+  "racoons/crime-brulee.jpg",
+  "racoons/annoying.jpg",
+  "racoons/peak-performance.jpg",
+  "racoons/boop.jpg",
+  "racoons/kind.jpg",
+  "racoons/transparency.jpg",
+  "racoons/lone-ranger.jpg",
+  "racoons/no-clue.jpg",
+  "racoons/birthstone.jpg",
+  "racoons/hang-in-there.jpg",
+];
 
 const manifest = {};
 for (const file of images) {

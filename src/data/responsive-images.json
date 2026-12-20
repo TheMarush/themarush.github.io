@@ -20,5 +20,158 @@
       640,
       960
     ]
+  },
+  "/cybersecurity/roadshow-banner.jpg": {
+    "base": "/cybersecurity/roadshow-banner",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/cybersecurity/roadshow-group.jpg": {
+    "base": "/cybersecurity/roadshow-group",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/cybersecurity/roadshow-portraits.jpg": {
+    "base": "/cybersecurity/roadshow-portraits",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/cybersecurity/usti-workshop.jpg": {
+    "base": "/cybersecurity/usti-workshop",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/cybersecurity/holasecka-workshop.jpg": {
+    "base": "/cybersecurity/holasecka-workshop",
+    "widths": [
+      640,
+      1280,
+      1536
+    ]
+  },
+  "/certificates/elements-of-ai.png": {
+    "base": "/certificates/elements-of-ai",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/certificates/ethics-of-ai.png": {
+    "base": "/certificates/ethics-of-ai",
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "/racoons/three-racoons.jpg": {
+    "base": "/racoons/three-racoons",
+    "widths": [
+      640,
+      1078
+    ]
+  },
+  "/racoons/stickers.jpg": {
+    "base": "/racoons/stickers",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/love.jpg": {
+    "base": "/racoons/love",
+    "widths": [
+      720
+    ]
+  },
+  "/racoons/trash-day.jpg": {
+    "base": "/racoons/trash-day",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/trash-can.jpg": {
+    "base": "/racoons/trash-can",
+    "widths": [
+      564
+    ]
+  },
+  "/racoons/business.jpg": {
+    "base": "/racoons/business",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/crime-brulee.jpg": {
+    "base": "/racoons/crime-brulee",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/annoying.jpg": {
+    "base": "/racoons/annoying",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/peak-performance.jpg": {
+    "base": "/racoons/peak-performance",
+    "widths": [
+      720
+    ]
+  },
+  "/racoons/boop.jpg": {
+    "base": "/racoons/boop",
+    "widths": [
+      602
+    ]
+  },
+  "/racoons/kind.jpg": {
+    "base": "/racoons/kind",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/transparency.jpg": {
+    "base": "/racoons/transparency",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/lone-ranger.jpg": {
+    "base": "/racoons/lone-ranger",
+    "widths": [
+      735
+    ]
+  },
+  "/racoons/no-clue.jpg": {
+    "base": "/racoons/no-clue",
+    "widths": [
+      720
+    ]
+  },
+  "/racoons/birthstone.jpg": {
+    "base": "/racoons/birthstone",
+    "widths": [
+      736
+    ]
+  },
+  "/racoons/hang-in-there.jpg": {
+    "base": "/racoons/hang-in-there",
+    "widths": [
+      736
+    ]
   }
 }

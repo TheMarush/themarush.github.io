@@ -74,19 +74,12 @@ export class MMFeminism extends LitElement {
         margin-top: var(--space-section);
       }
 
-      /* image — floated so text wraps around it */
+      /* Landscape photos: full width under the title. Portrait photos: to the right of the text. */
       .entry-image-wrap {
-        float: left;
-        width: 42%;
-        margin: 0.3rem var(--space-4) var(--space-2) 0;
+        margin: var(--space-2) 0 var(--space-3);
         border-radius: var(--radius);
         overflow: hidden;
         cursor: zoom-in;
-      }
-
-      .entry.reverse .entry-image-wrap {
-        float: right;
-        margin: 0.3rem 0 var(--space-2) var(--space-4);
       }
 
       .entry-image-wrap img {
@@ -106,6 +99,7 @@ export class MMFeminism extends LitElement {
       }
 
       .entry-body {
+        max-width: var(--measure);
         white-space: pre-line;
       }
 
@@ -161,23 +155,23 @@ export class MMFeminism extends LitElement {
         line-height: 1;
       }
 
-      @media (max-width: 700px) {
-        .entry-image-wrap,
-        .entry.reverse .entry-image-wrap {
-          float: none;
-          width: 100%;
-          margin: 0 0 var(--space-2);
+      @media (min-width: 701px) {
+        .entry-image-wrap.portrait {
+          float: right;
+          width: 42%;
+          margin: 0.4rem 0 var(--space-2) var(--space-4);
         }
       }
     `,
   ];
 
-  private renderEntry(entry: FeminismEntry, index: number) {
-    const isEven = index % 2 === 1;
+  private renderEntry(entry: FeminismEntry) {
     return html`
-      <article class="entry ${isEven ? "reverse" : ""}" aria-labelledby="fe-${entry.id}">
+      <article class="entry" aria-labelledby="fe-${entry.id}">
+        <div class="label">${entry.meta}</div>
+        <h2 id="fe-${entry.id}" class="entry-title">${entry.title}</h2>
         <div
-          class="entry-image-wrap"
+          class="entry-image-wrap ${entry.portrait ? "portrait" : ""}"
           @click=${() => this.openLightbox(imageSrc(entry.image), entry.imageAlt)}
           role="button"
           tabindex="0"
@@ -186,10 +180,8 @@ export class MMFeminism extends LitElement {
             if (e.key === "Enter" || e.key === " ") this.openLightbox(imageSrc(entry.image), entry.imageAlt);
           }}
         >
-          <img src=${imageSrc(entry.image)} srcset=${ifDefined(imageSrcset(entry.image))} sizes="(max-width: 980px) 100vw, 980px" alt="${entry.imageAlt}" loading="lazy" />
+          <img src=${imageSrc(entry.image)} srcset=${ifDefined(imageSrcset(entry.image))} sizes=${entry.portrait ? "(max-width: 700px) 100vw, 400px" : "(max-width: 980px) 100vw, 932px"} alt="${entry.imageAlt}" loading="lazy" />
         </div>
-        <div class="label">${entry.meta}</div>
-        <h2 id="fe-${entry.id}" class="entry-title">${entry.title}</h2>
         <div class="entry-body">${unsafeHTML(entry.body)}</div>
         ${entry.pdf || entry.link ? html`
           <div class="entry-actions">
@@ -234,7 +226,7 @@ export class MMFeminism extends LitElement {
         </mm-page-header>
 
         <div class="entries">
-          ${feminismEntries.map((entry, i) => this.renderEntry(entry, i))}
+          ${feminismEntries.map((entry) => this.renderEntry(entry))}
         </div>
       </div>
 

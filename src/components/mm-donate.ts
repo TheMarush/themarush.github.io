@@ -28,6 +28,7 @@ export class MMDonate extends LitElement {
           </div>
 
           <aside class="cta-sidebar">
+            ${["✦", "✧", "✦", "✧", "✦", "✧"].map((star) => html`<span class="sparkle" aria-hidden="true">${star}</span>`)}
             <div class="cta">
               <span class="label">Hand-drawn shop</span>
               <a
@@ -96,6 +97,33 @@ export class MMDonate extends LitElement {
         width: 120px;
         height: 120px;
         border-radius: var(--radius);
+      }
+
+      /* ── glitter: stars in the rainbow's colours, twinkling around the buttons ── */
+      .sparkle {
+        position: absolute;
+        line-height: 1;
+        pointer-events: none;
+        animation: twinkle 2.4s ease-in-out infinite;
+      }
+
+      .sparkle:nth-child(1) { top: -1.1rem; left: 14%; font-size: 1.3rem; color: var(--rainbow-3); }
+      .sparkle:nth-child(2) { top: -0.4rem; right: 2%; font-size: 1rem; color: var(--rainbow-1); animation-delay: 0.5s; }
+      .sparkle:nth-child(3) { top: 32%; left: -0.4rem; font-size: 1.2rem; color: var(--rainbow-4); animation-delay: 1s; }
+      .sparkle:nth-child(4) { top: 60%; right: 4%; font-size: 1.1rem; color: var(--accent); animation-delay: 1.5s; }
+      .sparkle:nth-child(5) { bottom: 10%; left: 6%; font-size: 1.2rem; color: var(--rainbow-2); animation-delay: 0.8s; }
+      .sparkle:nth-child(6) { bottom: -1rem; right: 16%; font-size: 1.2rem; color: var(--rainbow-3); animation-delay: 1.9s; }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.15; transform: scale(0.75) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sparkle {
+          opacity: 0.7;
+          animation: none;
+        }
       }
 
       /* ── mobile ── */

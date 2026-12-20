@@ -3,10 +3,10 @@ import type { PostHog } from "posthog-js";
 /*
  * Analytics with consent (described on /privacy):
  * - no choice yet: PostHog is not even downloaded, so nothing is sent or stored
- * - accepted: PostHog with cookies, click tracking (autocapture, heatmaps) and session recording;
- *   everything typed into form fields is masked in recordings
- * - declined: cookieless page view counting only ("on_reject" mode; needs cookieless mode switched on in the
- *   PostHog project settings, otherwise PostHog drops these events)
+ * - accepted: page views and loading speed, with a cookie that recognises the browser on later visits
+ * - declined: the same without cookies ("on_reject" mode; needs cookieless mode switched on in the PostHog
+ *   project settings, otherwise PostHog drops these events). PostHog itself skips loading speed in this mode.
+ * Clicks, scrolling and the screen are never recorded, whatever is switched on in the PostHog project settings.
  * The choice itself is remembered in localStorage under CHOICE_KEY.
  */
 
@@ -14,14 +14,6 @@ export type Consent = "granted" | "denied";
 
 const CHOICE_KEY = "mm-analytics-consent";
 const KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
-
-/* Only switched on after someone accepts */
-const CONSENTED = {
-  autocapture: true,
-  capture_heatmaps: true,
-  capture_dead_clicks: true,
-  disable_session_recording: false,
-};
 
 let posthog: PostHog | null = null;
 
@@ -44,12 +36,19 @@ async function load(consent: Consent): Promise<PostHog | null> {
     /* Declined (or no PostHog consent stored yet while declined): run cookieless */
     opt_out_capturing_by_default: consent === "denied",
     capture_pageview: "history_change",
+    /* These would send the time spent on a page and how far someone scrolled */
+    capture_pageleave: false,
+    disable_scroll_properties: true,
+    property_denylist: ["$prev_pageview_duration"],
+    /* Loading speed only: INP, the fourth metric, times clicks */
+    capture_performance: { web_vitals: true, network_timing: false, web_vitals_allowed_metrics: ["LCP", "CLS", "FCP"] },
     autocapture: false,
+    rageclick: false,
     capture_heatmaps: false,
     capture_dead_clicks: false,
+    capture_exceptions: false,
     disable_session_recording: true,
-    session_recording: { maskAllInputs: true },
-    ...(consent === "granted" ? CONSENTED : {}),
+    disable_surveys: true,
   });
   if (consent === "granted" && ph.get_explicit_consent_status() !== "granted") {
     ph.opt_in_capturing({ captureEventName: null });
@@ -79,9 +78,8 @@ export async function setConsent(consent: Consent) {
   }
   if (consent === "granted") {
     posthog.opt_in_capturing({ captureEventName: null });
-    posthog.set_config(CONSENTED);
   } else {
-    /* Deletes PostHog's cookies and stops the recording; click tracking can't be switched off mid-page, so reload */
+    /* Deletes PostHog's cookies; the reload starts it again in cookieless mode */
     posthog.opt_out_capturing();
     window.location.reload();
   }

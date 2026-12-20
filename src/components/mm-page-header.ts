@@ -13,9 +13,12 @@ export const PROJECTS_CRUMB: Crumb = { label: "Projects", href: "/projects" };
  * The opening of every page: breadcrumb, headline, rainbow underline, one lead sentence.
  *
  * Slots:
- *   lead    - the lead sentence: `<p slot="lead" class="perex">`
- *   default - anything that belongs right under the lead
- *   photo   - an image below the text, never beside the headline
+ *   lead         - the lead sentence: `<p slot="lead" class="perex">`
+ *   default      - anything that belongs right under the lead
+ *   photo        - a landscape photo: full width, right below the lead
+ *   photo-beside - a portrait photo: to the right of the lead and the text (below the lead on phones)
+ *   art          - a drawing below the text
+ * Pictures never stand beside the headline.
  */
 @customElement("mm-page-header")
 export class MMPageHeader extends LitElement {
@@ -97,15 +100,26 @@ export class MMPageHeader extends LitElement {
   }
 
   render() {
-    const hasPhoto = this.querySelector(':scope > [slot="photo"]') !== null;
+    const has = (slot: string) => this.querySelector(`:scope > [slot="${slot}"]`) !== null;
     return html`
       <header>
         ${this.renderLabels()}
         <h1>${this.headline}</h1>
         ${underline()}
-        <slot name="lead"></slot>
-        <slot></slot>
-        ${hasPhoto ? html`<div class="photo"><slot name="photo"></slot></div>` : nothing}
+        ${
+          has("photo-beside")
+            ? html`<div class="beside">
+              <div class="lead"><slot name="lead"></slot></div>
+              <div class="photo-beside"><slot name="photo-beside"></slot></div>
+              <div><slot></slot></div>
+            </div>`
+            : html`
+              <slot name="lead"></slot>
+              ${has("photo") ? html`<div class="photo"><slot name="photo"></slot></div>` : nothing}
+              <slot></slot>
+            `
+        }
+        ${has("art") ? html`<div class="art"><slot name="art"></slot></div>` : nothing}
       </header>
     `;
   }
@@ -146,8 +160,30 @@ export class MMPageHeader extends LitElement {
       }
 
       .photo {
+        margin: var(--space-3) 0;
+      }
+
+      .photo-beside {
+        margin: var(--space-1) 0 var(--space-3);
+      }
+
+      .art {
         max-width: 26rem;
         margin-top: var(--space-4);
+      }
+
+      @media (min-width: 701px) {
+        .beside {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 42%;
+          grid-template-rows: auto 1fr;
+          column-gap: var(--space-4);
+        }
+
+        .photo-beside {
+          grid-area: 1 / 2 / span 2;
+          margin: 0.4rem 0 0;
+        }
       }
     `,
   ];

@@ -9,7 +9,7 @@ import "./components/mm-consent.ts";
 import "./components/mm-page-header.ts";
 import { OPEN_COOKIE_SETTINGS } from "./components/mm-consent.js";
 import { galleryImages } from "./data/gallery.js";
-import { semester1, semester2, semester3, semester4 } from "./data/semesters.js";
+import { semester1, semester2, semester3, semester4, semester5 } from "./data/semesters.js";
 import { testimonials } from "./data/testimonials.js";
 import { shared } from "./styles/shared.js";
 import { initAnalytics } from "./utils/analytics.js";
@@ -41,6 +41,7 @@ const PAGE_LOADERS: Record<string, () => Promise<unknown>> = {
   semester2: () => import("./components/mm-semester.ts"),
   semester3: () => import("./components/mm-semester.ts"),
   semester4: () => import("./components/mm-semester.ts"),
+  semester5: () => import("./components/mm-semester.ts"),
 };
 
 @customElement("mm-app")
@@ -100,7 +101,7 @@ export class App extends LitElement {
           this.modal.show("Why you not listen?", e.detail.imageUrl);
         }}></mm-contact>`;
       case "study":
-        return html`<mm-study .semesters=${[semester1, semester2, semester3, semester4]}></mm-study>`;
+        return html`<mm-study .semesters=${[semester1, semester2, semester3, semester4, semester5]}></mm-study>`;
       case "donate":
         return html`<mm-donate></mm-donate>`;
       case "privacy":
@@ -114,12 +115,7 @@ export class App extends LitElement {
       case "semester4":
         return html`<mm-semester .semester=${semester4}></mm-semester>`;
       case "semester5":
-        return html`
-          <div class="page">
-            <mm-page-header .crumbs=${[{ label: "Study", href: "/study" }, { label: "Semester 5" }]} headline="Semester 5"></mm-page-header>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-          </div>
-        `;
+        return html`<mm-semester .semester=${semester5}></mm-semester>`;
       default:
         return "";
     }

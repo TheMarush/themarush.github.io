@@ -21,25 +21,6 @@ export class MMEuCareers extends LitElement {
       figcaption {
         margin-top: var(--space-1);
       }
-
-      /* Smaller photo to the right of the text; the section grows to contain it */
-      .has-aside {
-        display: flow-root;
-      }
-
-      .article-figure.aside {
-        float: right;
-        width: min(380px, 45%);
-        margin: 0.3rem 0 var(--space-2) var(--space-3);
-      }
-
-      @media (max-width: 700px) {
-        .article-figure.aside {
-          float: none;
-          width: 100%;
-          margin: 0 0 var(--space-2);
-        }
-      }
     `,
   ];
 
@@ -53,17 +34,18 @@ export class MMEuCareers extends LitElement {
           <p slot="lead" class="perex">
             This year I’m the <strong>EU Careers Student Ambassador for Masaryk University</strong>.
           </p>
-          <p>
-            The job is simple to describe and harder to do: be the person at MUNI who knows how to get a job or a
-            traineeship in the EU institutions, and make that information reach people who would never go looking for it.
-          </p>
           <div slot="photo" class="frame">
             <img
               src="/eu-careers/prague-training.jpg"
               alt="EU Careers Student Ambassadors from Czech universities on the staircase of Czernin Palace in Prague"
-              loading="lazy"
+              width="1536"
+              height="1055"
             />
           </div>
+          <p>
+            The job is simple to describe and harder to do: be the person at MUNI who knows how to get a job or a
+            traineeship in the EU institutions, and make that information reach people who would never go looking for it.
+          </p>
         </mm-page-header>
 
         <!-- TRAINING DAY -->
@@ -128,7 +110,7 @@ export class MMEuCareers extends LitElement {
             Programme. As part of its Open Days, we heard a talk about the agency’s work and walked through the atrium
             exhibition. We prepared the event ourselves, from promotion all the way to feedback.
           </p>
-          <figure class="article-figure">
+          <figure>
             <div class="frame">
               <img
                 src="/eu-careers/euspa-group-1600.webp"
@@ -172,15 +154,20 @@ export class MMEuCareers extends LitElement {
           </p>
         </div>
 
-        <div class="section has-aside">
+        <div class="section">
           <div class="label">My Role</div>
           <h2>My role</h2>
-          <figure class="article-figure aside">
+          <p>
+            I organised the field trip together with the other EU Careers ambassadors at MUNI. We prepared an Instagram
+            post and a registration form with 60&nbsp;places, arranged the meeting point and entry to the building, and
+            after the event we sent participants a feedback questionnaire.
+          </p>
+          <figure>
             <div class="frame">
               <img
                 src="/eu-careers/euspa-photo-booth-1600.webp"
                 srcset="/eu-careers/euspa-photo-booth-800.webp 800w, /eu-careers/euspa-photo-booth-1600.webp 1600w"
-                sizes="(max-width: 600px) 100vw, 380px"
+                sizes="(max-width: 980px) 100vw, 932px"
                 width="1600"
                 height="1067"
                 alt="Four EU Careers Ambassadors laughing in the EUSPA photo booth in front of a rocket launch backdrop, holding props: two EU flags, a cartoon EGNOS plane and a “My phone loves Galileo” satellite sign"
@@ -190,11 +177,6 @@ export class MMEuCareers extends LitElement {
             </div>
             <figcaption>The EU Careers Ambassadors MUNI team in the EUSPA photo booth</figcaption>
           </figure>
-          <p>
-            I organised the field trip together with the other EU Careers ambassadors at MUNI. We prepared an Instagram
-            post and a registration form with 60&nbsp;places, arranged the meeting point and entry to the building, and
-            after the event we sent participants a feedback questionnaire.
-          </p>
         </div>
 
         <div class="section">

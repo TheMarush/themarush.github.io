@@ -43,9 +43,8 @@ export class MMConsent extends LitElement {
     return html`
       <section class="banner" role="region" aria-label="Cookie choice">
         <p>
-          Can I use cookies to see how people use this site? If you accept, PostHog records clicks and screen
-          sessions (anything you type into forms stays hidden). If you decline, I only count page visits, without
-          cookies. <a href="/privacy/" @click=${this.onPrivacyClick}>Privacy</a>
+          Can I use a cookie to recognise your browser when you come back? Either way, I only count page visits, never
+          your clicks or your screen. <a href="/privacy/" @click=${this.onPrivacyClick}>Privacy</a>
         </p>
         ${current ? html`<p class="label">Your current choice: ${current === "granted" ? "accepted" : "declined"}.</p>` : ""}
         <div class="actions">
@@ -79,7 +78,7 @@ export class MMConsent extends LitElement {
         margin-top: var(--space-2);
       }
 
-      /* Both choices look exactly the same, so neither is nudged */
+      /* Both choices are secondary and equally wide, so neither is nudged */
       .btn {
         flex: 1;
       }

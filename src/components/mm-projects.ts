@@ -17,6 +17,8 @@ type Story = {
   cta?: string;
   /* Lead = wide headline story at the top of the grid */
   lead?: boolean;
+  /* object-position, for photos whose subject sits above the middle */
+  crop?: string;
 };
 
 /* Stories after this many are rendered as a full-width list instead of the grid */
@@ -32,6 +34,7 @@ const STORIES: Story[] = [
     title: "EU Careers Ambassador",
     deck: "One of the students explaining to other students that working for the EU is a real job you can actually apply for. Training done in Prague. Now the actual work starts, at MUNI.",
     lead: true,
+    crop: "top",
   },
   {
     id: "head-in-the-clouds-title",
@@ -55,7 +58,7 @@ const STORIES: Story[] = [
   {
     id: "cybersecurity-title",
     href: "/projects/cybersecurity",
-    img: "https://i.imgur.com/ObESF8o.jpg",
+    img: "/cybersecurity/roadshow-banner.jpg",
     alt: "Google.org Cybersecurity Seminars",
     year: "2025–2026",
     title: "Google Cybersecurity Seminars",
@@ -69,6 +72,7 @@ const STORIES: Story[] = [
     year: "2026",
     title: "IJF26",
     deck: "Three days at the International Journalism Festival in Perugia. Nineteen panels on gender, cybersecurity, conflict reporting, and the future of the craft. Notes taken in the rooms, in real time.",
+    crop: "top",
   },
   {
     id: "ai-view-title",
@@ -271,7 +275,7 @@ export class MMProjects extends LitElement {
     return html`
       <article class="story ${variant}" aria-labelledby=${s.id}>
         <div class="img-frame">
-          <img src=${imageSrc(s.img)} srcset=${ifDefined(imageSrcset(s.img))} sizes="(max-width: 767px) 100vw, 480px" alt=${s.alt} loading="lazy" />
+          <img src=${imageSrc(s.img)} srcset=${ifDefined(imageSrcset(s.img))} sizes="(max-width: 767px) 100vw, 480px" alt=${s.alt} style=${ifDefined(s.crop && `object-position: ${s.crop}`)} loading="lazy" />
         </div>
         <div class="story-text">
           <div class="label quiet">${s.year}</div>

@@ -557,7 +557,7 @@ export class MMHeadInTheClouds extends LitElement {
             <dt class="label">Tools</dt>
             <dd>HIGH5, VIA, 16Personalities</dd>
           </dl>
-          <div slot="photo" class="hero-art">${heroIllustration}</div>
+          <div slot="art" class="hero-art">${heroIllustration}</div>
         </mm-page-header>
 
         <!-- WHY I DID THIS -->
@@ -700,7 +700,7 @@ export class MMHeadInTheClouds extends LitElement {
             I like to have my head in the clouds, because that's what drives me through all of those hurdles more easily.
           </blockquote>
           <p>Have a project that needs a curious, strategic, people-minded creative? Let's talk.</p>
-          <a class="btn" href=${CONTACT_PATH} @click=${(e: MouseEvent) => this._onLinkClick(e, CONTACT_PATH)}>Get in touch →</a>
+          <a class="btn primary" href=${CONTACT_PATH} @click=${(e: MouseEvent) => this._onLinkClick(e, CONTACT_PATH)}>Get in touch →</a>
         </section>
       </div>
     `;
